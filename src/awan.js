@@ -66,14 +66,14 @@ function mentah(e){const s=S.get(e),o={...(s.tet.get('utama')||{}),p:{}};
  return o}
 const bersih=e=>APP.clean(mentah(e));
 function rata(R){const m=new Map();m.set('tet/utama',{teacher:R.teacher||'',school:R.school||'',cp:R.cp||[],since:R.since||null});
- for(const k in R.p||{}){const{students=[],logs=[],...x}=R.p[k];m.set('tet/p_'+k,{classes:x.classes||[],mats:x.mats||[],k12:x.k12?1:0,k2:x.k2?1:0});
+ for(const k in R.p||{}){const{students=[],logs=[],...x}=R.p[k];m.set('tet/p_'+k,{classes:x.classes||[],mats:x.mats||[],jad:x.jad||[],k12:x.k12?1:0,k2:x.k2?1:0});
   const g={};for(const l of logs)(g[l.sid]??={})[l.id]=l;
   for(const s of students)m.set('murid/'+encodeURIComponent(k+'__'+s.id),{p:k,s,r:g[s.id]||{}})}
  return m}
 function gabung(){const o={cp:[],p:{}};
  [...S.keys()].forEach((e,i)=>{const r=bersih(e),n=namaG(e),t=c=>c?c+' · '+n:'';o.cp.push(...r.cp);
-  for(const k in r.p){const d=r.p[k],q=o.p[k]??={k12:1,k2:1,classes:[],mats:[],students:[],logs:[]};
-   q.classes.push(...(d.classes||[]).map(t));for(const m of d.mats||[])if(!q.mats.includes(m))q.mats.push(m);
+  for(const k in r.p){const d=r.p[k],q=o.p[k]??={k12:1,k2:1,classes:[],mats:[],jad:[],students:[],logs:[]};
+   q.classes.push(...(d.classes||[]).map(t));q.jad.push(...(d.jad||[]).map(j=>({...j,c:t(j.c)})));for(const m of d.mats||[])if(!q.mats.includes(m))q.mats.push(m);
    for(const s of d.students)q.students.push({...s,id:i+'~'+s.id,cls:t(s.cls)});for(const l of d.logs)q.logs.push({...l,id:i+'~'+l.id,sid:i+'~'+l.sid})}});
  return APP.clean(o)}
 const namaG=e=>e===me&&utama?'Saya':guru.find(g=>g.emel===e)?.nama||e;
@@ -119,6 +119,7 @@ $('naikYa').onclick=()=>{const o=lamaP();if(!o||ruang!==me)return;const R=APP.R;
  for(const k in o.p){const a=o.p[k],q=R.p[k]??={k12:a.k12,k2:a.k2,students:[],logs:[]};
   if(!q.students.length){q.k12=a.k12;q.k2=a.k2}
   for(const f of['classes','mats']){const l=a[f]||(f==='classes'?[...new Set(a.students.map(s=>s.cls).filter(Boolean))]:[]);q[f]=[...new Set([...(q[f]||[]),...l])]}
+  q.jad=[...(q.jad||[]),...(a.jad||[]).filter(j=>!(q.jad||[]).some(x=>x.c===j.c))];
   const I=new Set(q.students.map(s=>s.id)),J=new Set(q.logs.map(l=>l.id));
   q.students.push(...a.students.filter(s=>!I.has(s.id)));q.logs.push(...a.logs.filter(l=>!J.has(l.id)))}
  if(o.teacher&&(!R.teacher||R.teacher===nama))R.teacher=o.teacher;R.since??=o.since;
