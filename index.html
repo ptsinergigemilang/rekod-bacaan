@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ms"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rekod bacaan murid</title>
+<meta name="description" content="Rekod bacaan murid untuk kelas Bacaan BM, Phonics dan Mengaji, dengan laporan untuk ibu bapa.">
+<meta name="theme-color" content="#2d2a5c">
+<meta name="apple-mobile-web-app-title" content="Rekod Bacaan">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Lexend;src:url(lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12112b);--ink:light-dark(#1b1a38,#f1f0fa);--mute:light-dark(#5c5a78,#b1afd0);--blue:light-dark(#2d2a5c,#403c86);--blue2:light-dark(#2d2a5c,#f9ed12);--sun:#f9ed12;--coral:light-dark(#cf3f22,#ff8a6e);--panel:light-dark(#f1f0f8,#1f1d47);--line:light-dark(#d9d7e8,#37346b);--field:light-dark(#fff,#12112b);--focus:light-dark(#6a63d8,#f9ed12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1b1a38}
+.lbl{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:18px;padding-bottom:0}
+header h1{font-size:clamp(24px,4vw,34px)}
+.logo{display:flex;align-items:center;gap:12px;flex:1 1 280px}
+.mark{flex:none;width:76px;height:auto}.rlogo{display:block;width:124px;height:auto}
+#status{font-size:14px;opacity:.9}
+nav{display:flex;gap:6px;width:100%;overflow-x:auto}
+.prog{overflow-x:auto;scrollbar-width:none;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14)}.prog button{flex:none;white-space:nowrap;min-height:44px;padding:6px 18px;border:0;border-radius:999px;background:none;color:#fff;font-weight:500;cursor:pointer}.prog button[aria-pressed=true]{background:var(--sun);color:#1b1a38;font-weight:700}@media(max-width:760px){.prog{width:100%}.prog button{flex:1 0 auto;padding:6px 11px}}
+.who{font-weight:500;color:var(--sun)}header :focus-visible{outline-color:var(--sun)}.who:empty{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:500;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink);font-weight:700}
+nav a{display:flex;align-items:center;gap:8px}nav svg{width:20px;height:20px;flex:none}nav .sm{display:none}
+header{padding-top:env(safe-area-inset-top)}
+@media(max-width:760px){header .wrap{padding-bottom:16px}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav a,nav a.on{flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;background:none;color:var(--mute);font-size:13px;font-weight:500;line-height:1.2}
+nav a.on{color:var(--blue2);font-weight:700}nav svg{width:44px;height:28px;padding:3px 10px;border-radius:14px}nav a.on svg{background:var(--sun);color:#1b1a38}
+nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:84px}}
+.samp{background:var(--sun);color:#1b1a38;font-size:14px}
+.samp .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-top:8px;padding-bottom:8px}
+.samp button{background:none;border:0;text-decoration:underline;font-weight:700;cursor:pointer;min-height:36px;color:#1b1a38}
+</style>
+<header>
+ <div class="wrap">
+  <div class="logo">
+   <img class="mark" src="logo.png" width="76" height="66" alt="Logo Pusat Tuisyen Sinergi Gemilang">
+   <div><h1>Rekod bacaan murid</h1><div id="who" class="who"></div><div id="status" role="status"></div></div>
+   <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
+  </div>
+<div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
+  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+ </div>
+</header>
+<div class="samp" id="sampBar" hidden=""><div class="wrap"><span>Ini data contoh untuk menunjukkan cara sistem berfungsi.</span><button id="clearSample">Padam data contoh &amp; mula dengan kelas sendiri</button></div></div>
+
+<style>
+main section{padding:28px 0 56px}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:end;margin-bottom:22px}
+.report{border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.rhead{background:var(--panel);padding:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+.rhead h2{font-size:clamp(28px,4.5vw,44px)}
+.badge{display:inline-block;background:var(--sun);color:#1b1a38;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.rbody{padding:24px;display:grid;gap:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stat b{display:block;font-size:clamp(32px,5vw,46px);line-height:1;font-weight:800;color:var(--blue2)}
+.stat span{font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.rbody h3{font-size:19px;margin-bottom:12px}
+.wk{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.bar{height:22px;background:var(--panel);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue2);border-radius:6px}
+.bar i.hit{background:var(--sun)}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--coral)}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
+.steps div{padding:10px 6px;border-radius:10px;background:var(--panel);font-size:13px;text-align:center;line-height:1.25;color:var(--mute)}
+.steps div.done{background:var(--blue);color:#fff}
+.steps div.now{background:var(--sun);color:#1b1a38;font-weight:700}
+.steps div strong{display:block;font-size:17px}.steps div small{display:block;font-size:13px;opacity:.85;margin-top:3px}
+.skl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin-top:4px}.skl p{grid-column:1/-1;margin:0;font-weight:700}.skl div{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}.skl div.ok{border-color:var(--blue2);background:var(--panel)}.skl span{display:block}
+.sum{font-size:18px;line-height:1.6;border-left:5px solid var(--sun);padding:4px 0 4px 16px;max-width:70ch}
+.stars{color:var(--blue2);letter-spacing:1px;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#copyBox{width:100%;min-height:180px}
+</style>
+<div class="samp" id="verBar" role="status" hidden><div class="wrap"><span>Versi baharu tersedia. Simpan dahulu borang yang sedang diisi.</span><button type="button" id="verBtn">Kemas kini sekarang</button></div></div>
+<div class="samp" id="bakBar" hidden><div class="wrap"><span>Sudah lebih 7 hari tanpa sandaran. Data hanya ada dalam peranti ini.</span><button type="button" id="bakNow">Simpan sandaran sekarang</button></div></div>
+<main class="wrap">
+<section id="mula" hidden>
+ <div class="card"><h2>Selamat datang, cikgu</h2>
+ <p style="max-width:65ch;margin-top:0">Tambah kelas dan murid, catat setiap sesi membaca, kemudian hantar laporan kepada ibu bapa. Rekod cikgu disimpan dalam peranti ini sahaja, dan guru lain tidak boleh melihatnya.</p>
+ <div class="acts"><button class="btn" type="button" id="goStart">Mula dengan kelas saya</button><button class="btn alt" type="button" id="goSample">Cuba dengan data contoh</button><button class="btn alt" type="button" id="goRestore">Saya ada fail sandaran</button></div></div>
+</section>
+<section id="dashboard" hidden="">
+ <style>
+ .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;margin-top:24px}
+ .dcard{border:1.5px solid var(--line);border-radius:18px;padding:20px}
+ .dcard h3{font-size:19px;margin-bottom:4px}.dcard>.small{margin:0 0 14px}
+ .krow b{min-width:3em}#dKons.w b{min-width:5em}.krow{display:grid;grid-template-columns:minmax(3em,max-content) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin-bottom:5px}
+ 
+ .att{list-style:none;margin:0;padding:0}.att li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+ .sk4{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+ </style>
+ <div class="ctrl">
+  <div><label class="lbl" for="dCls">Kelas</label><select id="dCls"></select></div>
+  <div><label class="lbl" for="dPer">Tempoh</label><select id="dPer"><option value="30">30 hari lepas</option><option value="month">Bulan ini</option><option value="90">90 hari lepas</option><option value="all">Semua rekod</option></select></div>
+ </div>
+ <h2 id="dHead" style="font-size:clamp(24px,3.8vw,36px);margin-bottom:18px;max-width:30ch"></h2>
+ <div class="stats" id="dStats"></div>
+ <div class="dgrid">
+  <div class="dcard"><h3 data-t="Taburan murid mengikut {u}">Taburan murid mengikut konstruk</h3><p class="small" data-t="{U} semasa setiap murid"></p><div id="dKons"></div></div>
+  <div class="dcard"><h3 data-t="Sesi {a} setiap minggu">Sesi membaca setiap minggu</h3><p class="small">8 minggu terakhir</p><div id="dWeeks"></div></div>
+  <div class="dcard"><h3 data-t="Kemahiran bagi {u} semasa">Kemahiran bagi konstruk semasa</h3><p class="small">Berapa murid sudah menguasai kemahiran 1 dan 2</p><div id="dSkill"></div></div>
+  <div class="dcard"><h3>Perlu perhatian</h3><p class="small">Murid tiada rekod bacaan lebih 7 hari</p><ul class="att" id="dAtt"></ul></div>
+  <div class="dcard" style="grid-column:1/-1"><h3>Perbandingan kelas</h3><p class="small">Dalam tempoh yang dipilih</p><div id="dClsT"></div></div>
+ </div>
+</section>
+<section id="laporan">
+ <div class="ctrl">
+  <div><label class="lbl" for="rCls">Kelas</label><select id="rCls"></select></div>
+  <div><label class="lbl" for="rSid">Murid</label><select id="rSid"></select></div>
+  <div><label class="lbl" for="rPer">Tempoh laporan</label><select id="rPer"><option value="30">30 hari lepas</option><option value="month">Bulan ini</option><option value="90">90 hari lepas</option><option value="all">Semua rekod</option></select></div>
+ </div>
+ <article class="report" id="report">
+  <div class="rhead"><img class="rlogo" src="logo-penuh.png" alt="Logo Pusat Tuisyen Sinergi Gemilang"><div style="flex:1 1 240px"><div class="small" id="rMeta"></div><h2 id="rName"></h2><div class="small" id="rRange" style="margin-top:6px"></div></div><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="badge" id="rLevel"></span><span class="badge" id="rBA" style="background:var(--blue);color:#fff"></span></div></div>
+  <div class="rbody">
+   <p class="sum" id="rSum"></p>
+   <div class="stats" id="rStats"></div>
+   <div class="cols">
+    <div id="rWeeks" hidden=""></div>
+    <div><h3 data-t="{j}">Perjalanan 12 konstruk bacaan</h3><div class="steps" id="rSteps"></div><p class="small" id="rStepNote"></p><div id="rSkill" class="skl"></div>
+     <h3 style="margin-top:22px">Catatan guru untuk ibu bapa</h3>
+     <textarea id="komen" rows="4" placeholder="Contoh: Danial semakin berani membaca di hadapan kelas…"></textarea>
+     <div class="acts" style="margin-top:8px"><button class="btn alt" id="saveKomen">Simpan catatan</button></div>
+    </div>
+   </div>
+   <div><h3 data-t="Latihan mengikut {u}">Latihan mengikut konstruk</h3><div id="rKons"></div></div>
+   <div><h3>Bahan / buku yang dibaca</h3><div id="rBooks"></div></div>
+   <div class="acts"><button class="btn sun" id="copyRep">Salin laporan untuk WhatsApp</button><a class="btn" id="waLink" target="_blank" rel="noopener" hidden="">Hantar ke WhatsApp penjaga</a><button class="btn alt" type="button" id="printRep">Cetak / simpan PDF</button><span class="small" id="copyMsg"></span></div>
+   <textarea id="copyBox" hidden="" readonly="" aria-label="Teks laporan"></textarea>
+  </div>
+ </article>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.card{background:var(--panel);border-radius:18px;padding:20px;margin-bottom:26px}
+.card h2{font-size:24px;margin-bottom:14px}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.full{grid-column:1/-1}.duo select{padding-inline:8px}
+#lMore{margin-top:14px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}#lMore summary{cursor:pointer;padding:12px 0;min-height:44px}#lMore summary .small{display:block}#lMore .grid2{padding-bottom:16px}
+.del{background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
+</style>
+<section id="rekod" hidden="">
+ <form class="card" id="logForm">
+  <h2 data-t="Catat sesi {a}">Catat sesi membaca</h2>
+  <div class="grid2 duo">
+   <div class="full"><label class="lbl" for="lCls">Kelas</label><select id="lCls"></select></div>
+   <div class="full"><label class="lbl" for="lSid">Murid</label><select id="lSid" required=""></select></div>
+   <div class="full"><label class="lbl" for="lK" data-t="{U} dilatih"></label><select id="lK"></select></div>
+   <div><label class="lbl" for="lS1" id="lS1L">Membaca</label><select id="lS1"><option value="kuasai">✔ Menguasai</option><option value="latih" selected="">Berlatih</option><option value="belum">Belum</option></select></div>
+   <div><label class="lbl" for="lS2" id="lS2L">Menulis</label><select id="lS2"><option value="kuasai">✔ Menguasai</option><option value="latih" selected="">Berlatih</option><option value="belum">Belum</option></select></div>
+   <div style="grid-column:1/-1" class="small" id="kHint"></div>
+   <div class="full" id="secBox" hidden><label class="lbl" for="lSec" id="lSecL"></label><input id="lSec"></div>
+   <div class="full"><label class="lbl" for="lUpto">Dibaca hingga muka surat</label><input type="number" id="lUpto" min="1" inputmode="numeric"></div>
+   <div class="full"><label class="lbl" for="lComp" data-t="{C}"></label><select id="lComp" required><option value="" selected>— Pilih —</option><option value="5">5 – Sangat baik</option><option value="4">4 – Baik</option><option value="3">3 – Sederhana</option><option value="2">2 – Perlu bimbingan</option><option value="1">1 – Lemah</option></select></div>
+  </div>
+  <details id="lMore"><summary><b>Butiran lanjut</b><span class="small" id="lSum"></span></summary>
+  <div class="grid2">
+   <div><label class="lbl" for="lDate">Tarikh</label><input type="date" id="lDate" required=""></div>
+   <div><label class="lbl" for="lSrc">Bahan bacaan</label><select id="lSrc"></select></div>
+   <div id="baBox"><label class="lbl" for="lBk">Buku / jilid no. (pilihan)</label><input type="number" id="lBk" min="1" inputmode="numeric"></div>
+   <div id="otherBox" hidden="" style="grid-column:1/-1"><label class="lbl" for="lTitle">Tajuk bahan</label><input id="lTitle" list="bookList" placeholder="Contoh: Kad perkataan K5, buku cerita…"><datalist id="bookList"></datalist></div>
+   <div><label class="lbl" for="lLang">Bahasa</label><select id="lLang"><option>BM</option><option>BI</option><option>Arab</option><option>Mandarin</option><option>Tamil</option><option>Lain-lain</option></select></div>
+   <div style="grid-column:1/-1"><label class="lbl" for="lNote">Catatan ringkas (pilihan)</label><input id="lNote" placeholder="Contoh: Sebutan semakin jelas"></div>
+  </div></details>
+  <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan rekod</button><span class="small" id="logMsg"></span></div>
+ </form>
+ <div class="card" id="matCard"><h2>Senarai bahan bacaan</h2><p class="small" style="margin:0 0 10px">Bahan dalam senarai ini muncul sebagai pilihan dalam borang di atas.</p><div class="chips" id="matList"></div><div class="acts" style="margin-top:12px"><input id="newMat" placeholder="Contoh: Buku teks BM Tahun 1" style="max-width:320px;background:var(--bg)" aria-label="Nama bahan bacaan baru"><button class="btn" type="button" id="addMat">Tambah bahan</button><span class="small" id="matMsg"></span></div></div>
+ <h2 style="font-size:24px;margin-bottom:10px">Rekod terkini</h2>
+ <div class="ctrl" style="margin-bottom:8px"><div><label class="lbl" for="fSid">Tapis murid</label><select id="fSid"></select></div></div>
+ <table class="stack"><thead><tr><th>Tarikh</th><th>Murid</th><th data-t="{U}"></th><th>Penguasaan</th><th>Bahan</th><th data-t="{C}"></th><th>Catatan</th><th></th></tr></thead><tbody id="logRows"></tbody></table>
+ <p class="small" id="logMore"></p>
+</section>
+
+<section id="murid" hidden="">
+ <style>
+ .sTop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}.sTop b{display:block;font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1;color:var(--blue2)}
+ .scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+ .sc{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}.sc h3{font-size:20px}
+ .kbar{height:10px;background:var(--panel);border-radius:5px;overflow:hidden;margin-top:4px}.kbar i{display:block;height:100%;background:var(--blue2)}
+ .sc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}.sc dt{color:var(--mute)}.sc dd{margin:0}
+ .warn{color:var(--coral);font-weight:700}.sc .acts .btn{padding:8px 14px;font-size:15px}
+ a.btn{display:inline-flex;align-items:center;text-decoration:none}
+ </style>
+ <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
+ <div class="card" id="clsCard"><h2>Kelas</h2><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
+ <div class="sTop" id="stuSum"></div>
+ <div class="ctrl"><div><label class="lbl" for="sFCls">Kelas</label><select id="sFCls"></select></div><div><label class="lbl" for="sQ">Cari murid</label><input id="sQ" placeholder="Nama murid"></div><div><label class="lbl" for="sSort">Susun ikut</label><select id="sSort"><option value="nama">Nama</option><option value="k" data-t="{U} (paling rendah dahulu)"></option><option value="last">Paling lama tidak membaca</option></select></div><div class="acts"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div></div>
+ <form class="card" id="stuForm" hidden="">
+  <h2 id="stuFormH">Tambah murid</h2>
+  <input type="hidden" id="sId">
+  <div class="grid2">
+   <div style="grid-column:1/-1" id="pickBox" hidden><label class="lbl" for="sPick">Murid sedia ada dalam program lain (pilihan)</label><select id="sPick"></select></div>
+   <div style="grid-column:1/-1"><label class="lbl" for="sName">Nama murid</label><input id="sName" required=""></div>
+   <div><label class="lbl" for="sCls">Kelas</label><select id="sCls" required=""></select><input id="sNewCls" hidden placeholder="Nama kelas baru" aria-label="Nama kelas baru" style="margin-top:8px"></div>
+   <div><label class="lbl" for="sLevel" data-t="{U} sekarang"></label><select id="sLevel"></select></div>
+   
+   <div><label class="lbl" for="sSex">Jantina</label><select id="sSex"><option value="">–</option><option value="L">Lelaki</option><option value="P">Perempuan</option></select></div>
+   <div><label class="lbl" for="sParent">Nama ibu bapa / penjaga</label><input id="sParent"></div>
+   <div><label class="lbl" for="sPhone">Telefon penjaga (WhatsApp)</label><input id="sPhone" type="tel" inputmode="tel" placeholder="Contoh: 0123456789"></div>
+   <div style="grid-column:1/-1"><label class="lbl" for="sNote">Catatan murid (pilihan)</label><input id="sNote" placeholder="Contoh: Perlu duduk di hadapan, mudah hilang tumpuan"></div>
+  </div>
+  <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan</button><button class="btn alt" type="button" id="cancelStu">Batal</button><span class="small" id="stuMsg"></span></div>
+ </form>
+ <div id="stuCards" class="scards"></div>
+</section>
+<section id="tetapan" hidden>
+ <form class="card" id="profForm"><h2>Maklumat guru</h2><p class="small" style="margin:0 0 12px">Dipaparkan dalam laporan kepada ibu bapa.</p>
+  <div class="grid2"><div><label class="lbl" for="pName">Nama guru</label><input id="pName" autocomplete="name" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="pSch">Pusat</label><input id="pSch" autocomplete="organization" placeholder="Pusat Tuisyen Sinergi Gemilang"></div></div>
+  <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan</button><span class="small" id="pMsg" role="status"></span></div></form>
+ <div class="card"><h2>Sandaran data</h2>
+  <p style="max-width:65ch;margin:0 0 8px">Rekod hanya ada dalam peranti ini. Simpan sandaran setiap minggu, dan gunakan fail yang sama untuk berpindah ke telefon atau komputer lain. Fail ini mengandungi nama murid dan telefon penjaga, jadi simpan di tempat yang selamat.</p>
+  <p class="small" id="bakInfo" style="margin:0 0 12px"></p>
+  <div class="acts"><button class="btn" type="button" id="bakBtn">Simpan sandaran</button><button class="btn alt" type="button" id="resBtn">Pulihkan daripada fail</button><input type="file" id="resFile" accept=".json,application/json" hidden></div>
+  <div class="acts" id="resAsk" hidden style="margin-top:14px"><span id="resTxt" style="flex:1 1 280px"></span><button class="btn sun" type="button" id="resYes">Ya, pulihkan</button><button class="btn alt" type="button" id="resNo">Batal</button></div>
+  <p class="small" id="bakMsg" role="status" style="margin:10px 0 0;color:var(--ink)"></p></div>
+ <div class="card"><h2>Pasang &amp; kongsi</h2>
+  <p style="max-width:65ch;margin:0 0 6px"><b>Android / komputer:</b> tekan “Pasang aplikasi” di bahagian atas, atau menu pelayar › Tambah ke skrin utama.</p>
+  <p style="max-width:65ch;margin:0 0 12px"><b>iPhone / iPad:</b> buka pautan dalam Safari, tekan butang Kongsi › Tambah ke Skrin Utama. Pasang dahulu sebelum mula mengisi rekod.</p>
+  <div class="acts"><button class="btn alt" type="button" id="shareApp">Kongsi app dengan guru lain</button><span class="small" id="shMsg" role="status"></span></div>
+  <p class="small" style="margin:10px 0 0">Yang dikongsi ialah app kosong. Data murid cikgu tidak ikut serta.</p></div>
+ <div class="card" id="cpCard"><h2>Program / jenis kelas</h2>
+  <p class="small" style="margin:0 0 12px;max-width:65ch">Bacaan BM, Phonics dan Mengaji sudah tersedia. Tambah jenis kelas lain di sini, contohnya Matematik atau Jawi, dengan tahap cikgu sendiri.</p>
+  <div class="chips" id="cpChips"></div>
+  <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="cpNew">+ Tambah program</button><span class="small" id="cpMsg" role="status"></span></div>
+  <form id="cpForm" hidden style="margin-top:16px"><input type="hidden" id="cpId"><div class="grid2">
+   <div class="full"><label class="lbl" for="cpName">Nama program</label><input id="cpName" required maxlength="24" placeholder="Contoh: Matematik"></div>
+   <div class="full"><label class="lbl" for="cpLv">Senarai tahap (satu baris satu tahap, dari mudah ke sukar)</label><textarea id="cpLv" rows="5" required placeholder="Kenal nombor 1–10&#10;Tambah hingga 10&#10;Tolak hingga 10"></textarea></div>
+   <div><label class="lbl" for="cpS1">Kemahiran 1</label><input id="cpS1" required maxlength="40"></div>
+   <div><label class="lbl" for="cpS2">Kemahiran 2</label><input id="cpS2" required maxlength="40"></div></div>
+   <p class="small" style="margin:8px 0 0">Murid naik tahap apabila kedua-dua kemahiran dikuasai.</p>
+   <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan program</button><button class="btn alt" type="button" id="cpCancel">Batal</button></div></form></div>
+ <div class="card" id="gfCard">
+  <h2>Import dari Google Form</h2>
+  <p class="small" style="margin:0 0 12px;max-width:70ch">Pilihan untuk guru yang mengisi rekod melalui Google Form. Pilih program di bahagian atas app dahulu. Buka Google Sheets jawapan, pilih Fail › Muat turun › CSV, kemudian pilih fail itu di sini. Rekod yang sudah diimport akan dilangkau, jadi fail yang sama boleh diimport berulang kali.</p>
+  <div class="acts"><input type="file" id="gfFile" accept=".csv,text/csv" aria-label="Fail CSV dari Google Sheets" style="max-width:340px;background:var(--bg)"></div><div class="acts" style="margin-top:14px"><select id="gfCls" aria-label="Kelas untuk disalin" style="max-width:220px"></select><button class="btn alt" type="button" id="gfCopy">Salin nama murid untuk Google Form</button></div>
+  <p class="small" id="gfMsg" style="margin:10px 0 0;color:var(--ink)" aria-live="polite"></p>
+ </div>
+ <div class="card"><h2>Padam semua data</h2><p class="small" style="margin:0 0 6px">Membuang semua kelas, murid dan rekod dari peranti ini. Tidak boleh dibatalkan.</p><button class="del" style="padding:0" type="button" id="wipe">Padam semua data</button></div>
+ <p class="small" id="verTxt"></p>
+</section>
+</main>
+<style>
+@media print{:root{color-scheme:light!important}header,.samp,.ctrl,.acts,.noprint,main>section:not(#laporan){display:none!important}main section{padding:0}.report{border:0}.rbody,.cols{display:block}.rbody>*{margin-bottom:18px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,.steps div{break-inside:avoid}h3{break-after:avoid}#komen:placeholder-shown,h3:has(+#komen:placeholder-shown){display:none}#komen{border:0;padding:0;resize:none}}
+</style>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
+const VER='2026-12-22.1';
+let R={},D={};
+let LV,LVs,LVEX,SK,P;
+const ST2={kuasai:'✔',latih:'berlatih',belum:'belum'};
+/* --- program: tambah atau ubah tahap di sini --- */
+const BASE={bm:(()=>{const LV=['Menamakan & menulis huruf vokal dan konsonan','Membunyikan & membaca suku kata terbuka','Membaca & menulis perkataan suku kata terbuka','Membunyikan & menulis suku kata tertutup','Membaca & menulis perkataan suku kata tertutup',"Membaca & menulis perkataan yang mengandungi suku kata tertutup 'ng'",'Membaca & menulis perkataan yang mengandungi diftong','Membaca & menulis perkataan yang mengandungi vokal berganding','Membaca & menulis perkataan yang mengandungi digraf dan konsonan bergabung','Membaca & menulis perkataan berimbuhan awalan dan akhiran','Membaca & menulis ayat mudah','Membaca dan memahami bahan rangsangan'];
+const SK=[['Menamakan huruf','Menulis huruf'],['Membunyikan suku kata','Membaca suku kata'],['Membaca','Menulis'],['Membunyikan','Menulis'],['Membaca','Menulis'],['Membaca','Menulis'],['Membaca','Menulis'],['Membaca','Menulis'],['Membaca','Menulis'],['Membaca','Menulis'],['Membaca','Menulis'],['Membaca petikan','Menjawab soalan (lisan & bertulis)']];
+const LVs=['Vokal & konsonan','Suku kata terbuka','Perkataan KV','Suku kata tertutup','Perkataan tertutup','Suku kata -ng','Diftong','Vokal berganding','Digraf & konsonan bergabung','Imbuhan','Ayat mudah','Faham & tulis'];
+const LVEX=['a, e, i, o, u, b, c, d, f','sa, bu, ca','paya, buku, bulu, petola, kereta','pan, dol, kon','ikat, ulas, kantin, talam','arang, kompang, longgok','garau, kilau, pandai','kait, maaf, kuat, niat','klinik, troli, stadium, nyaring','terlupa, bersenam, membantu, layanan','Emak rebus jagung. Saya ada kakak.','baca petikan, kemudian jawab soalan secara lisan dan bertulis'];
+return{LV,LVs,LVEX,SK,name:'Bacaan BM',U:'Konstruk',px:'K',nm:k=>'Konstruk '+k,cd:k=>'K'+k,j:'Perjalanan 12 konstruk bacaan',C:'Kefahaman',rt:'membaca',lang:'BM',mats:['Bacalah Anakku'],s12:['Kemahiran 1 sahaja (cth. membaca)','Kemahiran 2 sahaja (cth. menulis)'],
+ fb:[' Kefahaman cerita sangat memberangsangkan.',' Kefahaman berada di tahap sederhana dan boleh dipertingkat.',' Kefahaman masih perlu bimbingan.'],home:'membaca'}})(),
+ph:{LV:['Bunyi huruf asas','Gabungan bunyi mudah (CVC)','Digraf & konsonan bergabung','Vokal panjang & Magic E','Bunyi kompleks & suku kata'],
+ LVs:['Bunyi huruf','CVC & Floss','Digraf & blends','Vokal panjang','Bunyi kompleks'],
+ LVEX:['s, a, t, p, i, n; cat, bed','cat, pin, sun; puff, bell, miss, buzz','ship, chin, thin, ring; blue, stop, hand','cape, kite, cake; rain, eat, boat','car, fork, bird; coin, cloud; knee, write; rab-bit, ti-ger'],
+ SK:[['Bunyi 26 huruf','Vokal pendek'],['Perkataan CVC','Floss Rule (ff, ll, ss, zz)'],['Digraf (sh, ch, th, ng)','Blends (bl, st, nd)'],['Magic E','Vowel teams (ai, ea, oa)'],['Bossy R & diftong','Huruf senyap & suku kata']],
+ name:'Phonics',U:'Tahap',px:'T',nm:k=>'Tahap '+k,cd:k=>'T'+k,j:'Perjalanan 5 tahap phonics',C:'Sebutan',rt:'phonics',lang:'BI',mats:['e-Xra'],sec:()=>['Modul e-Xra (pilihan)','Contoh: Modul 1d'],s12:['Peraturan pertama sahaja','Peraturan kedua sahaja'],
+ fb:[' Sebutan sangat memberangsangkan.',' Sebutan berada di tahap sederhana dan boleh dipertingkat.',' Sebutan masih perlu bimbingan.'],home:'membaca bahasa Inggeris'},
+mg:{LV:Array(7).fill(''),LVs:Array(7).fill(''),LVEX:Array(7).fill(''),SK:Array(7).fill(['Sebutan (makhraj)','Kelancaran & tajwid']),
+ name:'Mengaji',act:'mengaji',open:7,U:'Tahap',px:'',nm:k=>k===7?'Al-Quran':"Iqra' "+k,cd:k=>k===7?'Al-Quran':"Iqra' "+k,j:"Perjalanan Iqra' ke Al-Quran",C:'Bacaan',rt:'mengaji',lang:'Arab',mats:["Iqra'",'Al-Quran'],book:k=>k===7?['Al-Quran','']:["Iqra'",k],sec:k=>k===7?['Surah dan ayat','Contoh: Al-Mulk, ayat 1–10']:null,
+ fb:[' Bacaan sangat memberangsangkan.',' Bacaan berada di tahap sederhana dan boleh dipertingkat.',' Bacaan masih perlu bimbingan.'],home:'mengaji'}};
+// Program yang ditambah guru sendiri disimpan dalam R.cp
+const mkProg=d=>({custom:1,LV:d.lv,LVs:d.lv,LVEX:d.lv.map(()=>''),SK:d.lv.map(()=>[d.s1,d.s2]),name:d.name,U:'Tahap',px:'T',nm:k=>'Tahap '+k,cd:k=>'T'+k,j:'Perjalanan '+d.lv.length+' tahap '+d.name,C:'Pencapaian',rt:d.name,lang:'BM',mats:['Buku kerja'],act:'kelas',
+ fb:[' Pencapaian sangat memberangsangkan.',' Pencapaian berada di tahap sederhana dan boleh dipertingkat.',' Pencapaian masih perlu bimbingan.'],home:'mengulang kaji '+d.name});
+const progs=r=>({...BASE,...Object.fromEntries((r.cp||[]).map(d=>[d.id,mkProg(d)]))});
+let PROG=BASE;
+const NM=k=>P.nm(+k),CD=k=>P.cd(+k),FL=(k,s=' – ')=>NM(k)+(LV[k-1]?s+LV[k-1]:''),mt=(m,b)=>m+(b?(m==="Iqra'"?' ':' Buku ')+b:'');
+function useProg(){const had=$('prog').contains(document.activeElement);P=PROG[R.prog];({LV,LVs,LVEX,SK}=P);const m={a:P.act||'membaca',u:P.U.toLowerCase(),U:P.U,C:P.C,j:P.j};
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t.replace(/\{(\w)\}/g,(_,k)=>m[k]));
+ $('prog').innerHTML=Object.entries(PROG).map(([k,q])=>`<button type="button" data-prog="${esc(k)}">${esc(q.name)}</button>`).join('')+'<button type="button" id="addProg" aria-label="Tambah program sendiri">+</button>';
+ document.querySelectorAll('#prog [data-prog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prog===R.prog));
+ const g=$('prog'),on=g.querySelector('[aria-pressed=true]'),r=on.getBoundingClientRect(),q=g.getBoundingClientRect();g.scrollLeft+=r.left-q.left-(q.width-r.width)/2;if(had)on.focus()}
+const ST={kuasai:'✔ Menguasai',latih:'Sedang berlatih',belum:'Belum menguasai'};
+const fmtMat=b=>mt(b.mat,b.bk)+(b.sec?' · '+b.sec:'')+(b.upto?' · m/s '+b.upto:'');
+const lastBA=sid=>D.logs.filter(l=>l.sid===sid&&l.mat&&(l.bk||l.upto||l.sec)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).pop();
+function migrate2(){if(D.k2)return;D.logs.forEach(l=>{if(!l.k){const s=stu(l.sid);l.k=s?s.level:1;l.st='latih'}});D.k2=1}
+function migrate(){if(D.k12)return;const m=[0,1,2,3,11,12];D.students.forEach(s=>{s.level=m[s.level]||1;s.startLevel=m[s.startLevel]||1});D.k12=1}
+const BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fd=s=>{const d=pd(s);return d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const stars=n=>'★'.repeat(n)+'<span style="opacity:.3">'+'★'.repeat(5-n)+'</span>';
+const stu=id=>D.students.find(s=>s.id===id);
+
+/* --- simpan: semua data kekal dalam peranti ini --- */
+const KEY='rekodBacaan';
+const status=t=>$('status').textContent=t;
+const today=()=>ymd(new Date());
+function load(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(!s)return{};try{return cleanAll(JSON.parse(s))}catch(e){try{localStorage.setItem(KEY+'_rosak',s)}catch(x){}return{}}}
+function save(){if(!R.sample)R.since??=today();try{localStorage.setItem(KEY,JSON.stringify(R));status('Disimpan dalam peranti ini')}catch(e){status('Tidak dapat menyimpan. Simpan sandaran di Tetapan sebelum menutup app.')}head()}
+addEventListener('storage',e=>{if(e.key===KEY){R=load();renderAll()}});
+// Fail sandaran mungkin rosak atau diubah: ambil medan yang dikenali sahaja
+function clean(o,NL){
+ const S=v=>v==null?'':String(v).slice(0,2000),K=v=>Math.min(NL,Math.max(1,parseInt(v,10)||1)),N=v=>v==null||v===''?null:(parseInt(v,10)||null),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:null,arr=v=>Array.isArray(v)?v:[];
+ const SV=v=>['kuasai','latih','belum'].includes(v)?v:'latih';
+ if(!o||!Array.isArray(o.students)||!Array.isArray(o.logs))throw new Error('format');
+ const students=o.students.map(s=>{const r={id:S(s.id),startLevel:K(s.startLevel),comment:S(s.comment),level:K(s.level)};for(const k of['name','cls','sex','parent','phone','note'])r[k]=S(s[k]);
+  if(s.mastered){r.mastered={};for(const k in s.mastered)if(+k>=1&&+k<=NL&&dt(s.mastered[k]))r.mastered[+k]=s.mastered[k]}
+  if(s.sk){r.sk={};for(const k in s.sk)if(+k>=1&&+k<=NL)r.sk[+k]=[dt(arr(s.sk[k])[0]),dt(arr(s.sk[k])[1])]}
+  return r}).filter(s=>s.id&&s.name);
+ const ids=new Set(students.map(s=>s.id));
+ const logs=o.logs.filter(l=>l&&dt(l.date)&&ids.has(S(l.sid))).map(l=>{const r={id:S(l.id)||uid(),sid:S(l.sid),date:l.date,title:S(l.title),mat:S(l.mat),bk:N(l.bk),upto:N(l.upto),lang:S(l.lang),comp:Math.min(5,Math.max(0,parseInt(l.comp,10)||0)),note:S(l.note)};
+  if(l.sec)r.sec=S(l.sec);if(l.k){r.k=K(l.k);r.st=SV(l.st)}if(l.s1){r.s1=SV(l.s1);r.s2=SV(l.s2)}if(l.gf)r.gf=S(l.gf);if(l.mins)r.mins=parseInt(l.mins,10)||0;return r});
+ const r={students,logs,k12:o.k12?1:0,k2:o.k2?1:0};
+ if(Array.isArray(o.classes))r.classes=o.classes.map(S).filter(Boolean);
+ if(Array.isArray(o.mats))r.mats=o.mats.map(S).filter(Boolean);
+ return r}
+const PUSAT='Pusat Tuisyen Sinergi Gemilang';
+function cleanAll(o){const r={p:{}};const T=(v,n)=>v==null?'':String(v).trim().slice(0,n);
+ r.cp=(Array.isArray(o&&o.cp)?o.cp:[]).filter(d=>d&&/^c_[a-z0-9]+$/.test(d.id)&&Array.isArray(d.lv)).map(d=>({id:d.id,name:T(d.name,24)||'Program',lv:d.lv.map(x=>T(x,80)).filter(Boolean).slice(0,30),s1:T(d.s1,40)||'Kemahiran 1',s2:T(d.s2,40)||'Kemahiran 2'})).filter(d=>d.lv.length);const PROG=progs(r);
+ if(o&&o.p&&typeof o.p==='object'){for(const k in PROG)if(o.p[k])r.p[k]=clean(o.p[k],PROG[k].LV.length)}else r.p.bm=clean(o,12);
+ const S=v=>v==null?'':String(v).slice(0,200),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v);
+ r.sample=!!o.sample;r.teacher=S(o.teacher);r.school=S(o.school);r.prog=Object.hasOwn(PROG,o.prog)?o.prog:'bm';if(dt(o.since))r.since=o.since;if(dt(o.backupAt))r.backupAt=o.backupAt;return r}
+const each=()=>Object.values(R.p||{}),cnt=r=>{const v=Object.values(r.p||{});return[new Set(v.flatMap(d=>(d.students||[]).map(s=>s.id))).size,v.reduce((a,d)=>a+(d.logs||[]).length,0)]};
+function norm(){R.school||=PUSAT;R.p??={};R.cp??=[];PROG=progs(R);if(!Object.hasOwn(PROG,R.prog||''))R.prog='bm';
+ for(const k in PROG){const d=R.p[k]??={k12:1,k2:1};d.students??=[];d.logs??=[];if(!d.logs.length||k!=='bm')d.mats??=[...PROG[k].mats]}
+ D=R.p[R.prog];useProg()}
+function setProg(k){R.prog=k;$('stuForm').hidden=true;for(const i of['logMsg','clsMsg','matMsg','gfMsg'])$(i).textContent='';$('lSec').value='';$('lUpto').value='';$('lComp').value='';renderAll();$('lLang').value=P.lang;srcT();syncK();save();tab()}
+$('prog').onclick=e=>{const b=e.target.closest('[data-prog]');if(e.target.id==='addProg'){location.hash='tetapan';setTimeout(()=>{openCp(null);$('cpCard').scrollIntoView({block:'start'});$('cpName').focus()},150);return}if(b&&b.dataset.prog!==R.prog)setProg(b.dataset.prog)};
+function head(){
+ $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
+ const ref=R.backupAt||R.since;$('bakBar').hidden=!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
+ $('bakInfo').textContent=R.backupAt?'Sandaran terakhir: '+fd(R.backupAt)+'.':'Belum pernah membuat sandaran.';
+ $('mula').hidden=each().some(d=>d.students.length||(d.classes||[]).length)||!$('tetapan').hidden||!$('murid').hidden;
+ if(!$('mula').hidden)$('dashboard').hidden=true;else if(tabNow()==='dashboard')$('dashboard').hidden=false}
+
+/* --- tab --- */
+const TABS=['dashboard','laporan','rekod','murid','tetapan'];
+const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'dashboard'};
+function tab(){const t=tabNow();TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
+addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
+
+/* --- pilihan --- */
+function fillSelects(){
+ const opts=D.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+ const C=D.classes||[],co=C.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ for(const id of['rCls','lCls','sFCls','dCls','gfCls']){const el=$(id),v=el.value;el.innerHTML='<option value="">Semua kelas</option>'+co;if(C.includes(v))el.value=v}
+ {const el=$('sCls'),v=el.value;el.innerHTML='<option value="">— Pilih kelas —</option>'+co+'<option value="__new">+ Tambah kelas baru…</option>';if(C.includes(v))el.value=v}
+ for(const [id,cid] of[['rSid','rCls'],['lSid','lCls']]){const c=$(cid).value,el=$(id),v=el.value;const o=D.students.filter(s=>!c||s.cls===c).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');el.innerHTML=o||`<option value="">— ${D.students.length?'Tiada murid dalam kelas ini':'Tambah murid dahulu'} —</option>`;if(stu(v)&&(!c||stu(v).cls===c))el.value=v}
+ const f=$('fSid'),fv=f.value;f.innerHTML='<option value="">Semua murid</option>'+opts;if(stu(fv))f.value=fv;
+ $('sLevel').innerHTML=LV.map((l,i)=>`<option value="${i+1}">${esc(FL(i+1))}</option>`).join('');
+ const kv=$('lK').value;$('lK').innerHTML=LV.map((l,i)=>`<option value="${i+1}">${esc(R.prog==='bm'?CD(i+1)+' – '+LVs[i]:FL(i+1))}</option>`).join('');if(kv)$('lK').value=kv;
+ {const el=$('lSrc'),v=el.value;el.innerHTML=(D.mats||[]).map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('')+'<option value="lain">Lain-lain (taip tajuk)</option>';if(v&&[...el.options].some(o=>o.value===v))el.value=v}
+ $('bookList').innerHTML=[...new Set(D.logs.map(l=>l.title))].sort().map(t=>`<option value="${esc(t)}">`).join('');
+}
+
+/* --- laporan --- */
+function range(){const p=$('rPer').value,t=new Date();t.setHours(0,0,0,0);let from;
+ if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p==='all')from=null;else{from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
+ return{from,to:t}}
+let lastText='';
+function report(){
+ const s=stu($('rSid').value);$('report').hidden=!s;if(!s)return;
+ const baP=lastBA(s.id);
+ const {from,to}=range();
+ const all=D.logs.filter(l=>l.sid===s.id).sort((a,b)=>a.date<b.date?-1:1);
+ const L=all.filter(l=>(!from||pd(l.date)>=from)&&pd(l.date)<=to);
+ const start=from||(all[0]?pd(all[0].date):to);
+ const days=Math.max(1,Math.round((to-start)/864e5)+1),weeks=Math.max(1,days/7);
+ const mins=L.reduce((a,l)=>a+(+l.mins||0),0),pages=L.reduce((a,l)=>a+(+l.pages||0),0);
+ const books=new Set(L.map(l=>(l.title||'').trim().toLowerCase()).filter(Boolean)).size;
+ const comp=L.length?L.reduce((a,l)=>a+(+l.comp||0),0)/L.length:0;
+ const perWk=Math.round(mins/weeks),pct=Math.round(perWk/s.target*100);
+ $('rMeta').textContent=['Laporan kemajuan '+P.rt,s.cls,R.school,R.teacher].filter(Boolean).join(' · ');
+ $('rName').textContent=s.name;
+ $('rRange').textContent=`${fd(ymd(start))} – ${fd(ymd(to))}`+(s.parent?` · Untuk: ${s.parent}`:'');
+ $('rLevel').textContent=FL(s.level,': ');
+ $('rBA').hidden=!baP;$('rBA').textContent=baP?fmtMat(baP):'';
+ $('rStats').innerHTML=[[L.length,'sesi '+(P.act||'membaca')],[books,'buku berbeza'],[comp?comp.toFixed(1)+'/5':'–','purata '+P.C.toLowerCase()]].map(([b,t])=>`<div class="stat"><b>${esc(b)}</b><span>${t}</span></div>`).join('');
+ // ayat ringkasan
+ const first=s.name.split(/\s+(bin|binti|a\/l|a\/p)\s+/i)[0].split(' ').slice(0,2).join(' ');
+ let sum;
+ if(!L.length)sum=`Tiada rekod bacaan untuk ${first} dalam tempoh ini.`;
+ else{
+  const spw=L.length/weeks;sum=`${first} ${P.act==='kelas'?'mengikuti':P.act==='mengaji'?'mengaji dalam':`membaca ${books} bahan bacaan dalam`} ${L.length} sesi${P.act==='kelas'?' '+P.name:''} (purata ${spw.toFixed(1)} sesi seminggu).`;
+  sum+=P.fb[comp>=4?0:comp>=3?1:2];
+  const newM=Object.entries(s.mastered||{}).filter(([k,d])=>(!from||pd(d)>=from)&&pd(d)<=to).map(([k])=>+k).sort((a,b)=>a-b);
+  if(newM.length)sum+=` Dalam tempoh ini, ${first} telah menguasai ${newM.map(NM).join(', ')}.`;
+  if(baP)sum+=` Bacaan terkini: ${fmtMat(baP)}.`;
+  if(s.level>s.startLevel)sum+=` Telah maju dari ${NM(s.startLevel)} ke ${NM(s.level)}.`;
+  sum+=spw>=3?` Teruskan rutin ${P.home} di rumah!`:` Mohon ibu bapa luangkan masa ${P.home} bersama anak setiap hari.`;
+ }
+ $('rSum').textContent=sum;
+ // minggu
+ const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
+ const W=[];let w=mon(to);for(let i=0;i<8;i++){W.unshift({d:new Date(w),m:0});w.setDate(w.getDate()-7)}
+ all.forEach(l=>{const k=+mon(pd(l.date));const f=W.find(x=>+x.d===k);if(f)f.m++});
+ const mx=Math.max(5,...W.map(x=>x.m));
+ $('rWeeks').innerHTML=W.map(x=>`<div class="wk"><span>${x.d.getDate()} ${BLN[x.d.getMonth()]}</span><div class="bar"><i style="width:${x.m/mx*100}%"></i></div><span>${x.m} sesi</span></div>`).join('');
+ const md=s.mastered||{};
+ $('rSteps').innerHTML=LVs.map((l,i)=>`<div class="${md[i+1]||i+1<s.level?'done':i+1===s.level?'now':''}" title="${esc(LV[i])}"><strong>${CD(i+1)}</strong>${esc(l)}${md[i+1]?`<small>✔ ${fd(md[i+1])}</small>`:''}</div>`).join('');
+ $('rStepNote').textContent=md[LV.length]?`Sudah menguasai semua ${P.U.toLowerCase()}. Galakkan bahan yang lebih mencabar.`:`${s.level===P.open?'Tahap semasa':'Sedang dikuasai'}: ${FL(s.level)}${LVEX[s.level-1]?' (contoh: '+LVEX[s.level-1]+')':''}.`+(s.level<LV.length?` Seterusnya: ${FL(s.level+1)}.`:'');
+ const csk=(s.sk||{})[s.level]||[];
+ $('rSkill').innerHTML=md[s.level]||s.level===P.open?'':`<p>Kemahiran ${NM(s.level)}</p>`+SK[s.level-1].map((n,i)=>`<div class="${csk[i]?'ok':''}"><b>${csk[i]?'✔':'○'}</b> ${esc(n)}<span class="small">${csk[i]?'Dikuasai '+fd(csk[i]):'Sedang dilatih'}</span></div>`).join('');
+ $('komen').value=s.comment||'';
+ // buku
+ const g={};L.forEach(l=>{const k=(l.title||'').trim();if(!k)return;(g[k]??={t:k,lang:l.lang,n:0,m:0,c:0,last:l.date});g[k].n++;g[k].m+=+l.mins||0;g[k].c+=+l.comp||0;if(l.date>g[k].last)g[k].last=l.date});
+ const rows=Object.values(g).sort((a,b)=>a.last<b.last?1:-1);
+ $('rBooks').innerHTML=rows.length?`<table class="stack"><thead><tr><th>Buku</th><th>Bahasa</th><th>Kali dibaca</th><th>${P.C}</th><th>Terakhir</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.t)}</td><td>${esc(r.lang)}</td><td>${r.n}</td><td class="stars">${stars(Math.round(r.c/r.n))}</td><td>${fd(r.last)}</td></tr>`).join('')}</tbody></table>`:'<p class="small">Belum ada buku dalam tempoh ini.</p>';
+ const kg={};L.forEach(l=>{if(!l.k)return;const g=kg[l.k]??={k:l.k,n:0,m:0,c:0,last:l.date,st:l.st};g.n++;g.m+=+l.mins||0;g.c+=+l.comp||0;if(l.date>=g.last){g.last=l.date;g.st=l.st}});
+ const kr=Object.values(kg).sort((a,b)=>a.k-b.k);
+ $('rKons').innerHTML=kr.length?`<table class="stack"><thead><tr><th>${P.U}</th><th>Sesi</th><th>${P.C}</th><th>Status terkini</th><th>Dikuasai</th></tr></thead><tbody>${kr.map(g=>`<tr><td><b>${CD(g.k)}</b> ${esc(LV[g.k-1])}</td><td>${g.n}</td><td class="stars">${stars(Math.round(g.c/g.n))}</td><td>${esc(ST[g.st]||'–')}</td><td>${md[g.k]?fd(md[g.k]):'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="small">Tiada latihan direkodkan dalam tempoh ini.</p>';
+ lastText=`*Laporan Kemajuan ${P.rt[0].toUpperCase()+P.rt.slice(1)}*\n${s.name} (${s.cls||'-'})\n${fd(ymd(start))} – ${fd(ymd(to))}\n\n📚 ${books} buku · ${L.length} sesi\n⭐ ${P.C}: ${comp?comp.toFixed(1):'-'}/5\n${baP?`📖 Bacaan terkini: ${fmtMat(baP)}\n`:''}🎯 ${R.prog==='mg'?NM(s.level):NM(s.level)+'/'+LV.length+': '+LV[s.level-1]}${md[s.level]||s.level===P.open?'':'\n     '+SK[s.level-1].map((n,i)=>n+(csk[i]?' ✔':' – sedang dilatih')).join(' · ')}${kr.length?'\n✏️ '+P.U+' dilatih: '+kr.map(g=>(R.prog==='mg'?NM(g.k):CD(g.k))+(md[g.k]?' ✔':'')).join(', '):''}\n\n${sum}`+(s.comment?`\n\n*Catatan guru:* ${s.comment}`:'')+(rows.length?`\n\n*Buku dibaca:*\n${rows.slice(0,10).map(r=>'• '+r.t).join('\n')}`:'')+(R.teacher||R.school?`\n\n${[R.teacher,R.school].filter(Boolean).join(', ')}`:'');
+ const ph=(s.phone||'').replace(/\D/g,''),wn=ph.startsWith('0')?'6'+ph:ph;$('waLink').hidden=!wn;if(wn){$('waLink').href='https://wa.me/'+wn+'?text='+encodeURIComponent(lastText);$('waLink').textContent='Hantar ke WhatsApp penjaga ('+s.phone+')'}
+ $('copyBox').hidden=true;$('copyMsg').textContent='';
+}
+
+/* --- senarai rekod --- */
+function logs(){
+ const f=$('fSid').value;const L=D.logs.filter(l=>!f||l.sid===f).sort((a,b)=>a.date<b.date?1:-1);
+ $('logRows').innerHTML=L.slice(0,40).map(l=>`<tr><td>${fd(l.date)}</td><td>${esc(stu(l.sid)?.name||'?')}</td><td><b>${l.k?esc(CD(l.k)):'–'}</b> <span class="small">${l.k?esc(LVs[l.k-1]):''}</span></td><td>${l.s1&&l.k?esc(SK[l.k-1][0]+': '+ST2[l.s1]+' · '+SK[l.k-1][1]+': '+ST2[l.s2]):esc(ST[l.st]||'–')}</td><td>${esc(l.title)}${l.sec?` <span class="small">${esc(l.sec)}</span>`:''}${l.upto?` <span class="small">hingga m/s ${esc(l.upto)}</span>`:''}</td><td class="stars">${stars(+l.comp||0)}</td><td>${esc(l.note)}</td><td><button class="del" data-log="${esc(l.id)}">Padam</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada rekod.</td></tr>';
+ $('logMore').textContent=L.length>40?`Menunjukkan 40 daripada ${L.length} rekod.`:'';
+}
+function students(){
+ const t=new Date();t.setHours(0,0,0,0);const f30=new Date(t);f30.setDate(t.getDate()-29);
+ const info=D.students.map(s=>{const L=D.logs.filter(l=>l.sid===s.id);const last=L.reduce((a,l)=>!a||l.date>a?l.date:a,'');const L30=L.filter(l=>pd(l.date)>=f30);return{s,last,n30:L30.length,m30:L30.reduce((a,l)=>a+(+l.mins||0),0),nm:Object.keys(s.mastered||{}).length,ba:lastBA(s.id),dg:last?Math.round((t-pd(last))/864e5):null}});
+ const inact=info.filter(x=>x.dg===null||x.dg>7).length,mon=new Date(t.getFullYear(),t.getMonth(),1);
+ const mm=D.students.reduce((a,s)=>a+Object.values(s.mastered||{}).filter(d=>pd(d)>=mon).length,0);
+ const avg=info.length?P.px+(info.reduce((a,x)=>a+x.s.level,0)/info.length).toFixed(1):'–';
+ $('stuSum').innerHTML=[[info.length,'murid'],[avg,'purata '+P.U.toLowerCase()+' semasa'],[mm,P.U.toLowerCase()+' dikuasai bulan ini'],[inact,'tiada bacaan lebih 7 hari']].map(([b,l],i)=>`<div><b${i===3&&inact?' style="color:var(--coral)"':''}>${esc(b)}</b><span class="small">${l}</span></div>`).join('');
+ const q=$('sQ').value.trim().toLowerCase(),so=$('sSort').value;
+ const fc=$('sFCls').value;const rows=info.filter(x=>(!fc||x.s.cls===fc)&&(!q||x.s.name.toLowerCase().includes(q)));
+ rows.sort(so==='k'?(a,b)=>a.s.level-b.s.level:so==='last'?(a,b)=>(b.dg??1e9)-(a.dg??1e9):(a,b)=>a.s.name.localeCompare(b.s.name));
+ $('stuCards').innerHTML=rows.map(({s,last,n30,m30,nm,ba,dg})=>{const sk=(s.sk||{})[s.level]||[];const done=(s.mastered||{})[s.level];
+  return `<article class="sc"><div><h3>${esc(s.name)}</h3><div class="small">${esc(s.cls||'–')}${s.sex?' · '+(s.sex==='L'?'Lelaki':'Perempuan'):''}</div></div>
+  <div><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px"><b>${R.prog==='mg'?NM(s.level):NM(s.level)+'/'+LV.length}</b><span class="small">${nm} ${P.U.toLowerCase()} dikuasai</span></div><div class="kbar"><i style="width:${nm/LV.length*100}%"></i></div>
+  <div class="small" style="margin-top:6px">${esc(LV[s.level-1])}</div>
+  <div style="font-size:15px;margin-top:2px">${done?'✔ Semua '+P.U.toLowerCase()+' dikuasai':s.level===P.open?'Bacaan berterusan':SK[s.level-1].map((n,i)=>`${sk[i]?'✔':'○'} ${esc(n)}`).join(' &nbsp; ')}</div></div>
+  <dl><dt>Bahan semasa</dt><dd>${ba?esc(fmtMat(ba)):'–'}</dd>
+  <dt>Bacaan terakhir</dt><dd class="${dg===null||dg>7?'warn':''}">${last?`${fd(last)} (${dg===0?'hari ini':dg+' hari lalu'})`:'Belum ada rekod'}</dd>
+  <dt>30 hari lepas</dt><dd>${n30} sesi</dd>
+  <dt>Penjaga</dt><dd>${esc(s.parent||'–')}${s.phone?' · '+esc(s.phone):''}</dd>
+  ${s.note?`<dt>Catatan</dt><dd>${esc(s.note)}</dd>`:''}</dl>
+  <div class="acts"><button class="btn sun" data-go="laporan" data-id="${esc(s.id)}">Laporan</button><button class="btn" data-go="rekod" data-id="${esc(s.id)}">Catat bacaan</button><button class="btn alt" data-ed="${esc(s.id)}">Edit</button><button class="del" data-stu="${esc(s.id)}">Padam</button></div></article>`}).join('')||'<p class="small">Tiada murid untuk dipaparkan. Tekan “+ Tambah murid”.</p>';
+ if(!D.students.length&&$('stuForm').hidden)openStu(null,1);
+}
+function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const n=D.students.filter(s=>s.cls===c).length;return `<span class="chip">${esc(c)} <span class="small">· ${n} murid</span><button type="button" data-delcls="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button></span>`}).join('')||'<span class="small">Belum ada kelas. Tambah kelas dahulu, kemudian tambah murid ke dalam kelas.</span>'}
+function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();head()}
+function dash(){
+ const c=$('dCls').value,p=$('dPer').value,t=new Date();t.setHours(0,0,0,0);
+ let from=null;if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p!=='all'){from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
+ const inR=d=>(!from||pd(d)>=from)&&pd(d)<=t;
+ const S=D.students.filter(s=>!c||s.cls===c),ids=new Set(S.map(s=>s.id));
+ const L=D.logs.filter(l=>ids.has(l.sid)&&inR(l.date));
+ const mOf=s=>Object.values(s.mastered||{}).filter(inR).length;
+ const mast=S.reduce((a,s)=>a+mOf(s),0);
+ const lastOf=id=>D.logs.filter(l=>l.sid===id).reduce((a,l)=>!a||l.date>a?l.date:a,'');
+ const att=S.map(s=>{const ld=lastOf(s.id);return{s,ld,dg:ld?Math.round((t-pd(ld))/864e5):null}}).filter(x=>x.dg===null||x.dg>7).sort((a,b)=>(b.dg??1e9)-(a.dg??1e9));
+ const avg=S.length?S.reduce((a,s)=>a+s.level,0)/S.length:0;
+ const kc=Array(LV.length).fill(0);S.forEach(s=>kc[(s.level||1)-1]++);const top=kc.indexOf(Math.max(...kc));
+ $('dHead').textContent=S.length?`${S.length} murid${c?' '+c:''}: paling ramai di ${NM(top+1)}, ${mast} ${P.U.toLowerCase()} dikuasai dalam tempoh ini`:'Belum ada murid. Tambah kelas dan murid di tab Senarai murid.';
+ $('dStats').innerHTML=[[S.length,'murid'],[L.length,'sesi '+(P.act||'membaca')],[mast,P.U.toLowerCase()+' dikuasai'],[S.length?P.px+avg.toFixed(1):'–','purata '+P.U.toLowerCase()+' semasa'],[att.length,'tiada bacaan lebih 7 hari']].map(([b,l],i)=>`<div class="stat"><b${i===4&&att.length?' style="color:var(--coral)"':''}>${esc(b)}</b><span>${l}</span></div>`).join('');
+ const mk=Math.max(1,...kc);
+ $('dKons').className=R.prog==='mg'?'w':'';$('dKons').innerHTML=kc.map((n,i)=>`<div class="krow" title="${esc(LV[i])}"><b>${CD(i+1)}</b><div class="bar"><i style="width:${n/mk*100}%"></i></div><span>${n}</span></div>`).join('');
+ const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
+ const W=[];let w=mon(t);for(let i=0;i<8;i++){W.unshift({d:new Date(w),m:0});w.setDate(w.getDate()-7)}
+ D.logs.forEach(l=>{if(!ids.has(l.sid))return;const k=+mon(pd(l.date));const f=W.find(x=>+x.d===k);if(f)f.m++});
+ const mw=Math.max(1,...W.map(x=>x.m));
+ $('dWeeks').innerHTML=W.map(x=>`<div class="wk"><span>${x.d.getDate()} ${BLN[x.d.getMonth()]}</span><div class="bar"><i style="width:${x.m/mw*100}%"></i></div><span>${x.m} sesi</span></div>`).join('');
+ let both=0,a1=0,a2=0,none=0;S.forEach(s=>{const sk=(s.sk||{})[s.level]||[];if((s.mastered||{})[s.level]||(sk[0]&&sk[1]))both++;else if(sk[0])a1++;else if(sk[1])a2++;else none++});
+ const n=Math.max(1,S.length);
+ $('dSkill').innerHTML=[['Kedua-dua kemahiran dikuasai',both],[(P.s12||SK[0])[0]+(P.s12?'':' sahaja'),a1],[(P.s12||SK[0])[1]+(P.s12?'':' sahaja'),a2],['Belum menguasai kedua-duanya',none]].map(([l,v])=>`<div class="sk4"><span>${esc(l)}</span><div class="bar"><i style="width:${v/n*100}%"></i></div><span>${v}</span></div>`).join('');
+ $('dAtt').innerHTML=(att.slice(0,10).map(x=>`<li><span><b>${esc(x.s.name)}</b> <span class="small">${esc(x.s.cls||'')} · ${esc(CD(x.s.level))}</span></span><span class="warn">${x.ld?x.dg+' hari lalu':'Belum ada rekod'}</span></li>`).join('')+(att.length>10?`<li><span class="small">dan ${att.length-10} murid lagi (lihat Senarai murid)</span></li>`:''))||'<li>Semua murid ada rekod bacaan dalam 7 hari lepas.</li>';
+ const CL=(D.classes||[]).filter(x=>!c||x===c);
+ const cr=CL.map(k=>{const ss=D.students.filter(s=>s.cls===k),si=new Set(ss.map(s=>s.id));const ses=D.logs.filter(l=>si.has(l.sid)&&inR(l.date)).length;const av=ss.length?ss.reduce((a,s)=>a+s.level,0)/ss.length:0;const ia=ss.filter(s=>{const ld=lastOf(s.id);return !ld||Math.round((t-pd(ld))/864e5)>7}).length;return{k,n:ss.length,av,ses,m:ss.reduce((a,s)=>a+mOf(s),0),ia}});
+ $('dClsT').innerHTML=cr.length?`<table class="stack"><thead><tr><th>Kelas</th><th>Murid</th><th>Purata ${P.U.toLowerCase()}</th><th>Sesi</th><th>${P.U} dikuasai</th><th>Tiada bacaan &gt; 7 hari</th></tr></thead><tbody>${cr.map(r=>`<tr><td><b>${esc(r.k)}</b></td><td>${r.n}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1;min-width:60px"><i style="width:${r.av/LV.length*100}%"></i></div><span>${r.n?P.px+r.av.toFixed(1):'–'}</span></div></td><td>${r.ses}</td><td>${r.m}</td><td class="${r.ia?'warn':''}">${r.ia}</td></tr>`).join('')}</tbody></table>`:'<p class="small">Belum ada kelas.</p>';
+}
+
+/* --- peristiwa --- */
+$('rSid').onchange=report;$('rPer').onchange=report;$('fSid').onchange=logs;
+$('saveKomen').onclick=()=>{const s=stu($('rSid').value);if(!s)return;s.comment=$('komen').value.trim();report();save()};
+$('copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Disalin! Tampal dalam WhatsApp atau e-mel.'}catch(e){const b=$('copyBox');b.value=lastText;b.hidden=false;b.select();$('copyMsg').textContent='Salin teks di bawah secara manual.'}};
+$('logForm').onsubmit=e=>{e.preventDefault();if(!stu($('lSid').value)){$('logMsg').textContent='Tambah murid dahulu.';return}
+ const s=stu($('lSid').value),k=+$('lK').value||s.level,s1=$('lS1').value,s2=$('lS2').value,st=s1==='kuasai'&&s2==='kuasai'?'kuasai':s1==='belum'&&s2==='belum'?'belum':'latih',dt=$('lDate').value;let msg='Rekod disimpan.';
+ const sv=$('lSrc').value,ba=sv!=='lain'&&!!sv,bk=ba?(+$('lBk').value||null):null,upto=+$('lUpto').value||null,sec=$('secBox').hidden?'':$('lSec').value.trim(),ttl=ba?mt(sv,bk):$('lTitle').value.trim();
+ D.logs.push({id:uid(),sid:s.id,date:dt,k,st,s1,s2,title:ttl,mat:ba?sv:'',bk,upto,lang:$('lLang').value,comp:+$('lComp').value,note:$('lNote').value.trim(),...(sec?{sec}:{})});
+ const sk=k===P.open?[null,null]:(s.sk??={})[k]??=[null,null];if(s1==='kuasai'&&!sk[0])sk[0]=dt;if(s2==='kuasai'&&!sk[1])sk[1]=dt;
+ msg=`Rekod disimpan. ${NM(k)}: ${SK[k-1][0]} ${sk[0]?'✔':'belum dikuasai'}, ${SK[k-1][1]} ${sk[1]?'✔':'belum dikuasai'}.`;
+ if(k===P.open)msg=`Rekod ${NM(k)} disimpan.`;
+ if(k!==P.open&&sk[0]&&sk[1]&&!(s.mastered||{})[k]){(s.mastered??={})[k]=dt;if(k>=s.level&&k<LV.length){s.level=k+1;msg=`Tahniah! ${s.name} menguasai ${NM(k)} dan dinaikkan ke ${NM(k+1)}.`}else if(k===LV.length){s.level=k;msg=`Tahniah! ${s.name} telah menguasai semua ${P.U.toLowerCase()}.`}}
+ $('lTitle').value='';$('lNote').value='';$('lSec').value='';$('lComp').value='';$('lS1').value='latih';$('lS2').value='latih';$('lUpto').value='';$('logMsg').textContent=msg;renderAll();syncK();save()};
+const F=['name','cls','sex','parent','phone','note'],FI={name:'sName',cls:'sCls',sex:'sSex',parent:'sParent',phone:'sPhone',note:'sNote'};
+function openStu(s,quiet){$('stuForm').hidden=false;$('sId').value=s?s.id:'';$('stuFormH').textContent=s?'Kemas kini maklumat murid':'Tambah murid';const lc=$('sFCls').value||(D.students.length?D.students[D.students.length-1].cls||'':'');F.forEach(k=>$(FI[k]).value=s?(s[k]||''):(k==='cls'?lc:''));{const own=new Set(D.students.map(x=>x.id)),m=new Map();if(!s)for(const d of each())for(const x of d.students)if(!own.has(x.id))m.set(x.id,x);
+ $('pickBox').hidden=!m.size;$('sPick').innerHTML='<option value="">— Murid baru —</option>'+[...m.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.cls?' ('+esc(x.cls)+')':''}</option>`).join('')}
+ $('sLevel').value=s?s.level:1;newC();$('stuMsg').textContent='';if(quiet)return;$('stuForm').scrollIntoView({behavior:'smooth',block:'start'});$('sName').focus()}
+$('sPick').onchange=()=>{const id=$('sPick').value,x=id&&each().flatMap(d=>d.students).find(y=>y.id===id);for(const k of F)if(k!=='cls')$(FI[k]).value=x?x[k]||'':''};
+const newC=()=>{const n=$('sCls').value==='__new';$('sNewCls').hidden=!n;$('sNewCls').required=n;if(!n)$('sNewCls').value='';return n};
+$('sCls').onchange=()=>{if(newC())$('sNewCls').focus()};
+$('newStu').onclick=()=>openStu(null);
+$('cancelStu').onclick=()=>{$('stuForm').hidden=true};
+$('dCls').onchange=dash;$('dPer').onchange=dash;
+$('sQ').oninput=students;$('sSort').onchange=students;$('sFCls').onchange=students;
+$('rCls').onchange=()=>{fillSelects();report()};$('lCls').onchange=()=>{fillSelects();syncK()};
+$('addCls').onclick=()=>{const v=$('newCls').value.trim().replace(/\s+/g,' ');if(!v)return;D.classes=D.classes||[];if(D.classes.some(c=>c.toLowerCase()===v.toLowerCase())){$('clsMsg').textContent='Kelas ini sudah ada.';return}D.classes.push(v);D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('newCls').value='';$('clsMsg').textContent=`Kelas ${v} ditambah.`;renderAll();save()};
+$('newCls').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addCls').click()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delcls]');if(!b)return;const c=b.dataset.delcls;if(D.students.some(s=>s.cls===c)){$('clsMsg').textContent=`Kelas ${c} masih ada murid. Tukar kelas murid (Edit) atau padam murid dahulu.`;return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}D.classes=D.classes.filter(x=>x!==c);$('clsMsg').textContent=`Kelas ${c} dipadam.`;renderAll();save()});
+$('stuForm').onsubmit=e=>{e.preventDefault();const id=$('sId').value,lv=+$('sLevel').value;let nc='';
+ if($('sCls').value==='__new'){nc=$('sNewCls').value.trim().replace(/\s+/g,' ');if(!nc){$('stuMsg').textContent='Isi nama kelas baru.';$('sNewCls').focus();return}const x=D.classes.find(c=>c.toLowerCase()===nc.toLowerCase());if(x)nc=x;else{D.classes.push(nc);D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}}let s=id&&stu(id);
+ if(!s){s={id:$('sPick').value||uid(),startLevel:lv,comment:''};D.students.push(s)}
+ F.forEach(k=>s[k]=$(FI[k]).value.trim());if(nc)s.cls=nc;s.level=lv;
+ for(const d of each())for(const x of d.students)if(x!==s&&x.id===s.id)for(const k of F)if(k!=='cls')x[k]=s[k];
+ $('sPick').value='';$('stuForm').hidden=!!D.students.length;renderAll();syncK();save()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ed]');if(!b)return;
+ if(b.dataset.ed){openStu(stu(b.dataset.ed));return}
+ const id=b.dataset.id;$('rCls').value=$('lCls').value=stu(id).cls||'';fillSelects();if(b.dataset.go==='laporan'){$('rSid').value=id;report()}else{$('lSid').value=id;syncK()}
+ location.hash=b.dataset.go;scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('.del');if(!b||b.id==='wipe')return;
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti padam?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Padam'}},4000);return}
+ if(b.dataset.log)D.logs=D.logs.filter(l=>l.id!==b.dataset.log);
+ if(b.dataset.stu){D.students=D.students.filter(s=>s.id!==b.dataset.stu);D.logs=D.logs.filter(l=>l.sid!==b.dataset.stu)}
+ renderAll();if(b.dataset.stu)syncK();save()});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.lv){const s=stu(t.dataset.lv);s.level=+t.value;renderAll();save()}
+ if(t.dataset.tg){const s=stu(t.dataset.tg);s.target=Math.max(10,+t.value||60);renderAll();save()}});
+$('clearSample').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tekan sekali lagi untuk padam semua data contoh';return}
+ R={sample:false,teacher:R.teacher,school:R.school,prog:R.prog,cp:R.cp};b.textContent='Padam data contoh & mula dengan kelas sendiri';delete b.dataset.sure;location.hash='murid';renderAll();save()};
+
+
+function kHint(){const k=+$('lK').value;if(k){const s=stu($('lSid').value),sk=(s&&s.sk&&s.sk[k])||[];$('lS1L').textContent=SK[k-1][0]+(sk[0]?' (sudah ✔)':'');$('lS2L').textContent=SK[k-1][1]+(sk[1]?' (sudah ✔)':'')}$('kHint').textContent=k?`${R.prog==='bm'?CD(k)+': '+LV[k-1]:FL(k,': ')}${LVEX[k-1]?' — contoh: '+LVEX[k-1]:''}`:''}
+function syncK(){const s=stu($('lSid').value);if(s)$('lK').value=s.level;kHint();const b=s&&lastBA(s.id);if(b&&(D.mats||[]).includes(b.mat))$('lSrc').value=b.mat;srcT();autoK()}
+function autoK(){const k=+$('lK').value,q=P.sec&&P.sec(k);$('secBox').hidden=!q;if(q){$('lSecL').textContent=q[0];$('lSec').placeholder=q[1]}
+ if(P.book&&k){const[m,b]=P.book(k);if((D.mats||[]).includes(m)){$('lSrc').value=m;srcT();$('lBk').value=b}}lSum()}
+function matHint(){const s=stu($('lSid').value),sv=$('lSrc').value;const b=s&&D.logs.filter(l=>l.sid===s.id&&l.mat===sv&&(l.bk||l.upto)).sort((a,c)=>a.date<c.date?-1:a.date>c.date?1:0).pop();if(!P.book)$('lBk').value=(b&&b.bk)||'';$('lUpto').placeholder=b&&b.upto?'Terakhir: m/s '+b.upto:'';lSum()}
+function lSum(){const sv=$('lSrc').value,d=$('lDate').value,bk=$('lBk').value;$('lSum').textContent=[!d||d===today()?'Hari ini':fd(d),sv==='lain'?($('lTitle').value.trim()||'Bahan lain'):mt(sv,bk),$('lLang').value].join(' · ')}
+$('lComp').oninvalid=()=>$('lComp').setCustomValidity('Pilih tahap kefahaman murid dahulu.');$('lComp').onchange=()=>$('lComp').setCustomValidity('');
+$('lDate').addEventListener('invalid',()=>{$('lMore').open=true});$('logForm').addEventListener('input',lSum);$('logForm').addEventListener('change',lSum);
+function mats(){const M=D.mats||[];$('matList').innerHTML=M.map(m=>{const n=D.logs.filter(l=>l.mat===m).length;return `<span class="chip">${esc(m)} <span class="small">· ${n} rekod</span><button type="button" data-delmat="${esc(m)}" aria-label="Buang ${esc(m)}">×</button></span>`}).join('')||'<span class="small">Belum ada bahan. Tambah bahan pertama anda.</span>'}
+$('addMat').onclick=()=>{const v=$('newMat').value.trim().replace(/\s+/g,' ');if(!v)return;D.mats=D.mats||[];if(v.toLowerCase()==='lain'||D.mats.some(m=>m.toLowerCase()===v.toLowerCase())){$('matMsg').textContent='Bahan ini sudah ada.';return}D.mats.push(v);$('newMat').value='';$('matMsg').textContent=`${v} ditambah.`;renderAll();$('lSrc').value=v;srcT();save()};
+$('newMat').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addMat').click()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delmat]');if(!b)return;const m=b.dataset.delmat;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}D.mats=(D.mats||[]).filter(x=>x!==m);$('matMsg').textContent=`${m} dibuang dari senarai. Rekod lama kekal.`;renderAll();srcT();save()});
+function srcT(){const ba=$('lSrc').value!=='lain';$('baBox').hidden=!ba;$('otherBox').hidden=ba;matHint()}
+$('lSid').onchange=syncK;$('lK').onchange=()=>{kHint();autoK()};$('lSrc').onchange=srcT;
+function parseCSV(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);R.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);R.push(r)}return R.filter(x=>x.some(v=>v.trim()))}
+function gDate(v){v=(v||'').trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return ymd(new Date(+m[1],m[2]-1,+m[3]));m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return ymd(new Date(+m[3],m[2]-1,+m[1]));return ''}
+function gSt(v){v=(v||'').toLowerCase();return v.includes('belum')?'belum':v.includes('kuasai')?'kuasai':'latih'}
+$('gfFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;let r;try{r=importRows(parseCSV((await file.text()).replace(/^\uFEFF/,'')))}catch(err){r={added:0,msg:'Fail tidak dapat dibaca. Pastikan ia fail CSV yang dimuat turun dari Google Sheets.'}}e.target.value='';$('gfMsg').textContent=r.msg;if(r.added){try{sessionStorage.setItem('gfMsg',r.msg)}catch(x){}renderAll();save()}};
+function importRows(rows){try{
+ if(rows.length<2)return{added:0,msg:'Tiada jawapan untuk diimport.'};
+ const H=rows[0].map(h=>h.trim().toLowerCase());const col=(...ks)=>H.findIndex(h=>ks.some(k=>h.startsWith(k)));
+ const C={ts:col('timestamp','cap masa','cap waktu'),cls:col('kelas'),name:col('nama murid'),date:col('tarikh'),k:col('konstruk','modul','module','tahap','iqra'),s1:col('kemahiran 1'),s2:col('kemahiran 2'),src:col('bahan'),bk:col('buku'),upto:col('hingga'),title:col('tajuk'),mins:col('minit'),comp:col('kefahaman','pencapaian','sebutan','bacaan'),note:col('catatan')};
+ if(C.name<0||C.k<0)return{added:0,msg:'Lajur "Nama murid" atau "'+P.U+'" tidak dijumpai. Pastikan tajuk lajur bermula dengan perkataan yang betul.'};
+ const g=(r,c)=>c>=0?(r[c]||'').trim():'';
+ const seen=new Set(D.logs.filter(l=>l.gf).map(l=>l.gf));
+ let added=0,skip=0,bad=0,newS=0,newC=0;const up=[];
+ const items=rows.slice(1).map(r=>({r,dt:gDate(g(r,C.date))||gDate(g(r,C.ts))})).sort((a,b)=>a.dt<b.dt?-1:a.dt>b.dt?1:0);
+ for(const {r,dt} of items){const name=g(r,C.name).replace(/\s+/g,' '),k=R.prog==='mg'&&/quran/i.test(g(r,C.k))?7:parseInt(g(r,C.k).replace(/\D+/g,' ').trim(),10);
+  if(!name||!dt||!(k>=1&&k<=LV.length)){bad++;continue}
+  const key=(g(r,C.ts)||dt)+'|'+name.toLowerCase()+'|'+k;if(seen.has(key)){skip++;continue}seen.add(key);
+  const cls=g(r,C.cls).replace(/\s+/g,' ');D.classes=D.classes||[];
+  if(cls&&!D.classes.some(c=>c.toLowerCase()===cls.toLowerCase())){D.classes.push(cls);newC++}
+  const clsN=cls?D.classes.find(c=>c.toLowerCase()===cls.toLowerCase()):'';
+  let s=D.students.find(x=>x.name.toLowerCase()===name.toLowerCase()&&(!clsN||x.cls===clsN))||D.students.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!s){s={id:uid(),name,cls:clsN,level:k,startLevel:k,target:60,comment:''};D.students.push(s);newS++}
+  const s1=gSt(g(r,C.s1)),s2=gSt(g(r,C.s2)),st=s1==='kuasai'&&s2==='kuasai'?'kuasai':s1==='belum'&&s2==='belum'?'belum':'latih';
+  const sr=g(r,C.src).replace(/\s+/g,' ');D.mats=D.mats||['Bacalah Anakku'];const mm=!sr?(D.mats[0]||''):/^(bahan )?lain/i.test(sr)?'':(D.mats.find(m=>m.toLowerCase()===sr.toLowerCase())||(D.mats.push(sr),sr));
+  const ba=!!mm,bk=ba?(parseInt(g(r,C.bk),10)||null):null,upto=parseInt(g(r,C.upto),10)||null;
+  D.logs.push({id:uid(),gf:key,sid:s.id,date:dt,k,st,s1,s2,title:ba?mt(mm,bk):g(r,C.title),mat:mm,bk,upto,lang:P.lang,mins:parseInt(g(r,C.mins),10)||0,comp:Math.min(5,Math.max(1,parseInt(g(r,C.comp),10)||3)),note:g(r,C.note)});
+  const sk=k===P.open?[null,null]:(s.sk??={})[k]??=[null,null];if(s1==='kuasai'&&!sk[0])sk[0]=dt;if(s2==='kuasai'&&!sk[1])sk[1]=dt;
+  if(k!==P.open&&sk[0]&&sk[1]&&!(s.mastered||{})[k]){(s.mastered??={})[k]=dt;if(k>=s.level&&k<LV.length){s.level=k+1;up.push(s.name+' → '+NM(k+1))}}
+  added++}
+ D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const msg=`${added} rekod diimport`+(skip?`, ${skip} sudah ada dan dilangkau`:'')+(bad?`, ${bad} baris tidak lengkap (tiada nama, tarikh atau ${P.U.toLowerCase()})`:'')+(newS?`, ${newS} murid baru ditambah`:'')+(newC?`, ${newC} kelas baru ditambah`:'')+'.'+(up.length?' Naik '+P.U.toLowerCase()+': '+up.join('; ')+'.':'');
+ return{added,msg}
+}catch(err){return{added:0,msg:'Data tidak dapat dibaca.'}}}
+$('gfCopy').onclick=async()=>{const c=$('gfCls').value;const t=D.students.filter(s=>!c||s.cls===c).map(s=>s.name).sort((a,b)=>a.localeCompare(b)).join('\n');if(!t){$('gfMsg').textContent='Belum ada murid untuk disalin.';return}try{await navigator.clipboard.writeText(t);$('gfMsg').textContent=`Nama murid ${c?'kelas '+c:'semua kelas'} disalin. Tampal dalam pilihan soalan "Nama murid" di Google Form.`}catch(x){$('gfMsg').textContent=t}};
+try{for(const k of['gfMsg']){const m=sessionStorage.getItem(k);if(m){$(k).textContent=m;sessionStorage.removeItem(k)}}}catch(x){}
+
+/* --- program sendiri --- */
+function cpList(){$('cpChips').innerHTML=(R.cp||[]).map(d=>`<span class="chip">${esc(d.name)} <span class="small">· ${d.lv.length} tahap</span><button type="button" data-cped="${esc(d.id)}" style="color:var(--ink);font-size:15px;padding:0 10px">Edit</button><button type="button" data-cpdel="${esc(d.id)}" aria-label="Padam program ${esc(d.name)}">×</button></span>`).join('')}
+function openCp(d){$('cpForm').hidden=false;$('cpMsg').textContent='';$('cpId').value=d?d.id:'';$('cpName').value=d?d.name:'';$('cpLv').value=d?d.lv.join('\n'):'';$('cpS1').value=d?d.s1:'Faham konsep';$('cpS2').value=d?d.s2:'Boleh buat sendiri'}
+$('cpNew').onclick=()=>{openCp(null);$('cpName').focus()};$('cpCancel').onclick=()=>{$('cpForm').hidden=true};
+$('cpForm').onsubmit=e=>{e.preventDefault();const id=$('cpId').value,name=$('cpName').value.trim().replace(/\s+/g,' '),lv=$('cpLv').value.split('\n').map(x=>x.trim().slice(0,80)).filter(Boolean),m=$('cpMsg');
+ if(!name||!lv.length){m.textContent='Isi nama program dan sekurang-kurangnya satu tahap.';return}
+ if(lv.length>30){m.textContent='Paling banyak 30 tahap.';return}
+ if(Object.entries(PROG).some(([k,q])=>k!==id&&q.name.toLowerCase()===name.toLowerCase())){m.textContent='Program ini sudah ada.';return}
+ const s1=$('cpS1').value.trim()||'Kemahiran 1',s2=$('cpS2').value.trim()||'Kemahiran 2';let d=id&&R.cp.find(x=>x.id===id);
+ if(d){const u=R.p[id],mx=Math.max(1,...u.students.map(s=>s.level),...u.logs.map(l=>l.k||1));if(lv.length<mx){m.textContent=`Ada rekod sehingga Tahap ${mx}, jadi senarai mesti ada sekurang-kurangnya ${mx} tahap.`;return}Object.assign(d,{name,lv,s1,s2})}
+ else{d={id:'c_'+uid(),name,lv,s1,s2};R.cp.push(d)}
+ $('cpForm').hidden=true;PROG=progs(R);setProg(d.id);m.textContent=id?`${name} dikemas kini.`:`${name} ditambah. Seterusnya, tambah kelas dan murid di menu Murid.`};
+$('cpChips').onclick=e=>{const a=e.target.closest('[data-cped]'),b=e.target.closest('[data-cpdel]');if(a){openCp(R.cp.find(x=>x.id===a.dataset.cped));$('cpName').focus();return}if(!b)return;
+ const id=b.dataset.cpdel,d=R.cp.find(x=>x.id===id);if(R.p[id]&&R.p[id].students.length){$('cpMsg').textContent=`${d.name} masih ada murid. Padam murid dalam program itu dahulu.`;return}
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}
+ R.cp=R.cp.filter(x=>x.id!==id);delete R.p[id];$('cpForm').hidden=true;setProg(R.prog===id?'bm':R.prog);$('cpMsg').textContent=`${d.name} dipadam.`};
+/* --- tetapan --- */
+$('printRep').onclick=()=>print();
+$('profForm').onsubmit=e=>{e.preventDefault();R.teacher=$('pName').value.trim();R.school=$('pSch').value.trim()||PUSAT;prof();report();save();$('pMsg').textContent='Disimpan.'};
+async function backup(){const msg=$('bakMsg');const far=$('tetapan').hidden;location.hash='tetapan';if(far)setTimeout(()=>msg.scrollIntoView({block:'center'}),150);
+ const name='rekod-bacaan-'+today()+'.json',f=new File([JSON.stringify({app:'rekod-bacaan',v:1,data:R},null,1)],name,{type:'application/json'});
+ let done=false;
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:name});done=true}catch(e){if(e.name==='AbortError'){msg.textContent='Sandaran dibatalkan.';return}}}
+ if(!done){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+ R.backupAt=today();save();msg.textContent='Sandaran dibuat: '+name+'. Semak fail itu ada dalam Muat Turun atau tempat yang dipilih.'}
+$('bakBtn').onclick=$('bakNow').onclick=backup;
+let pend=null;
+$('resBtn').onclick=$('goRestore').onclick=()=>$('resFile').click();
+$('resFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';location.hash='tetapan';pend=null;$('resAsk').hidden=true;$('bakMsg').textContent='';
+ try{const j=JSON.parse((await f.text()).replace(/^\uFEFF/,''));pend=cleanAll(j.data||j)}catch(x){$('bakMsg').textContent='Fail ini bukan sandaran Rekod Bacaan, atau failnya rosak.';return}
+ const[a,b]=cnt(pend),[c,d]=cnt(R);$('resTxt').textContent=`Fail ini ada ${a} murid dan ${b} rekod.`+(c?` Ia akan menggantikan ${c} murid dan ${d} rekod dalam peranti ini.`:'');$('resAsk').hidden=false;setTimeout(()=>{$('resAsk').scrollIntoView({block:'center'});$('resYes').focus()},150)};
+$('resNo').onclick=()=>{pend=null;$('resAsk').hidden=true};
+$('resYes').onclick=()=>{if(!pend)return;const t=R.teacher,s=R.school;R=pend;pend=null;R.teacher||=t||'';R.school||=s||'';$('resAsk').hidden=true;renderAll();srcT();syncK();prof();save();$('bakMsg').textContent=(c=>`Selesai. ${c[0]} murid dan ${c[1]} rekod dipulihkan.`)(cnt(R))};
+$('wipe').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tekan sekali lagi untuk padam semuanya';setTimeout(()=>{delete b.dataset.sure;b.textContent='Padam semua data'},5000);return}
+ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_rosak')}catch(x){}R={};renderAll();prof();head();status('Semua data dipadam');location.hash='dashboard'};
+$('shareApp').onclick=async()=>{const url=location.href.split(/[?#]/)[0];if(navigator.share){try{await navigator.share({title:'Rekod bacaan murid',text:'App rekod bacaan murid untuk guru',url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);$('shMsg').textContent='Pautan disalin. Tampal dalam WhatsApp.'}catch(e){$('shMsg').textContent=url}};
+const prof=()=>{$('pName').value=R.teacher||'';$('pSch').value=R.school||''};
+$('goStart').onclick=()=>{location.hash='murid';setTimeout(()=>$('newCls').focus(),50)};
+$('goSample').onclick=()=>{const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};
+ const NS=[['Alya','P'],['Danish','L'],['Mei Ling','P'],['Haziq','L'],['Kavitha','P'],['Irfan','L']];
+ const G={bm:[['2 Arif','2 Bestari'],[[0,0,5],[1,0,3],[2,0,7],[3,1,2],[4,1,9],[5,1,4]]],ph:[['Phonics Sabtu'],[[0,0,2],[2,0,4],[4,0,1],[5,0,3]]],mg:[['Mengaji Petang'],[[0,0,3],[1,0,5],[3,0,1],[5,0,7]]]};
+ R={sample:true,teacher:R.teacher||'',school:R.school||'',prog:R.prog,p:{}};
+ for(const p in G){const Q=PROG[p],[classes,T]=G[p],d=R.p[p]={k12:1,k2:1,classes,mats:[...Q.mats],logs:[]};
+  d.students=T.map(([n,c,level],i)=>({id:'c'+n,name:NS[n][0],cls:classes[c],sex:NS[n][1],level,startLevel:Math.max(1,level-1),parent:'',phone:'',note:'',comment:'',mastered:level>1?{[level-1]:ago(12+i)}:{},sk:level===Q.open?{}:{[level]:[i%2?null:ago(3+i),null]}}));
+  d.students.forEach((s,i)=>{for(let j=0;j<4+i%3;j++){const k=j<2?s.level:Math.max(1,s.level-1),[mat,bk]=Q.book?Q.book(k):[Q.mats[0],p==='ph'?Math.ceil(s.level/2):s.level];
+   d.logs.push({id:uid()+j,sid:s.id,date:ago(1+(i===3?9:0)+j*6),k,st:'latih',s1:j%2?'latih':'kuasai',s2:'latih',title:mt(mat,bk),mat,bk:bk||null,upto:p==='mg'&&k===7?null:22-j*4,lang:Q.lang,comp:3+(i+j)%3,note:'',...(p==='mg'&&k===7?{sec:'Al-Mulk, ayat '+(j?'1–5':'6–10')}:{})})}})}
+ renderAll();srcT();syncK();save();tab()};
+/* --- pasang & guna tanpa internet --- */
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('instBtn').hidden=false});
+$('instBtn').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice;inst=null;$('instBtn').hidden=true};
+addEventListener('appinstalled',()=>{$('instBtn').hidden=true});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ // Bandingkan VER dengan versi di internet; jika lain, simpan yang baharu dan tunjuk mesej
+ let last=0;const semak=async()=>{if(Date.now()-last<6e5||!navigator.onLine)return;last=Date.now();
+  try{const r=await fetch('./?semak='+last,{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const VER='([^']+)'/);if(!m||m[1]===VER)return;
+   for(const k of(await caches.keys()).filter(k=>k.startsWith('rekod-bacaan-')))await(await caches.open(k)).put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+   $('verBar').hidden=false}catch(e){last=0}};
+ semak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak()});setInterval(semak,9e5)}
+$('verBtn').onclick=()=>location.reload();$('verTxt').textContent='Versi app: '+VER;
+document.addEventListener('submit',()=>navigator.storage?.persist?.().catch(()=>{}),{once:true});
+let day=today();document.addEventListener('visibilitychange',()=>{const n=today();if(!document.hidden&&n!==day){if($('lDate').value===day)$('lDate').value=n;day=n;renderAll();lSum()}});
+
+R=load();
+$('lDate').value=today();
+renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
+}
+</script></body></html>
