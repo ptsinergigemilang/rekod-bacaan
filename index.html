@@ -84,7 +84,7 @@ main section{padding:28px 0 56px}
 .stat span{font-size:14px;color:var(--mute)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 .rbody h3{font-size:19px;margin-bottom:12px}
-.wk{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
+.wk{display:grid;grid-template-columns:7.8em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;margin-bottom:6px}
 .bar{height:22px;background:var(--panel);border-radius:6px;position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--blue2);border-radius:6px}
 .bar i.hit{background:var(--sun)}
@@ -139,7 +139,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div class="stats" id="dStats"></div>
  <div class="dgrid">
   <div class="dcard"><h3 data-t="Taburan murid mengikut {u}">Taburan murid mengikut konstruk</h3><p class="small" data-t="{U} semasa setiap murid"></p><div id="dKons"></div></div>
-  <div class="dcard"><h3 data-t="Sesi {a} setiap minggu">Sesi membaca setiap minggu</h3><p class="small">8 minggu terakhir</p><div id="dWeeks"></div></div>
+  <div class="dcard"><h3 id="dWkH">Sesi membaca setiap minggu</h3><p class="small" id="dWkP"></p><div id="dWeeks"></div></div>
   <div class="dcard"><h3 data-t="Kemahiran bagi {u} semasa">Kemahiran bagi konstruk semasa</h3><p class="small">Berapa murid sudah menguasai kemahiran 1 dan 2</p><div id="dSkill"></div></div>
   <div class="dcard"><h3>Perlu perhatian</h3><p class="small">Murid tiada rekod bacaan lebih 7 hari</p><ul class="att" id="dAtt"></ul></div>
   <div class="dcard" style="grid-column:1/-1"><h3>Perbandingan kelas</h3><p class="small">Dalam tempoh yang dipilih</p><div id="dClsT"></div></div>
@@ -293,7 +293,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-22.2';
+const VER='2026-12-22.3';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -493,6 +493,15 @@ function students(){
 }
 function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const n=D.students.filter(s=>s.cls===c).length;return `<span class="chip">${esc(c)} <span class="small">· ${n} murid</span><button type="button" data-delcls="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button></span>`}).join('')||'<span class="small">Belum ada kelas. Tambah kelas dahulu, kemudian tambah murid ke dalam kelas.</span>'}
 function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();head()}
+// Bilangan sesi mengikut minggu (Isnin–Ahad) dalam tempoh dipilih; ikut bulan jika melebihi 14 minggu.
+// Minggu separuh di hujung tempoh yang tiada sesi dan tidak merangkumi hari kelas biasa tidak ditunjukkan.
+function sesiIkut(L,from,to,semua){const W=[],min=L.reduce((a,l)=>!a||l.date<a?l.date:a,'');if(!min)return W;
+ const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),mula=pd(semua.reduce((a,l)=>l.date<a?l.date:a,min)),isnin=add(mula,-((mula.getDay()+6)%7)),f=from&&from>isnin?from:isnin,n=(a,b)=>{const x=ymd(a),y=ymd(b);return L.filter(l=>l.date>=x&&l.date<=y).length};
+ if((to-f)/864e5>98){W.bln=1;for(let d=new Date(f.getFullYear(),f.getMonth(),1);d<=to;d=new Date(d.getFullYear(),d.getMonth()+1,1))W.push({t:BLN[d.getMonth()]+' '+d.getFullYear(),n:n(d,new Date(d.getFullYear(),d.getMonth()+1,0))});return W}
+ const H=Array(7).fill(0);semua.forEach(l=>H[pd(l.date).getDay()]++);const mx=Math.max(...H),biasa=H.map(x=>x>=mx/2&&x>0);
+ for(let m=add(f,-((f.getDay()+6)%7));m<=to;m=add(m,7)){const a=m<f?f:m,h=add(m,6),b=h>to?to:h,c=n(a,b);let ada=c>0;for(let d=a;d<=b&&!ada;d=add(d,1))ada=biasa[d.getDay()];
+  if(ada)W.push({t:ymd(a)===ymd(b)?`${a.getDate()} ${BLN[a.getMonth()]}`:a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${BLN[b.getMonth()]}`:`${a.getDate()} ${BLN[a.getMonth()]}–${b.getDate()} ${BLN[b.getMonth()]}`,n:c})}
+ return W}
 function dash(){
  const c=$('dCls').value,p=$('dPer').value,t=new Date();t.setHours(0,0,0,0);
  let from=null;if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p!=='all'){from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
@@ -509,11 +518,9 @@ function dash(){
  $('dStats').innerHTML=[[S.length,'murid'],[L.length,'sesi '+(P.act||'membaca')],[mast,P.U.toLowerCase()+' dikuasai'],[S.length?P.px+avg.toFixed(1):'–','purata '+P.U.toLowerCase()+' semasa'],[att.length,'tiada bacaan lebih 7 hari']].map(([b,l],i)=>`<div class="stat"><b${i===4&&att.length?' style="color:var(--coral)"':''}>${esc(b)}</b><span>${l}</span></div>`).join('');
  const mk=Math.max(1,...kc);
  $('dKons').className=R.prog==='mg'?'w':'';$('dKons').innerHTML=kc.map((n,i)=>`<div class="krow" title="${esc(LV[i])}"><b>${CD(i+1)}</b><div class="bar"><i style="width:${n/mk*100}%"></i></div><span>${n}</span></div>`).join('');
- const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x};
- const W=[];let w=mon(t);for(let i=0;i<8;i++){W.unshift({d:new Date(w),m:0});w.setDate(w.getDate()-7)}
- D.logs.forEach(l=>{if(!ids.has(l.sid))return;const k=+mon(pd(l.date));const f=W.find(x=>+x.d===k);if(f)f.m++});
- const mw=Math.max(1,...W.map(x=>x.m));
- $('dWeeks').innerHTML=W.map(x=>`<div class="wk"><span>${x.d.getDate()} ${BLN[x.d.getMonth()]}</span><div class="bar"><i style="width:${x.m/mw*100}%"></i></div><span>${x.m} sesi</span></div>`).join('');
+ const W=sesiIkut(L,from,t,D.logs.filter(l=>ids.has(l.sid))),mw=Math.max(1,...W.map(x=>x.n));
+ $('dWkH').textContent=`Sesi ${P.act||'membaca'} setiap ${W.bln?'bulan':'minggu'}`;$('dWkP').textContent=$('dPer').selectedOptions[0].textContent;
+ $('dWeeks').innerHTML=W.map(x=>`<div class="wk"><span>${x.t}</span><div class="bar"><i style="width:${x.n/mw*100}%"></i></div><span>${x.n} sesi</span></div>`).join('')||'<p class="small">Belum ada sesi dalam tempoh ini.</p>';
  let both=0,a1=0,a2=0,none=0;S.forEach(s=>{const sk=(s.sk||{})[s.level]||[];if((s.mastered||{})[s.level]||(sk[0]&&sk[1]))both++;else if(sk[0])a1++;else if(sk[1])a2++;else none++});
  const n=Math.max(1,S.length);
  $('dSkill').innerHTML=[['Kedua-dua kemahiran dikuasai',both],[(P.s12||SK[0])[0]+(P.s12?'':' sahaja'),a1],[(P.s12||SK[0])[1]+(P.s12?'':' sahaja'),a2],['Belum menguasai kedua-duanya',none]].map(([l,v])=>`<div class="sk4"><span>${esc(l)}</span><div class="bar"><i style="width:${v/n*100}%"></i></div><span>${v}</span></div>`).join('');
@@ -701,4 +708,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-22.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-22.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
