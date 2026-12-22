@@ -497,7 +497,7 @@ function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['B
 // Minggu separuh di hujung tempoh yang tiada sesi dan tidak merangkumi hari kelas biasa tidak ditunjukkan.
 function sesiIkut(L,from,to,semua){const W=[],min=L.reduce((a,l)=>!a||l.date<a?l.date:a,'');if(!min)return W;
  const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),mula=pd(semua.reduce((a,l)=>l.date<a?l.date:a,min)),isnin=add(mula,-((mula.getDay()+6)%7)),f=from&&from>isnin?from:isnin,n=(a,b)=>{const x=ymd(a),y=ymd(b);return L.filter(l=>l.date>=x&&l.date<=y).length};
- if((to-f)/864e5>98){W.bln=1;for(let d=new Date(f.getFullYear(),f.getMonth(),1);d<=to;d=new Date(d.getFullYear(),d.getMonth()+1,1))W.push({t:BLN[d.getMonth()]+' '+d.getFullYear(),n:n(d,new Date(d.getFullYear(),d.getMonth()+1,0))});return W}
+ if((to-f)/864e5>98){W.bln=1;const g=f<mula?mula:f;for(let d=new Date(g.getFullYear(),g.getMonth(),1);d<=to;d=new Date(d.getFullYear(),d.getMonth()+1,1))W.push({t:BLN[d.getMonth()]+' '+d.getFullYear(),n:n(d,new Date(d.getFullYear(),d.getMonth()+1,0))});return W}
  const H=Array(7).fill(0);semua.forEach(l=>H[pd(l.date).getDay()]++);const mx=Math.max(...H),biasa=H.map(x=>x>=mx/2&&x>0);
  for(let m=add(f,-((f.getDay()+6)%7));m<=to;m=add(m,7)){const a=m<f?f:m,h=add(m,6),b=h>to?to:h,c=n(a,b);let ada=c>0;for(let d=a;d<=b&&!ada;d=add(d,1))ada=biasa[d.getDay()];
   if(ada)W.push({t:ymd(a)===ymd(b)?`${a.getDate()} ${BLN[a.getMonth()]}`:a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${BLN[b.getMonth()]}`:`${a.getDate()} ${BLN[a.getMonth()]}–${b.getDate()} ${BLN[b.getMonth()]}`,n:c})}
