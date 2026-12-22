@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function emel() { return request.auth.token.email.lower(); }
+    function masuk() { return request.auth != null && request.auth.token.email_verified == true; }
+    function utama() { return masuk() && emel() == 'EMEL_AKAUN_UTAMA'; }
+    function aktif() {
+      return exists(/databases/$(database)/documents/guru/$(emel()))
+        && get(/databases/$(database)/documents/guru/$(emel())).data.aktif == true;
+    }
+    match /sistem/utama { allow read: if utama(); }
+    match /guru/{e} {
+      allow get: if utama() || (masuk() && emel() == e);
+      allow list, write: if utama();
+    }
+    match /data/{e}/{jenis}/{id} {
+      allow read, write: if utama() || (masuk() && emel() == e && aktif());
+    }
+  }
+}

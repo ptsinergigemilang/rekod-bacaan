@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms"><head>
+<html lang="ms" data-awan><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rekod bacaan murid</title>
@@ -66,6 +66,7 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
   </div>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
   <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+ <div id="ruangBox" hidden><label for="ruang">Guru</label><select id="ruang"></select></div>
  </div>
 </header>
 <div class="samp" id="sampBar" hidden=""><div class="wrap"><span>Ini data contoh untuk menunjukkan cara sistem berfungsi.</span><button id="clearSample">Padam data contoh &amp; mula dengan kelas sendiri</button></div></div>
@@ -101,10 +102,23 @@ main section{padding:28px 0 56px}
 </style>
 <div class="samp" id="verBar" role="status" hidden><div class="wrap"><span>Versi baharu tersedia. Simpan dahulu borang yang sedang diisi.</span><button type="button" id="verBtn">Kemas kini sekarang</button></div></div>
 <div class="samp" id="bakBar" hidden><div class="wrap"><span>Sudah lebih 7 hari tanpa sandaran. Data hanya ada dalam peranti ini.</span><button type="button" id="bakNow">Simpan sandaran sekarang</button></div></div>
+<div class="samp" id="naikBar" hidden><div class="wrap"><span id="naikTxt"></span><button type="button" id="naikYa">Masukkan ke akaun saya</button><button type="button" id="naikNo">Abaikan</button></div></div>
+<style>
+#gate{display:none;padding-top:32px;padding-bottom:48px}#gate .card{max-width:520px;margin:0 auto;text-align:center}#gate img{width:190px;height:auto;background:#2d2a5c;border-radius:22px;padding:18px}
+html[data-awan]:not([data-masuk]) #gate{display:block}
+html[data-awan]:not([data-masuk]) :is(main,#tabs,#prog,#ruangBox,#naikBar,#sampBar,#status){display:none!important}
+html:not([data-awan]) :is(#akaunCard,#guruCard,#ruangBox){display:none}
+#ruangBox{margin-top:10px;display:flex;gap:10px;align-items:center;color:#fff}#ruangBox[hidden]{display:none}#ruangBox select{flex:1;max-width:340px;color:var(--ink)}
+.grow{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);overflow-wrap:anywhere}
+#lihatNota{display:none}html[data-lihat] #lihatNota{display:block}
+html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[data-delcls],[data-delmat],#newCls,#addCls,#newMat,#addMat,#addProg,#cpCard,#gfCard,#profForm,#bakCard,#wipeCard,#komen){display:none!important}
+</style>
+<div id="gate" class="wrap"><div class="card"><img src="logo-penuh.png" alt="Pusat Tuisyen Sinergi Gemilang"><h2 style="margin-top:18px">Rekod bacaan murid</h2>
+ <p id="gTxt" role="status">Memuatkan…</p><div class="acts" style="justify-content:center"><button class="btn" type="button" id="gIn" hidden>Log masuk dengan Google</button><button class="btn" type="button" id="gAgain" hidden>Cuba lagi</button><button class="btn alt" type="button" id="gOut" hidden>Guna akaun lain</button></div><p class="small" id="gErr" role="alert"></p></div></div>
 <main class="wrap">
 <section id="mula" hidden>
  <div class="card"><h2>Selamat datang, cikgu</h2>
- <p style="max-width:65ch;margin-top:0">Tambah kelas dan murid, catat setiap sesi membaca, kemudian hantar laporan kepada ibu bapa. Rekod cikgu disimpan dalam peranti ini sahaja, dan guru lain tidak boleh melihatnya.</p>
+ <p style="max-width:65ch;margin-top:0">Tambah kelas dan murid, catat setiap sesi membaca, kemudian hantar laporan kepada ibu bapa. Rekod disimpan dalam talian. Hanya cikgu dan pentadbir pusat boleh melihatnya.</p>
  <div class="acts"><button class="btn" type="button" id="goStart">Mula dengan kelas saya</button><button class="btn alt" type="button" id="goSample">Cuba dengan data contoh</button><button class="btn alt" type="button" id="goRestore">Saya ada fail sandaran</button></div></div>
 </section>
 <section id="dashboard" hidden="">
@@ -167,6 +181,7 @@ main section{padding:28px 0 56px}
 .del{background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
 </style>
 <section id="rekod" hidden="">
+ <p id="lihatNota" class="card">Ini paparan semua guru. Pilih seorang guru di bahagian atas untuk mencatat sesi.</p>
  <form class="card" id="logForm">
   <h2 data-t="Catat sesi {a}">Catat sesi membaca</h2>
   <div class="grid2 duo">
@@ -231,11 +246,14 @@ main section{padding:28px 0 56px}
  <div id="stuCards" class="scards"></div>
 </section>
 <section id="tetapan" hidden>
+ <div class="card" id="akaunCard"><h2>Akaun</h2><p style="margin:0 0 12px;overflow-wrap:anywhere">Log masuk sebagai <b id="akaun"></b></p><div class="acts"><button class="btn alt" type="button" id="outBtn">Log keluar</button><span class="small" id="outMsg" role="status"></span></div></div>
+ <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
+  <div id="gList"></div><form id="gForm" style="margin-top:16px"><div class="grid2"><div><label class="lbl" for="gNama">Nama guru</label><input id="gNama" required maxlength="60" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="gEmel">E-mel Google</label><input id="gEmel" type="email" required autocapitalize="none" placeholder="nama@gmail.com"></div></div><div class="acts" style="margin-top:14px"><button class="btn" type="submit">Tambah guru</button><span class="small" id="gMsg" role="status"></span></div></form></div>
  <form class="card" id="profForm"><h2>Maklumat guru</h2><p class="small" style="margin:0 0 12px">Dipaparkan dalam laporan kepada ibu bapa.</p>
   <div class="grid2"><div><label class="lbl" for="pName">Nama guru</label><input id="pName" autocomplete="name" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="pSch">Pusat</label><input id="pSch" autocomplete="organization" placeholder="Pusat Tuisyen Sinergi Gemilang"></div></div>
   <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan</button><span class="small" id="pMsg" role="status"></span></div></form>
- <div class="card"><h2>Sandaran data</h2>
-  <p style="max-width:65ch;margin:0 0 8px">Rekod hanya ada dalam peranti ini. Simpan sandaran setiap minggu, dan gunakan fail yang sama untuk berpindah ke telefon atau komputer lain. Fail ini mengandungi nama murid dan telefon penjaga, jadi simpan di tempat yang selamat.</p>
+ <div class="card" id="bakCard"><h2>Sandaran data</h2>
+  <p style="max-width:65ch;margin:0 0 8px">Rekod disimpan dalam talian dan keluar di semua peranti yang log masuk dengan akaun yang sama. Simpan sandaran sekali-sekala sebagai langkah berjaga-jaga. Fail ini mengandungi nama murid dan telefon penjaga, jadi simpan di tempat yang selamat.</p>
   <p class="small" id="bakInfo" style="margin:0 0 12px"></p>
   <div class="acts"><button class="btn" type="button" id="bakBtn">Simpan sandaran</button><button class="btn alt" type="button" id="resBtn">Pulihkan daripada fail</button><input type="file" id="resFile" accept=".json,application/json" hidden></div>
   <div class="acts" id="resAsk" hidden style="margin-top:14px"><span id="resTxt" style="flex:1 1 280px"></span><button class="btn sun" type="button" id="resYes">Ya, pulihkan</button><button class="btn alt" type="button" id="resNo">Batal</button></div>
@@ -244,7 +262,7 @@ main section{padding:28px 0 56px}
   <p style="max-width:65ch;margin:0 0 6px"><b>Android / komputer:</b> tekan “Pasang aplikasi” di bahagian atas, atau menu pelayar › Tambah ke skrin utama.</p>
   <p style="max-width:65ch;margin:0 0 12px"><b>iPhone / iPad:</b> buka pautan dalam Safari, tekan butang Kongsi › Tambah ke Skrin Utama. Pasang dahulu sebelum mula mengisi rekod.</p>
   <div class="acts"><button class="btn alt" type="button" id="shareApp">Kongsi app dengan guru lain</button><span class="small" id="shMsg" role="status"></span></div>
-  <p class="small" style="margin:10px 0 0">Yang dikongsi ialah app kosong. Data murid cikgu tidak ikut serta.</p></div>
+  <p class="small" style="margin:10px 0 0">Yang dikongsi ialah pautan sahaja. Guru lain perlu didaftarkan oleh pentadbir sebelum boleh masuk.</p></div>
  <div class="card" id="cpCard"><h2>Program / jenis kelas</h2>
   <p class="small" style="margin:0 0 12px;max-width:65ch">Bacaan BM, Phonics dan Mengaji sudah tersedia. Tambah jenis kelas lain di sini, contohnya Matematik atau Jawi, dengan tahap cikgu sendiri.</p>
   <div class="chips" id="cpChips"></div>
@@ -262,7 +280,7 @@ main section{padding:28px 0 56px}
   <div class="acts"><input type="file" id="gfFile" accept=".csv,text/csv" aria-label="Fail CSV dari Google Sheets" style="max-width:340px;background:var(--bg)"></div><div class="acts" style="margin-top:14px"><select id="gfCls" aria-label="Kelas untuk disalin" style="max-width:220px"></select><button class="btn alt" type="button" id="gfCopy">Salin nama murid untuk Google Form</button></div>
   <p class="small" id="gfMsg" style="margin:10px 0 0;color:var(--ink)" aria-live="polite"></p>
  </div>
- <div class="card"><h2>Padam semua data</h2><p class="small" style="margin:0 0 6px">Membuang semua kelas, murid dan rekod dari peranti ini. Tidak boleh dibatalkan.</p><button class="del" style="padding:0" type="button" id="wipe">Padam semua data</button></div>
+ <div class="card" id="wipeCard"><h2>Padam semua data</h2><p class="small" style="margin:0 0 6px">Membuang semua kelas, murid dan rekod dalam akaun ini, di semua peranti. Tidak boleh dibatalkan. Simpan sandaran dahulu.</p><button class="del" style="padding:0" type="button" id="wipe">Padam semua data</button></div>
  <p class="small" id="verTxt"></p>
 </section>
 </main>
@@ -275,7 +293,9 @@ main section{padding:28px 0 56px}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-22.1';
+const VER='2026-12-22.2';
+// Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
+const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
 let LV,LVs,LVEX,SK,P;
 const ST2={kuasai:'✔',latih:'berlatih',belum:'belum'};
@@ -324,8 +344,8 @@ const KEY='rekodBacaan';
 const status=t=>$('status').textContent=t;
 const today=()=>ymd(new Date());
 function load(){let s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(!s)return{};try{return cleanAll(JSON.parse(s))}catch(e){try{localStorage.setItem(KEY+'_rosak',s)}catch(x){}return{}}}
-function save(){if(!R.sample)R.since??=today();try{localStorage.setItem(KEY,JSON.stringify(R));status('Disimpan dalam peranti ini')}catch(e){status('Tidak dapat menyimpan. Simpan sandaran di Tetapan sebelum menutup app.')}head()}
-addEventListener('storage',e=>{if(e.key===KEY){R=load();renderAll()}});
+function save(){if(!R.sample)R.since??=today();if(CLOUD){try{localStorage.setItem(KEY+'_prog',R.prog)}catch(e){}APP.simpan?.();head();return}try{localStorage.setItem(KEY,JSON.stringify(R));status('Disimpan dalam peranti ini')}catch(e){status('Tidak dapat menyimpan. Simpan sandaran di Tetapan sebelum menutup app.')}head()}
+addEventListener('storage',e=>{if(!CLOUD&&e.key===KEY){R=load();renderAll()}});
 // Fail sandaran mungkin rosak atau diubah: ambil medan yang dikenali sahaja
 function clean(o,NL){
  const S=v=>v==null?'':String(v).slice(0,2000),K=v=>Math.min(NL,Math.max(1,parseInt(v,10)||1)),N=v=>v==null||v===''?null:(parseInt(v,10)||null),dt=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:null,arr=v=>Array.isArray(v)?v:[];
@@ -356,7 +376,7 @@ function setProg(k){R.prog=k;$('stuForm').hidden=true;for(const i of['logMsg','c
 $('prog').onclick=e=>{const b=e.target.closest('[data-prog]');if(e.target.id==='addProg'){location.hash='tetapan';setTimeout(()=>{openCp(null);$('cpCard').scrollIntoView({block:'start'});$('cpName').focus()},150);return}if(b&&b.dataset.prog!==R.prog)setProg(b.dataset.prog)};
 function head(){
  $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
- const ref=R.backupAt||R.since;$('bakBar').hidden=!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
+ const ref=R.backupAt||R.since;$('bakBar').hidden=CLOUD||!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
  $('bakInfo').textContent=R.backupAt?'Sandaran terakhir: '+fd(R.backupAt)+'.':'Belum pernah membuat sandaran.';
  $('mula').hidden=each().some(d=>d.students.length||(d.classes||[]).length)||!$('tetapan').hidden||!$('murid').hidden;
  if(!$('mula').hidden)$('dashboard').hidden=true;else if(tabNow()==='dashboard')$('dashboard').hidden=false}
@@ -632,11 +652,12 @@ let pend=null;
 $('resBtn').onclick=$('goRestore').onclick=()=>$('resFile').click();
 $('resFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';location.hash='tetapan';pend=null;$('resAsk').hidden=true;$('bakMsg').textContent='';
  try{const j=JSON.parse((await f.text()).replace(/^\uFEFF/,''));pend=cleanAll(j.data||j)}catch(x){$('bakMsg').textContent='Fail ini bukan sandaran Rekod Bacaan, atau failnya rosak.';return}
- const[a,b]=cnt(pend),[c,d]=cnt(R);$('resTxt').textContent=`Fail ini ada ${a} murid dan ${b} rekod.`+(c?` Ia akan menggantikan ${c} murid dan ${d} rekod dalam peranti ini.`:'');$('resAsk').hidden=false;setTimeout(()=>{$('resAsk').scrollIntoView({block:'center'});$('resYes').focus()},150)};
+ const[a,b]=cnt(pend),[c,d]=cnt(R);$('resTxt').textContent=`Fail ini ada ${a} murid dan ${b} rekod.`+(c?` Ia akan menggantikan ${c} murid dan ${d} rekod yang ada sekarang.`:'');$('resAsk').hidden=false;setTimeout(()=>{$('resAsk').scrollIntoView({block:'center'});$('resYes').focus()},150)};
 $('resNo').onclick=()=>{pend=null;$('resAsk').hidden=true};
 $('resYes').onclick=()=>{if(!pend)return;const t=R.teacher,s=R.school;R=pend;pend=null;R.teacher||=t||'';R.school||=s||'';$('resAsk').hidden=true;renderAll();srcT();syncK();prof();save();$('bakMsg').textContent=(c=>`Selesai. ${c[0]} murid dan ${c[1]} rekod dipulihkan.`)(cnt(R))};
 $('wipe').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tekan sekali lagi untuk padam semuanya';setTimeout(()=>{delete b.dataset.sure;b.textContent='Padam semua data'},5000);return}
- try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_rosak')}catch(x){}R={};renderAll();prof();head();status('Semua data dipadam');location.hash='dashboard'};
+ if(CLOUD)R={teacher:R.teacher,school:R.school,prog:'bm'};else try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_rosak')}catch(x){}
+ if(!CLOUD)R={};renderAll();if(CLOUD){srcT();syncK();save()}prof();head();if(!CLOUD)status('Semua data dipadam');location.hash='dashboard'};
 $('shareApp').onclick=async()=>{const url=location.href.split(/[?#]/)[0];if(navigator.share){try{await navigator.share({title:'Rekod bacaan murid',text:'App rekod bacaan murid untuk guru',url});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);$('shMsg').textContent='Pautan disalin. Tampal dalam WhatsApp.'}catch(e){$('shMsg').textContent=url}};
 const prof=()=>{$('pName').value=R.teacher||'';$('pSch').value=R.school||''};
@@ -658,15 +679,26 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.
  // Bandingkan VER dengan versi di internet; jika lain, simpan yang baharu dan tunjuk mesej
  let last=0;const semak=async()=>{if(Date.now()-last<6e5||!navigator.onLine)return;last=Date.now();
   try{const r=await fetch('./?semak='+last,{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const VER='([^']+)'/);if(!m||m[1]===VER)return;
-   for(const k of(await caches.keys()).filter(k=>k.startsWith('rekod-bacaan-')))await(await caches.open(k)).put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+   const w=t.match(/src="(awan\.js[^"]*)"/);
+   for(const k of(await caches.keys()).filter(k=>k.startsWith('rekod-bacaan-'))){if(w)await(await caches.open(k)).add(w[1]);await(await caches.open(k)).put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}))}
    $('verBar').hidden=false}catch(e){last=0}};
  semak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak()});setInterval(semak,9e5)}
 $('verBtn').onclick=()=>location.reload();$('verTxt').textContent='Versi app: '+VER;
 document.addEventListener('submit',()=>navigator.storage?.persist?.().catch(()=>{}),{once:true});
 let day=today();document.addEventListener('visibilitychange',()=>{const n=today();if(!document.hidden&&n!==day){if($('lDate').value===day)$('lDate').value=n;day=n;renderAll();lSum()}});
 
-R=load();
+// Sambungan untuk awan.js. Borang yang sedang diisi dikekalkan apabila data baharu tiba dari peranti lain.
+self.APP={get R(){return R},clean:cleanAll,cnt,tab,simpan:null,set(r,baru){
+ const el=baru?[]:[...document.querySelectorAll('#stuForm :is(input,select),#logForm :is(input,select,textarea),#cpForm :is(input,textarea),#rSid,#rCls,#dCls,#sFCls,#fSid')].map(e=>[e,e.value]),k=$('komen'),kv=document.activeElement===k?k.value:null;
+ r.prog=R.prog;if(baru)try{r.prog=localStorage.getItem(KEY+'_prog')||'bm'}catch(e){}
+ if(R.backupAt)r.backupAt=R.backupAt;R=r;if(baru)$('stuForm').hidden=$('cpForm').hidden=true;renderAll();
+ for(const[e,v]of el)if(e.value!==v&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))e.value=v;
+ if(baru){$('lLang').value=P.lang;srcT();syncK();prof()}else{report();students();logs();dash();kHint();lSum();if(!$('profForm').contains(document.activeElement))prof()}
+ if(kv!==null)k.value=kv;head()}};
+if(CLOUD)$('goSample').hidden=true;
+R=CLOUD?{}:load();
 $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
-</script></body></html>
+</script>
+<script src="awan.js?v=2026-12-22.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
