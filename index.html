@@ -230,7 +230,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
  <div class="card" id="clsCard"><h2>Kelas</h2><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
  <div class="sTop" id="stuSum"></div>
- <div class="ctrl"><div><label class="lbl" for="sFCls">Kelas</label><select id="sFCls"></select></div><div><label class="lbl" for="sQ">Cari murid</label><input id="sQ" placeholder="Nama murid"></div><div><label class="lbl" for="sSort">Susun ikut</label><select id="sSort"><option value="nama">Nama</option><option value="k" data-t="{U} (paling rendah dahulu)"></option><option value="last">Paling lama tidak membaca</option></select></div><div class="acts"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div></div>
+ <div class="acts" style="margin-bottom:14px"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div>
  <form class="card" id="stuForm" hidden="">
   <h2 id="stuFormH">Tambah murid</h2>
   <input type="hidden" id="sId">
@@ -247,6 +247,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   </div>
   <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan</button><button class="btn alt" type="button" id="cancelStu">Batal</button><span class="small" id="stuMsg"></span></div>
  </form>
+ <div class="ctrl" id="stuCari" style="margin-top:22px"><div><label class="lbl" for="sFCls">Kelas</label><select id="sFCls"></select></div><div><label class="lbl" for="sQ">Cari murid</label><input id="sQ" placeholder="Nama murid"></div><div><label class="lbl" for="sSort">Susun ikut</label><select id="sSort"><option value="nama">Nama</option><option value="k" data-t="{U} (paling rendah dahulu)"></option><option value="last">Paling lama tidak membaca</option></select></div></div>
  <div id="stuCards" class="scards"></div>
 </section>
 <section id="tetapan" hidden>
@@ -297,7 +298,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-22.4';
+const VER='2026-12-25.1';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -700,7 +701,7 @@ $('goSample').onclick=()=>{const ago=n=>{const d=new Date();d.setDate(d.getDate(
   d.students=T.map(([n,c,level],i)=>({id:'c'+n,name:NS[n][0],cls:classes[c],sex:NS[n][1],level,startLevel:Math.max(1,level-1),parent:'',phone:'',note:'',comment:'',mastered:level>1?{[level-1]:ago(12+i)}:{},sk:level===Q.open?{}:{[level]:[i%2?null:ago(3+i),null]}}));
   d.students.forEach((s,i)=>{for(let j=0;j<4+i%3;j++){const k=j<2?s.level:Math.max(1,s.level-1),[mat,bk]=Q.book?Q.book(k):[Q.mats[0],p==='ph'?Math.ceil(s.level/2):s.level];
    d.logs.push({id:uid()+j,sid:s.id,date:ago((i===3?7:0)+(p==='mg'?1+(j>>1)*7+(j%2?3:0):1+j*7)),k,st:'latih',s1:j%2?'latih':'kuasai',s2:'latih',title:mt(mat,bk),mat,bk:bk||null,upto:p==='mg'&&k===7?null:22-j*4,lang:Q.lang,comp:3+(i+j)%3,note:'',...(p==='mg'&&k===7?{sec:'Al-Mulk, ayat '+(j?'1–5':'6–10')}:{})})}})}
- renderAll();srcT();syncK();save();tab()};
+ $('stuForm').hidden=true;renderAll();srcT();syncK();save();tab()};
 /* --- pasang & guna tanpa internet --- */
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('instBtn').hidden=false});
 $('instBtn').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoice;inst=null;$('instBtn').hidden=true};
@@ -731,4 +732,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-22.4" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-25.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
