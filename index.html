@@ -61,7 +61,7 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
  <div class="wrap">
   <div class="logo">
    <img class="mark" src="logo.png" width="76" height="66" alt="Logo Pusat Tuisyen Sinergi Gemilang">
-   <div><h1>Rekod bacaan murid</h1><div id="who" class="who"></div><div id="status" role="status"></div></div>
+   <div><h1>Rekod bacaan murid</h1><div id="who" class="who"></div><div id="hariIni" style="color:#fff;font-weight:600"></div><div id="status" role="status"></div></div>
    <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
   </div>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
@@ -298,7 +298,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-25.1';
+const VER='2026-12-26.1';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -380,7 +380,8 @@ function norm(){R.school||=PUSAT;R.p??={};R.cp??=[];PROG=progs(R);if(!Object.has
  D=R.p[R.prog];useProg()}
 function setProg(k){R.prog=k;$('stuForm').hidden=true;for(const i of['logMsg','clsMsg','matMsg','gfMsg'])$(i).textContent='';$('lSec').value='';$('lUpto').value='';$('lComp').value='';renderAll();$('lLang').value=P.lang;srcT();syncK();save();tab()}
 $('prog').onclick=e=>{const b=e.target.closest('[data-prog]');if(e.target.id==='addProg'){location.hash='tetapan';setTimeout(()=>{openCp(null);$('cpCard').scrollIntoView({block:'start'});$('cpName').focus()},150);return}if(b&&b.dataset.prog!==R.prog)setProg(b.dataset.prog)};
-function head(){
+const tarikhAtas=()=>{const t=HRP[hari(today())]+', '+fd(today());if($('hariIni').textContent!==t)$('hariIni').textContent=t};setInterval(tarikhAtas,3e4);
+function head(){tarikhAtas();
  $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
  const ref=R.backupAt||R.since;$('bakBar').hidden=CLOUD||!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
  $('bakInfo').textContent=R.backupAt?'Sandaran terakhir: '+fd(R.backupAt)+'.':'Belum pernah membuat sandaran.';
@@ -732,4 +733,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-25.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-26.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
