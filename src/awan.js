@@ -78,9 +78,12 @@ function gabung(){const o={cp:[],p:{}};
  return APP.clean(o)}
 const namaG=e=>e===me&&utama?'Saya':guru.find(g=>g.emel===e)?.nama||e;
 
+// Jumlah murid setiap guru, mengikut turutan yang sama seperti awalan id dalam gabung()
+function ringkas(){return[...S.keys()].map(e=>{const r=bersih(e),pr=APP.progs(r),V=Object.entries(r.p).filter(([,d])=>d.students.length);
+ return{emel:e,saya:e===me,nama:namaG(e),aktif:e===me||!!guru.find(g=>g.emel===e)?.aktif,n:new Set(V.flatMap(([,d])=>d.students.map(s=>s.id))).size,kelas:Object.values(r.p).reduce((a,d)=>a+(d.classes||[]).length,0),prog:V.map(([k,d])=>[pr[k].name,d.students.length])}})}
 let papSiap='';
 function papar(){const L=[...S.values()];if(!L.length||!L.every(s=>s.siap)){if(H.hasAttribute('data-masuk'))$('status').textContent='Memuatkan…';else gate('Memuatkan rekod…',{out:true});return}
- const R=ruang===SEMUA?gabung():bersih(ruang);if(ruang!==SEMUA)R.teacher||=ruang===me?nama:namaG(ruang);
+ const R=ruang===SEMUA?gabung():bersih(ruang);APP.ringkas=ruang===SEMUA?ringkas():null;if(ruang!==SEMUA)R.teacher||=ruang===me?nama:namaG(ruang);
  const baru=papSiap!==ruang;
  if(baru||canon([...rata(R)])!==canon([...rata(APP.R)]))APP.set(R,baru);
  if(baru){papSiap=ruang;H.toggleAttribute('data-lihat',ruang===SEMUA)}

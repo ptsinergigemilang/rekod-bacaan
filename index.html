@@ -111,6 +111,9 @@ html[data-lihat] :is(.khari,.kmasa){pointer-events:none}
 /* data-guru: ditetapkan oleh awan.js untuk akaun guru; laporan ibu bapa hanya untuk akaun utama */
 html[data-guru] :is(#laporan,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
 @media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(4,1fr)!important}}
+.lihat{display:flex;align-items:center;gap:6px;margin:0 0 14px}.lihat span{margin-right:auto;font-weight:700}.lihat button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}.lihat button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
+.sen{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:15px}.sen caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}.sen th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:4px 6px}.sen td{border-top:1.5px solid var(--line);padding:4px 6px;overflow-wrap:anywhere;vertical-align:middle}.sen td .small{margin:-8px 0 6px}.sen .no{width:2.2em;color:var(--mute)}.sen .ka{text-align:right;white-space:nowrap}
+.sen button{min-height:44px;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.sen tfoot td{font-weight:700;padding:10px 6px}
 #gate{display:none;padding-top:32px;padding-bottom:48px}#gate .card{max-width:520px;margin:0 auto;text-align:center}#gate img{width:190px;height:auto;background:#2d2a5c;border-radius:22px;padding:18px}
 html[data-awan]:not([data-masuk]) #gate{display:block}
 html[data-awan]:not([data-masuk]) :is(main,#tabs,#prog,#ruangBox,#naikBar,#sampBar,#status){display:none!important}
@@ -223,7 +226,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 <section id="murid" hidden="">
  <style>
  .sTop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}.sTop b{display:block;font-size:clamp(30px,5vw,42px);font-weight:800;line-height:1;color:var(--blue2)}
- .scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+ .scards[hidden]{display:none}.scards:not([hidden]){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
  .sc{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}.sc h3{font-size:20px}
  .kbar{height:10px;background:var(--panel);border-radius:5px;overflow:hidden;margin-top:4px}.kbar i{display:block;height:100%;background:var(--blue2)}
  .sc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}.sc dt{color:var(--mute)}.sc dd{margin:0}
@@ -231,6 +234,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  a.btn{display:inline-flex;align-items:center;text-decoration:none}
  </style>
  <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
+ <div class="card" id="gRing" hidden></div>
  <div class="card" id="clsCard"><h2>Kelas</h2><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
  <div class="sTop" id="stuSum"></div>
  <div class="acts" style="margin-bottom:14px"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div>
@@ -251,6 +255,8 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan</button><button class="btn alt" type="button" id="cancelStu">Batal</button><span class="small" id="stuMsg"></span></div>
  </form>
  <div class="ctrl" id="stuCari" style="margin-top:22px"><div><label class="lbl" for="sFCls">Kelas</label><select id="sFCls"></select></div><div><label class="lbl" for="sQ">Cari murid</label><input id="sQ" placeholder="Nama murid"></div><div><label class="lbl" for="sSort">Susun ikut</label><select id="sSort"><option value="nama">Nama</option><option value="k" data-t="{U} (paling rendah dahulu)"></option><option value="last">Paling lama tidak membaca</option></select></div></div>
+ <div class="lihat" role="group" aria-label="Paparan murid"><span id="stuBil" role="status"></span><button type="button" data-lihatm="kad">Kad</button><button type="button" data-lihatm="senarai">Senarai</button></div>
+ <div id="stuList" hidden></div>
  <div id="stuCards" class="scards"></div>
 </section>
 <section id="tetapan" hidden>
@@ -301,7 +307,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-26.2';
+const VER='2026-12-26.3';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -479,6 +485,19 @@ function logs(){
  $('logRows').innerHTML=L.slice(0,40).map(l=>`<tr><td>${fd(l.date)}</td><td>${esc(stu(l.sid)?.name||'?')}</td><td><b>${l.k?esc(CD(l.k)):'–'}</b> <span class="small">${l.k?esc(LVs[l.k-1]):''}</span></td><td>${l.s1&&l.k?esc(SK[l.k-1][0]+': '+ST2[l.s1]+' · '+SK[l.k-1][1]+': '+ST2[l.s2]):esc(ST[l.st]||'–')}</td><td>${esc(l.title)}${l.sec?` <span class="small">${esc(l.sec)}</span>`:''}${l.upto?` <span class="small">hingga m/s ${esc(l.upto)}</span>`:''}</td><td class="stars">${stars(+l.comp||0)}</td><td>${esc(l.note)}</td><td><button class="del" data-log="${esc(l.id)}">Padam</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada rekod.</td></tr>';
  $('logMore').textContent=L.length>40?`Menunjukkan 40 daripada ${L.length} rekod.`:'';
 }
+// Paparan murid: kad atau senarai. Pilihan diingat dalam peranti; paparan semua guru bermula dengan senarai
+let caraL='';try{caraL=localStorage.getItem(KEY+'_cara')||''}catch(e){}
+const semuaG=()=>self.APP?.ringkas||null,cara=()=>caraL||(semuaG()?'senarai':'kad');
+function senaraiM(rows){const G=semuaG(),lv=s=>R.prog==='mg'?NM(s.level):CD(s.level),kn=c=>G?(c||'').split(' · ').slice(0,-1).join(' · '):c,B=new Map();
+ for(const x of rows){const k=G?(G[parseInt(x.s.id,10)]?.nama||'?'):(x.s.cls||'Tanpa kelas');B.has(k)?B.get(k).push(x):B.set(k,[x])}
+ const K=[...B.keys()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ return K.map(k=>`<table class="sen"><caption>${esc(k)} <span class="small">· ${B.get(k).length} murid</span></caption><thead><tr><th class="no">No.</th><th>Nama</th><th>${P.U}</th><th class="ka">Hadir 30 hari</th></tr></thead><tbody>${B.get(k).map(({s,n30},i)=>`<tr><td class="no">${i+1}</td><td><button type="button" data-buka="${esc(s.id)}">${esc(s.name)}</button>${G&&s.cls?`<div class="small">${esc(kn(s.cls))}</div>`:''}</td><td>${esc(lv(s))}</td><td class="ka">${n30[1]?n30[0]+'/'+n30[1]:'–'}</td></tr>`).join('')}</tbody></table>`).join('')||'<p class="small">Tiada murid untuk dipaparkan.</p>'}
+function ringG(){const G=semuaG();$('gRing').hidden=!G;if(!G)return;
+ $('gRing').innerHTML=`<table class="sen" style="margin:0"><caption>Jumlah murid setiap guru</caption><thead><tr><th>Guru</th><th class="ka">Kelas</th><th class="ka">Murid</th></tr></thead><tbody>${G.filter(g=>g.n||!g.saya).map(g=>`<tr><td><button type="button" data-ruang="${esc(g.emel)}">${esc(g.nama)}</button><div class="small">${esc([...g.prog.map(([k,n])=>k+' '+n),...(g.aktif?[]:['akses dihentikan'])].join(' · ')||'Belum ada murid')}</div></td><td class="ka">${g.kelas}</td><td class="ka"><b>${g.n}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>Jumlah</td><td class="ka">${G.reduce((a,g)=>a+g.kelas,0)}</td><td class="ka">${G.reduce((a,g)=>a+g.n,0)}</td></tr></tfoot></table><p class="small" style="margin:8px 0 0">Semua program. Murid yang ikut lebih daripada satu program dengan guru yang sama dikira sekali. Tekan nama guru untuk melihat kelasnya.</p>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lihatm]'),b=e.target.closest('[data-buka]'),c=e.target.closest('[data-ruang]');
+ if(a){caraL=a.dataset.lihatm;try{localStorage.setItem(KEY+'_cara',caraL)}catch(x){}students()}
+ else if(b){caraL='kad';students();const k=[...document.querySelectorAll('.sc')].find(x=>x.dataset.sid===b.dataset.buka);if(k){k.scrollIntoView({block:'center'});k.tabIndex=-1;k.focus({preventScroll:true})}try{caraL=localStorage.getItem(KEY+'_cara')||''}catch(x){}}
+ else if(c){$('ruang').value=c.dataset.ruang;$('ruang').dispatchEvent(new Event('change'));scrollTo(0,0)}});
 function students(){
  const t=new Date();t.setHours(0,0,0,0);const f30=new Date(t);f30.setDate(t.getDate()-29);
  const mk={},info=D.students.map(s=>{const L=D.logs.filter(l=>l.sid===s.id);const last=L.reduce((a,l)=>!a||l.date>a?l.date:a,'');const L30=L.filter(l=>pd(l.date)>=f30);return{s,last,n30:hadirM(s,ymd(f30),ymd(t),mk),m30:L30.reduce((a,l)=>a+(+l.mins||0),0),nm:Object.keys(s.mastered||{}).length,ba:lastBA(s.id),dg:last?Math.round((t-pd(last))/864e5):null}});
@@ -490,7 +509,7 @@ function students(){
  const fc=$('sFCls').value;const rows=info.filter(x=>(!fc||x.s.cls===fc)&&(!q||x.s.name.toLowerCase().includes(q)));
  rows.sort(so==='k'?(a,b)=>a.s.level-b.s.level:so==='last'?(a,b)=>(b.dg??1e9)-(a.dg??1e9):(a,b)=>a.s.name.localeCompare(b.s.name));
  $('stuCards').innerHTML=rows.map(({s,last,n30,m30,nm,ba,dg})=>{const sk=(s.sk||{})[s.level]||[];const done=(s.mastered||{})[s.level];
-  return `<article class="sc"><div><h3>${esc(s.name)}</h3><div class="small">${esc(s.cls||'–')}${s.sex?' · '+(s.sex==='L'?'Lelaki':'Perempuan'):''}</div></div>
+  return `<article class="sc" data-sid="${esc(s.id)}"><div><h3>${esc(s.name)}</h3><div class="small">${esc(s.cls||'–')}${s.sex?' · '+(s.sex==='L'?'Lelaki':'Perempuan'):''}</div></div>
   <div><div style="display:flex;justify-content:space-between;gap:8px;font-size:15px"><b>${R.prog==='mg'?NM(s.level):NM(s.level)+'/'+LV.length}</b><span class="small">${nm} ${P.U.toLowerCase()} dikuasai</span></div><div class="kbar"><i style="width:${nm/LV.length*100}%"></i></div>
   <div class="small" style="margin-top:6px">${esc(LV[s.level-1])}</div>
   <div style="font-size:15px;margin-top:2px">${done?'✔ Semua '+P.U.toLowerCase()+' dikuasai':s.level===P.open?'Bacaan berterusan':SK[s.level-1].map((n,i)=>`${sk[i]?'✔':'○'} ${esc(n)}`).join(' &nbsp; ')}</div></div>
@@ -500,6 +519,7 @@ function students(){
   <dt>Penjaga</dt><dd>${esc(s.parent||'–')}${s.phone?' · '+esc(s.phone):''}</dd>
   ${s.note?`<dt>Catatan</dt><dd>${esc(s.note)}</dd>`:''}</dl>
   <div class="acts"><button class="btn sun" data-go="laporan" data-id="${esc(s.id)}">Laporan</button><button class="btn" data-go="rekod" data-id="${esc(s.id)}">Catat bacaan</button><button class="btn alt" data-ed="${esc(s.id)}">Edit</button><button class="del" data-stu="${esc(s.id)}">Padam</button></div></article>`}).join('')||'<p class="small">Tiada murid untuk dipaparkan. Tekan “+ Tambah murid”.</p>';
+ {const L=cara()==='senarai';$('stuCards').hidden=L;$('stuList').hidden=!L;$('stuList').innerHTML=L?senaraiM(rows):'';$('stuBil').textContent=rows.length+' murid '+P.name;document.querySelectorAll('[data-lihatm]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lihatm==='senarai')===L));ringG()}
  if(!D.students.length&&$('stuForm').hidden)openStu(null,1);
 }
 function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const n=D.students.filter(s=>s.cls===c).length,j=(D.jad||[]).find(x=>x.c===c)||{h:[],m:''};return `<div class="kls"><div class="khead"><b>${esc(c)}</b><span class="small">${n} murid</span><button type="button" class="kdel" data-delcls="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button></div>
@@ -723,7 +743,7 @@ document.addEventListener('submit',()=>navigator.storage?.persist?.().catch(()=>
 let day=today();document.addEventListener('visibilitychange',()=>{const n=today();if(!document.hidden&&n!==day){if($('lDate').value===day)$('lDate').value=n;day=n;renderAll();lSum()}});
 
 // Sambungan untuk awan.js. Borang yang sedang diisi dikekalkan apabila data baharu tiba dari peranti lain.
-self.APP={get R(){return R},clean:cleanAll,cnt,tab,simpan:null,set(r,baru){
+self.APP={get R(){return R},clean:cleanAll,cnt,tab,progs,ringkas:null,simpan:null,set(r,baru){
  const el=baru?[]:[...document.querySelectorAll('#stuForm :is(input,select),#logForm :is(input,select,textarea),#cpForm :is(input,textarea),#rSid,#rCls,#dCls,#sFCls,#fSid')].map(e=>[e,e.value]),k=$('komen'),kv=document.activeElement===k?k.value:null;
  r.prog=R.prog;if(baru)try{r.prog=localStorage.getItem(KEY+'_prog')||'bm'}catch(e){}
  if(R.backupAt)r.backupAt=R.backupAt;R=r;if(baru)$('stuForm').hidden=$('cpForm').hidden=true;renderAll();
@@ -736,4 +756,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-26.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-26.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
