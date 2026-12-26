@@ -12,6 +12,13 @@
 <style>
 @font-face{font-family:Lexend;src:url(lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12112b);--ink:light-dark(#1b1a38,#f1f0fa);--mute:light-dark(#5c5a78,#b1afd0);--blue:light-dark(#2d2a5c,#403c86);--blue2:light-dark(#2d2a5c,#f9ed12);--sun:#f9ed12;--coral:light-dark(#cf3f22,#ff8a6e);--panel:light-dark(#f1f0f8,#1f1d47);--line:light-dark(#d9d7e8,#37346b);--field:light-dark(#fff,#12112b);--focus:light-dark(#6a63d8,#f9ed12)}
+/* warna program: bm guna warna asal; c0–c3 untuk program tambahan, bergilir */
+html[data-warna=ph]{--blue:light-dark(#8a1c4a,#a13366);--blue2:light-dark(#8a1c4a,#f9ed12);--panel:light-dark(#faf0f4,#32162a);--line:light-dark(#ecd3de,#5d2c47);--bg:light-dark(#fff,#1e0f18);--field:light-dark(#fff,#1e0f18);--focus:light-dark(#b02a62,#f9ed12)}
+html[data-warna=mg]{--blue:light-dark(#14573a,#1f6b49);--blue2:light-dark(#14573a,#f9ed12);--panel:light-dark(#edf6f1,#15342a);--line:light-dark(#cde3d7,#2d5a48);--bg:light-dark(#fff,#0d1c16);--field:light-dark(#fff,#0d1c16);--focus:light-dark(#1d8a5b,#f9ed12)}
+html[data-warna=c0]{--blue:light-dark(#0d5672,#1c7093);--blue2:light-dark(#0d5672,#f9ed12);--panel:light-dark(#ebf4f8,#123040);--line:light-dark(#cbdfe8,#2b5468);--bg:light-dark(#fff,#0c1a22);--field:light-dark(#fff,#0c1a22);--focus:light-dark(#1a82ab,#f9ed12)}
+html[data-warna=c1]{--blue:light-dark(#6e3d12,#8f5420);--blue2:light-dark(#6e3d12,#f9ed12);--panel:light-dark(#f9f2ea,#36230f);--line:light-dark(#e8d9c7,#5e4022);--bg:light-dark(#fff,#1f150b);--field:light-dark(#fff,#1f150b);--focus:light-dark(#a5611f,#f9ed12)}
+html[data-warna=c2]{--blue:light-dark(#6a2a86,#8240a0);--blue2:light-dark(#6a2a86,#f9ed12);--panel:light-dark(#f6eff9,#2e1838);--line:light-dark(#e2d2ea,#533063);--bg:light-dark(#fff,#1a0e20);--field:light-dark(#fff,#1a0e20);--focus:light-dark(#9440ba,#f9ed12)}
+html[data-warna=c3]{--blue:light-dark(#434a57,#5b6474);--blue2:light-dark(#434a57,#f9ed12);--panel:light-dark(#f1f2f5,#262a33);--line:light-dark(#d8dbe2,#464d5b);--bg:light-dark(#fff,#15171c);--field:light-dark(#fff,#15171c);--focus:light-dark(#66728a,#f9ed12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
@@ -307,7 +314,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-26.3';
+const VER='2026-12-26.4';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -335,7 +342,8 @@ const mkProg=d=>({custom:1,LV:d.lv,LVs:d.lv,LVEX:d.lv.map(()=>''),SK:d.lv.map(()
 const progs=r=>({...BASE,...Object.fromEntries((r.cp||[]).map(d=>[d.id,mkProg(d)]))});
 let PROG=BASE;
 const NM=k=>P.nm(+k),CD=k=>P.cd(+k),FL=(k,s=' – ')=>NM(k)+(LV[k-1]?s+LV[k-1]:''),mt=(m,b)=>m+(b?(m==="Iqra'"?' ':' Buku ')+b:'');
-function useProg(){const had=$('prog').contains(document.activeElement);P=PROG[R.prog];({LV,LVs,LVEX,SK}=P);const m={a:P.act||'membaca',u:P.U.toLowerCase(),U:P.U,C:P.C,j:P.j};
+function useProg(){const had=$('prog').contains(document.activeElement);P=PROG[R.prog];({LV,LVs,LVEX,SK}=P);
+ {const H=document.documentElement,i=(R.cp||[]).findIndex(d=>d.id===R.prog);H.dataset.warna=i<0?R.prog:'c'+i%4;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.querySelector('header')).backgroundColor}const m={a:P.act||'membaca',u:P.U.toLowerCase(),U:P.U,C:P.C,j:P.j};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t.replace(/\{(\w)\}/g,(_,k)=>m[k]));
  $('prog').innerHTML=Object.entries(PROG).map(([k,q])=>`<button type="button" data-prog="${esc(k)}">${esc(q.name)}</button>`).join('')+'<button type="button" id="addProg" aria-label="Tambah program sendiri">+</button>';
  document.querySelectorAll('#prog [data-prog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prog===R.prog));
@@ -756,4 +764,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-26.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-26.4" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
