@@ -223,7 +223,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
    <div><label class="lbl" for="lDate">Tarikh</label><input type="date" id="lDate" required=""></div>
    <div><label class="lbl" for="lLang">Bahasa</label><select id="lLang"><option>BM</option><option>BI</option><option>Arab</option><option>Mandarin</option><option>Tamil</option><option>Lain-lain</option></select></div>
   </div></details>
-  <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan rekod</button><span class="small" id="logMsg"></span></div>
+  <div class="acts" style="margin-top:14px"><button class="btn" type="submit" id="lSave">Simpan rekod</button><button class="btn alt" type="button" id="lCancel" hidden>Batal edit</button><span class="small" id="logMsg"></span></div>
  </form>
  <div class="card" id="matCard"><h2>Senarai bahan bacaan</h2><p class="small" style="margin:0 0 10px">Bahan dalam senarai ini muncul sebagai pilihan dalam borang di atas.</p><div class="chips" id="matList"></div><div class="acts" style="margin-top:12px"><input id="newMat" placeholder="Contoh: Buku teks BM Tahun 1" style="max-width:320px;background:var(--bg)" aria-label="Nama bahan bacaan baru"><button class="btn" type="button" id="addMat">Tambah bahan</button><span class="small" id="matMsg"></span></div></div>
  <h2 style="font-size:24px;margin-bottom:10px">Rekod terkini</h2>
@@ -316,7 +316,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-26.6';
+const VER='2026-12-26.7';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -494,7 +494,7 @@ function report(){
 /* --- senarai rekod --- */
 function logs(){
  const f=$('fSid').value;const L=D.logs.filter(l=>!f||l.sid===f).sort((a,b)=>a.date<b.date?1:-1);
- $('logRows').innerHTML=L.slice(0,40).map(l=>`<tr><td>${fd(l.date)}</td><td>${esc(stu(l.sid)?.name||'?')}</td><td><b>${l.k?esc(CD(l.k)):'–'}</b> <span class="small">${l.k?esc(LVs[l.k-1]):''}</span></td><td>${l.s1&&l.k?esc(SK[l.k-1][0]+': '+ST2[l.s1]+' · '+SK[l.k-1][1]+': '+ST2[l.s2]):esc(ST[l.st]||'–')}</td><td>${esc(l.title)}${l.sec?` <span class="small">${esc(l.sec)}</span>`:''}${l.upto?` <span class="small">hingga m/s ${esc(l.upto)}</span>`:''}</td><td class="stars">${stars(+l.comp||0)}</td><td>${esc(l.note)}</td><td><button class="del" data-log="${esc(l.id)}">Padam</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada rekod.</td></tr>';
+ $('logRows').innerHTML=L.slice(0,40).map(l=>`<tr><td>${fd(l.date)}</td><td>${esc(stu(l.sid)?.name||'?')}</td><td><b>${l.k?esc(CD(l.k)):'–'}</b> <span class="small">${l.k?esc(LVs[l.k-1]):''}</span></td><td>${l.s1&&l.k?esc(SK[l.k-1][0]+': '+ST2[l.s1]+' · '+SK[l.k-1][1]+': '+ST2[l.s2]):esc(ST[l.st]||'–')}</td><td>${esc(l.title)}${l.sec?` <span class="small">${esc(l.sec)}</span>`:''}${l.upto?` <span class="small">hingga m/s ${esc(l.upto)}</span>`:''}</td><td class="stars">${stars(+l.comp||0)}</td><td>${esc(l.note)}</td><td style="white-space:nowrap"><button class="del" style="color:var(--blue2)" data-editlog="${esc(l.id)}">Edit</button><button class="del" data-log="${esc(l.id)}">Padam</button></td></tr>`).join('')||'<tr><td colspan="8">Belum ada rekod.</td></tr>';
  $('logMore').textContent=L.length>40?`Menunjukkan 40 daripada ${L.length} rekod.`:'';
 }
 // Paparan murid: kad atau senarai. Pilihan diingat dalam peranti; paparan semua guru bermula dengan senarai
@@ -597,12 +597,23 @@ $('copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(lastText)
 $('logForm').onsubmit=e=>{e.preventDefault();if($('lSrc').value==='__new'){$('logMsg').textContent='Tekan "Tambah" untuk bahan baru dahulu, atau pilih bahan lain.';return}if(!stu($('lSid').value)){$('logMsg').textContent='Tambah murid dahulu.';return}
  const s=stu($('lSid').value),k=+$('lK').value||s.level,s1=$('lS1').value,s2=$('lS2').value,st=s1==='kuasai'&&s2==='kuasai'?'kuasai':s1==='belum'&&s2==='belum'?'belum':'latih',dt=$('lDate').value;let msg='Rekod disimpan.';
  const sv=$('lSrc').value,ba=sv!=='lain'&&!!sv,bk=ba?(+$('lBk').value||null):null,upto=+$('lUpto').value||null,sec=$('secBox').hidden?'':$('lSec').value.trim(),ttl=ba?mt(sv,bk):$('lTitle').value.trim();
- D.logs.push({id:uid(),sid:s.id,date:dt,k,st,s1,s2,title:ttl,mat:ba?sv:'',bk,upto,lang:$('lLang').value,comp:+$('lComp').value,note:$('lNote').value.trim(),...(sec?{sec}:{})});
+ const rec={sid:s.id,date:dt,k,st,s1,s2,title:ttl,mat:ba?sv:'',bk,upto,lang:$('lLang').value,comp:+$('lComp').value,note:$('lNote').value.trim(),...(sec?{sec}:{})};
+ const eo=EDIT&&D.logs.find(x=>x.id===EDIT);if(eo){if(!sec)delete eo.sec;Object.assign(eo,rec)}else D.logs.push({id:uid(),...rec});
  const sk=k===P.open?[null,null]:(s.sk??={})[k]??=[null,null];if(s1==='kuasai'&&!sk[0])sk[0]=dt;if(s2==='kuasai'&&!sk[1])sk[1]=dt;
  msg=`Rekod disimpan. ${NM(k)}: ${SK[k-1][0]} ${sk[0]?'✔':'belum dikuasai'}, ${SK[k-1][1]} ${sk[1]?'✔':'belum dikuasai'}.`;
  if(k===P.open)msg=`Rekod ${NM(k)} disimpan.`;
  if(k!==P.open&&sk[0]&&sk[1]&&!(s.mastered||{})[k]){(s.mastered??={})[k]=dt;if(k>=s.level&&k<LV.length){s.level=k+1;msg=`Tahniah! ${s.name} menguasai ${NM(k)} dan dinaikkan ke ${NM(k+1)}.`}else if(k===LV.length){s.level=k;msg=`Tahniah! ${s.name} telah menguasai semua ${P.U.toLowerCase()}.`}}
- $('lTitle').value='';$('lNote').value='';$('lSec').value='';$('lComp').value='';$('lS1').value='latih';$('lS2').value='latih';$('lUpto').value='';$('logMsg').textContent=msg;renderAll();syncK();save()};
+ $('lTitle').value='';$('lNote').value='';$('lSec').value='';$('lComp').value='';$('lS1').value='latih';$('lS2').value='latih';$('lUpto').value='';if(eo)msg='Rekod dikemas kini. '+msg.replace(/^Rekod disimpan\.\s*/,'');EDIT=null;editUI();$('logMsg').textContent=msg;renderAll();syncK();save()};
+let EDIT=null;
+function editUI(){const on=!!EDIT;$('lSave').textContent=on?'Kemas kini rekod':'Simpan rekod';$('lCancel').hidden=!on;$('logForm').style.outline=on?'3px solid var(--sun)':''}
+function endEdit(){EDIT=null;$('lTitle').value='';$('lNote').value='';$('lSec').value='';$('lComp').value='';$('lS1').value='latih';$('lS2').value='latih';$('lUpto').value='';$('lDate').value=today();editUI();syncK()}
+$('lCancel').onclick=()=>{endEdit();$('logMsg').textContent='Edit dibatalkan.'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-editlog]');if(!b)return;const l=D.logs.find(x=>x.id===b.dataset.editlog);if(!l)return;const s=stu(l.sid);if(!s){$('logMsg').textContent='Murid untuk rekod ini tiada lagi.';return}
+ EDIT=l.id;$('lCls').value=(D.classes||[]).includes(s.cls)?s.cls:'';fillSelects();$('lSid').value=l.sid;syncK();
+ $('lDate').value=l.date;if(l.k)$('lK').value=l.k;kHint();$('lS1').value=l.s1||'latih';$('lS2').value=l.s2||'latih';
+ if(l.mat&&(D.mats||[]).includes(l.mat))$('lSrc').value=l.mat;else{$('lSrc').value='lain';$('lTitle').value=l.title||''}srcT();$('lBk').value=l.bk||'';$('lUpto').value=l.upto||'';
+ $('lSec').value=l.sec||'';$('lLang').value=l.lang||'BM';$('lComp').value=l.comp?String(l.comp):'';$('lNote').value=l.note||'';
+ editUI();$('logMsg').textContent=`Sedang edit rekod ${s.name}, ${fd(l.date)}. Tekan "Kemas kini rekod" untuk simpan.`;try{lSum()}catch(x){}$('logForm').scrollIntoView({behavior:'smooth',block:'start'})});
 const F=['name','cls','sex','parent','phone','note'],FI={name:'sName',cls:'sCls',sex:'sSex',parent:'sParent',phone:'sPhone',note:'sNote'};
 function openStu(s,quiet){$('stuForm').hidden=false;$('sId').value=s?s.id:'';$('stuFormH').textContent=s?'Kemas kini maklumat murid':'Tambah murid';const lc=$('sFCls').value||(D.students.length?D.students[D.students.length-1].cls||'':'');F.forEach(k=>$(FI[k]).value=s?(s[k]||''):(k==='cls'?lc:''));{const own=new Set(D.students.map(x=>x.id)),m=new Map();if(!s)for(const d of each())for(const x of d.students)if(!own.has(x.id))m.set(x.id,x);
  $('pickBox').hidden=!m.size;$('sPick').innerHTML='<option value="">— Murid baru —</option>'+[...m.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.cls?' ('+esc(x.cls)+')':''}</option>`).join('')}
@@ -630,7 +641,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-
  location.hash=b.dataset.go;scrollTo(0,0)});
 document.addEventListener('click',e=>{const b=e.target.closest('.del');if(!b||b.id==='wipe')return;
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti padam?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Padam'}},4000);return}
- if(b.dataset.log)D.logs=D.logs.filter(l=>l.id!==b.dataset.log);
+ if(b.dataset.log){D.logs=D.logs.filter(l=>l.id!==b.dataset.log);if(EDIT===b.dataset.log)endEdit()}
  if(b.dataset.stu){D.students=D.students.filter(s=>s.id!==b.dataset.stu);D.logs=D.logs.filter(l=>l.sid!==b.dataset.stu)}
  renderAll();if(b.dataset.stu)syncK();save()});
 document.addEventListener('change',e=>{const t=e.target;
@@ -770,4 +781,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-26.6" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-26.7" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
