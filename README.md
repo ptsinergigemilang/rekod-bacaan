@@ -17,4 +17,6 @@ Rekod murid disimpan dalam Firebase (projek `rekod-ptsg`) dan hanya boleh dibaca
 
 `src/firestore.rules` ialah peraturan akses. Gantikan `EMEL_AKAUN_UTAMA` dengan e-mel pentadbir, kemudian tampal di Firebase › Firestore › Rules.
 
+Nama dan telefon penjaga disimpan di `data/<akaun utama>/penjaga/<e-mel guru>`, bukan bersama rekod guru, supaya guru tidak boleh membacanya.
+
 Fon Lexend: lihat `lexend-LICENSE.txt`.
