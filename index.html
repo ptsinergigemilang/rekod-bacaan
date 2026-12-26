@@ -108,6 +108,9 @@ main section{padding:28px 0 56px}
 .khari{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:440px}.khari button{min-height:44px;padding:0;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.khari button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
 .kmasa{display:flex;align-items:center;gap:10px;margin-top:8px}.kmasa input{width:auto;min-width:130px}
 html[data-lihat] :is(.khari,.kmasa){pointer-events:none}
+/* data-guru: ditetapkan oleh awan.js untuk akaun guru; laporan ibu bapa hanya untuk akaun utama */
+html[data-guru] :is(#laporan,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
+@media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(4,1fr)!important}}
 #gate{display:none;padding-top:32px;padding-bottom:48px}#gate .card{max-width:520px;margin:0 auto;text-align:center}#gate img{width:190px;height:auto;background:#2d2a5c;border-radius:22px;padding:18px}
 html[data-awan]:not([data-masuk]) #gate{display:block}
 html[data-awan]:not([data-masuk]) :is(main,#tabs,#prog,#ruangBox,#naikBar,#sampBar,#status){display:none!important}
@@ -122,7 +125,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 <main class="wrap">
 <section id="mula" hidden>
  <div class="card"><h2>Selamat datang, cikgu</h2>
- <p style="max-width:65ch;margin-top:0">Tambah kelas dan murid, catat setiap sesi membaca, kemudian hantar laporan kepada ibu bapa. Rekod disimpan dalam talian. Hanya cikgu dan pentadbir pusat boleh melihatnya.</p>
+ <p style="max-width:65ch;margin-top:0">Tambah kelas dan murid, catat setiap sesi membaca<span class="utamaSahaja">, kemudian hantar laporan kepada ibu bapa</span>. Rekod disimpan dalam talian. Hanya cikgu dan pentadbir pusat boleh melihatnya.</p>
  <div class="acts"><button class="btn" type="button" id="goStart">Mula dengan kelas saya</button><button class="btn alt" type="button" id="goSample">Cuba dengan data contoh</button><button class="btn alt" type="button" id="goRestore">Saya ada fail sandaran</button></div></div>
 </section>
 <section id="dashboard" hidden="">
@@ -252,7 +255,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 </section>
 <section id="tetapan" hidden>
  <div class="card" id="akaunCard"><h2>Akaun</h2><p style="margin:0 0 12px;overflow-wrap:anywhere">Log masuk sebagai <b id="akaun"></b></p><div class="acts"><button class="btn alt" type="button" id="outBtn">Log keluar</button><span class="small" id="outMsg" role="status"></span></div></div>
- <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
+ <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja, tanpa laporan ibu bapa. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
   <div id="gList"></div><form id="gForm" style="margin-top:16px"><div class="grid2"><div><label class="lbl" for="gNama">Nama guru</label><input id="gNama" required maxlength="60" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="gEmel">E-mel Google</label><input id="gEmel" type="email" required autocapitalize="none" placeholder="nama@gmail.com"></div></div><div class="acts" style="margin-top:14px"><button class="btn" type="submit">Tambah guru</button><span class="small" id="gMsg" role="status"></span></div></form></div>
  <form class="card" id="profForm"><h2>Maklumat guru</h2><p class="small" style="margin:0 0 12px">Dipaparkan dalam laporan kepada ibu bapa.</p>
   <div class="grid2"><div><label class="lbl" for="pName">Nama guru</label><input id="pName" autocomplete="name" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="pSch">Pusat</label><input id="pSch" autocomplete="organization" placeholder="Pusat Tuisyen Sinergi Gemilang"></div></div>
@@ -298,7 +301,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-26.1';
+const VER='2026-12-26.2';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -390,7 +393,7 @@ function head(){tarikhAtas();
 
 /* --- tab --- */
 const TABS=['dashboard','laporan','rekod','murid','tetapan'];
-const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'dashboard'};
+const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!(h==='laporan'&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
 function tab(){const t=tabNow();TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
 
@@ -733,4 +736,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-26.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-26.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>

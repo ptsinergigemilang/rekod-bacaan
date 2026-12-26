@@ -143,7 +143,7 @@ $('gList').onclick=e=>{const b=e.target.closest('[data-guru]');if(!b)return;cons
  if(g.aktif&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti hentikan?';return}
  setDoc(doc(db,'guru',g.emel),{nama:g.nama||'',aktif:!g.aktif}).catch(()=>{$('gMsg').textContent='Tidak dapat mengubah akses. Cuba lagi.'});$('gMsg').textContent=g.aktif?`Akses ${g.nama} dihentikan. Rekodnya masih boleh dilihat di sini.`:`${g.nama} boleh log masuk semula.`};
 
-function mula(p){utama=p==='utama';$('akaun').textContent=me+(utama?' (akaun utama)':'');$('ruangBox').hidden=$('guruCard').hidden=!utama;
+function mula(p){utama=p==='utama';H.toggleAttribute('data-guru',!utama);$('akaun').textContent=me+(utama?' (akaun utama)':'');$('ruangBox').hidden=$('guruCard').hidden=!utama;
  APP.simpan=simpan;gate('Memuatkan rekod…',{out:true});
  if(!utama){ruang=me;langgan(me);return}
  let kali=0;unG=onSnapshot(collection(db,'guru'),q=>{guru=q.docs.map(d=>({emel:d.id,...d.data()})).sort((a,b)=>(a.nama||'').localeCompare(b.nama||''));
