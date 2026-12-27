@@ -1,8 +1,8 @@
 # Pengurusan Guru – PTSG
 
-Sistem pengurusan guru Pusat Tuisyen Sinergi Gemilang: maklumat dan status guru, tugasan kelas, jadual, kehadiran, cuti dan kelas ganti, bayaran serta prestasi. Hanya akaun utama boleh masuk.
+Sistem pengurusan guru Pusat Tuisyen Sinergi Gemilang: maklumat dan status guru, tugasan kelas, jadual, kehadiran dan kelas ganti, bayaran serta prestasi. Hanya akaun utama boleh masuk.
 
-App ini berasingan daripada Rekod Bacaan, tetapi menggunakan projek Firebase yang sama (`rekod-ptsg`). Data disimpan di `data/<akaun utama>/` dalam `hrGuru`, `hrKelas`, `hrSesi`, `hrCuti` dan `hrPrestasi`. Senarai `guru` dikongsi: menyahaktifkan guru di sini turut menghentikan aksesnya ke app Rekod Bacaan. Peraturan akses ada di repositori Rekod Bacaan (`src/firestore.rules`).
+App ini berasingan daripada Rekod Bacaan, tetapi menggunakan projek Firebase yang sama (`rekod-ptsg`). Data disimpan di `data/<akaun utama>/` dalam `hrGuru`, `hrKelas`, `hrSesi` dan `hrPrestasi`. Senarai `guru` dikongsi: menyahaktifkan guru di sini turut menghentikan aksesnya ke app Rekod Bacaan. Peraturan akses ada di repositori Rekod Bacaan (`src/firestore.rules`).
 
 **Jangan muat naik data guru atau fail CSV bayaran ke repositori ini.**
 
