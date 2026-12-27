@@ -72,7 +72,7 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
    <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
   </div>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
-  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#guru" aria-label="Pengurusan guru"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v11h-7M3 4v5M13 8h5M13 11h3"/><circle cx="7" cy="12" r="2.5"/><path d="M2 21c0-3 2-5 5-5s5 2 5 5"/></svg><span class="lg">Guru</span><span class="sm">Guru</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
  <div id="ruangBox" hidden><label for="ruang">Guru</label><select id="ruang"></select></div>
  </div>
 </header>
@@ -118,29 +118,6 @@ html[data-lihat] :is(.khari,.kmasa){pointer-events:none}
 /* data-guru: ditetapkan oleh awan.js untuk akaun guru; laporan ibu bapa hanya untuk akaun utama */
 html[data-guru] :is(#laporan,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
 @media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(4,1fr)!important}}
-/* pengurusan guru (src/guru.js), untuk akaun utama sahaja */
-html:not([data-awan]) #tabs a[href="#guru"],html[data-guru] :is(#guru,#tabs a[href="#guru"]){display:none!important}
-html[data-tab=guru] :is(#prog,#ruangBox){display:none}
-@media(max-width:760px){html[data-awan]:not([data-guru]) #tabs{grid-template-columns:repeat(6,minmax(0,1fr))}html[data-awan]:not([data-guru]) #tabs a{font-size:clamp(10px,2.9vw,13px)}}
-#hrTab{display:flex;gap:6px;overflow-x:auto;padding:3px;margin:0 -3px 6px}#hrTab button{flex:none}
-#hrTab button,.hchip button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);cursor:pointer}:is(#hrTab,.hchip) button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
-.hchip{display:flex;flex-wrap:wrap;gap:6px}.hchip button{padding:6px 13px;font-size:14px}.hchip button:disabled{opacity:.45;cursor:default}
-#hrMsg,#hrStat{margin:0;min-height:0}#hrMsg:not(:empty){font-weight:700;padding:6px 0}#hrIsi{margin-top:14px}
-.hbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:18px 0}.hsel{flex:0 1 280px}.htkh{display:flex;flex-wrap:wrap;gap:6px}.htkh input{width:auto}.hh2{font-size:22px;margin:0 0 6px}
-.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.hkad{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.hkad p{margin:0}.hkad .acts{margin-top:auto}.hkh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.hkh h3{font-size:19px;margin-right:auto}
-.hkad dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}.hkad dt{color:var(--mute);font-size:14px}.hkad dd{margin:0}.hkad dl.hn{grid-template-columns:minmax(0,1fr) max-content}
-.htag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--panel);border:1px solid var(--line);white-space:nowrap}.htag.ok{background:var(--blue);border-color:var(--blue);color:#fff}.htag.am{background:var(--sun);border-color:var(--sun);color:#1b1a38}.htag.me{background:none;border-color:var(--coral);color:var(--coral)}
-.hminggu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.hhari h3{font-size:16px;margin-bottom:8px}.hsesi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:10px;margin-bottom:8px;font-size:14px;cursor:pointer;overflow-wrap:anywhere;color:var(--ink)}.hsesi .small{font-size:13px}
-@media(max-width:1000px){.hminggu{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.hhari.kos{display:none}}
-.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 20px;padding:16px 0;border-bottom:1.5px solid var(--line)}.hinfo{display:flex;flex-direction:column;overflow-wrap:anywhere}.hlagi{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:10px}.hlagi:empty{display:none}.hlagi>div{flex:0 1 260px}.hlagi .hjam{flex:0 0 110px}.hlagi p{margin:0;padding-bottom:10px}
-@media(max-width:760px){.hrow{grid-template-columns:minmax(0,1fr)}}
-.hganti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.hka,.hganti>b:last-child{text-align:right}.hkad h4{margin:0;font-size:15px}
-.hkad a{color:inherit}.hkad .hganti{grid-template-columns:minmax(0,1fr)}
-.hpaut{border:0;background:none;padding:4px 0;min-height:36px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.hbayar tfoot td{border-top:2px solid var(--ink)}
-#hrDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:20px}#hrDlg::backdrop{background:rgba(10,9,30,.55)}#hrDlg h2{font-size:23px;margin-bottom:14px}#hrDlg input:not([type=checkbox]),#hrDlg select{min-width:0}.herr{color:var(--coral);font-weight:700;margin:10px 0}.herr:empty{margin:6px 0}
-#hrDlg fieldset{border:0;padding:0;margin:0}.hcek{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}#hrDlg [type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;margin:0;padding:0;accent-color:var(--blue)}
-.hhr{display:flex;flex-wrap:wrap;gap:6px}.hhr label{position:relative;cursor:pointer}#hrDlg .hhr input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.hhr span{display:grid;place-items:center;min-height:44px;padding:6px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:14px}.hhr input:checked+span{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}.hhr input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
 .lihat{display:flex;align-items:center;gap:6px;margin:0 0 14px}.lihat span{margin-right:auto;font-weight:700}.lihat button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}.lihat button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
 .sen{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:15px}.sen caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}.sen th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:4px 6px}.sen td{border-top:1.5px solid var(--line);padding:4px 6px;overflow-wrap:anywhere;vertical-align:middle}.sen td .small{margin:-8px 0 6px}.sen .no{width:2.2em;color:var(--mute)}.sen .ka{text-align:right;white-space:nowrap}
 .sen button{min-height:44px;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.sen tfoot td{font-weight:700;padding:10px 6px}
@@ -291,13 +268,6 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div id="stuList" hidden></div>
  <div id="stuCards" class="scards"></div>
 </section>
-<section id="guru" hidden>
- <h2 style="font-size:clamp(24px,3.8vw,36px);margin-bottom:14px">Pengurusan guru</h2>
- <div id="hrTab" role="group" aria-label="Bahagian pengurusan guru"></div>
- <p class="small" id="hrStat" role="status"></p><p id="hrMsg" role="status"></p>
- <div id="hrIsi"></div>
- <dialog id="hrDlg" aria-labelledby="hrDlgH"></dialog>
-</section>
 <section id="tetapan" hidden>
  <div class="card" id="akaunCard"><h2>Akaun</h2><p style="margin:0 0 12px;overflow-wrap:anywhere">Log masuk sebagai <b id="akaun"></b></p><div class="acts"><button class="btn alt" type="button" id="outBtn">Log keluar</button><span class="small" id="outMsg" role="status"></span></div></div>
  <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja, tanpa laporan ibu bapa dan maklumat penjaga. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
@@ -346,7 +316,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-27.1';
+const VER='2026-12-27.2';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -434,13 +404,13 @@ function head(){tarikhAtas();
  $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
  const ref=R.backupAt||R.since;$('bakBar').hidden=CLOUD||!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
  $('bakInfo').textContent=R.backupAt?'Sandaran terakhir: '+fd(R.backupAt)+'.':'Belum pernah membuat sandaran.';
- $('mula').hidden=each().some(d=>d.students.length||(d.classes||[]).length)||!$('tetapan').hidden||!$('murid').hidden||!$('guru').hidden;
+ $('mula').hidden=each().some(d=>d.students.length||(d.classes||[]).length)||!$('tetapan').hidden||!$('murid').hidden;
  if(!$('mula').hidden)$('dashboard').hidden=true;else if(tabNow()==='dashboard')$('dashboard').hidden=false}
 
 /* --- tab --- */
-const TABS=['dashboard','laporan','rekod','murid','guru','tetapan'];
-const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!((h==='laporan'||h==='guru')&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
-function tab(){const t=tabNow();document.documentElement.dataset.tab=t;TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
+const TABS=['dashboard','laporan','rekod','murid','tetapan'];
+const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!(h==='laporan'&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
+function tab(){const t=tabNow();TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
 
 /* --- pilihan --- */
@@ -811,4 +781,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-27.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-27.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>

@@ -2,7 +2,6 @@
 import {initializeApp} from 'firebase/app';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithCredential,signOut,onAuthStateChanged,connectAuthEmulator} from 'firebase/auth';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,connectFirestoreEmulator,doc,collection,getDoc,getDocs,setDoc,onSnapshot,writeBatch,deleteField,FieldPath,terminate,clearIndexedDbPersistence} from 'firebase/firestore';
-import {pengurusanGuru} from './guru.js';
 
 const CONFIG={apiKey:'AIzaSyAduAsmUYu_K8rBHnZLnZQ8ZvRXApwTfdU',authDomain:'rekod-ptsg.firebaseapp.com',projectId:'rekod-ptsg',storageBucket:'rekod-ptsg.firebasestorage.app',messagingSenderId:'905470858033',appId:'1:905470858033:web:c2e3ba4335b03154469610'};
 const app=initializeApp(EMU?{...CONFIG,projectId:'demo-ptsg',apiKey:'demo'}:CONFIG),auth=getAuth(app);
@@ -15,7 +14,7 @@ const LS={get(k){try{return JSON.parse(localStorage.getItem('rekodAwan_'+k))}cat
 const canon=v=>Array.isArray(v)?'['+v.map(canon)+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+canon(v[k]))+'}':JSON.stringify(v??null);
 const plain=v=>JSON.parse(JSON.stringify(v));
 const SEMUA='*';
-let me='',nama='',utama=false,ruang='',guru=[],unG=null,urus=null;
+let me='',nama='',utama=false,ruang='',guru=[],unG=null;
 const S=new Map(); // e-mel -> {tet:Map, murid:Map, siap, pend, un}
 
 /* --- skrin log masuk --- */
@@ -27,15 +26,15 @@ $('gIn').onclick=async()=>{$('gErr').textContent='';try{
  }catch(e){$('gErr').textContent=MSG[e.code]||'Log masuk tidak berjaya. Buka pautan ini dalam Chrome atau Safari, bukan di dalam WhatsApp atau Facebook, kemudian cuba lagi. ('+(e.code||'ralat')+')'}};
 $('gAgain').onclick=()=>location.reload();
 async function keluar(){
- if(([...S.values()].some(s=>s.pend)||penjPend||urus?.pend())&&!$('outBtn').dataset.sure){$('outBtn').dataset.sure=1;$('outMsg').textContent='Ada rekod yang belum dihantar ke internet. Sambungkan internet dahulu, atau tekan sekali lagi untuk keluar dan membuang rekod itu.';return}
- for(const e of[...S.keys()])henti(e);unG?.();unP?.();urus?.henti();for(const k of['saya','ruang','siap','pindah'])try{localStorage.removeItem('rekodAwan_'+k)}catch(e){}
+ if(([...S.values()].some(s=>s.pend)||penjPend)&&!$('outBtn').dataset.sure){$('outBtn').dataset.sure=1;$('outMsg').textContent='Ada rekod yang belum dihantar ke internet. Sambungkan internet dahulu, atau tekan sekali lagi untuk keluar dan membuang rekod itu.';return}
+ for(const e of[...S.keys()])henti(e);unG?.();unP?.();for(const k of['saya','ruang','siap','pindah'])try{localStorage.removeItem('rekodAwan_'+k)}catch(e){}
  await signOut(auth);try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){}location.reload()}
 $('gOut').onclick=$('outBtn').onclick=keluar;
 
 async function peranan(){ // 'utama' | 'guru' | 'tiada' | 'peraturan'; lempar ralat jika tiada internet
  try{await getDoc(doc(db,'sistem','utama')).then(d=>{if(d.metadata.fromCache)throw{code:'unavailable'}});return'utama'}catch(e){if(e.code!=='permission-denied')throw e}
  try{const d=await getDoc(doc(db,'guru',me));if(d.metadata.fromCache)throw{code:'unavailable'};if(d.exists()&&d.data().aktif===true){nama=d.data().nama||'';return'guru'}return'tiada'}catch(e){if(e.code==='permission-denied')return'peraturan';throw e}}
-function tolak(p){for(const e of[...S.keys()])henti(e);unG?.();unP?.();urus?.henti();unG=unP=null;LS.set('saya',null);
+function tolak(p){for(const e of[...S.keys()])henti(e);unG?.();unP?.();unG=unP=null;LS.set('saya',null);
  gate(p==='peraturan'?'Pangkalan data belum dibuka. Pentadbir perlu menampal peraturan akses di Firebase (Firestore › Rules).':`${me} belum dibenarkan. Beri e-mel ini kepada pentadbir pusat untuk ditambah, kemudian tekan "Cuba lagi".`,{out:true,again:true})}
 onAuthStateChanged(auth,async u=>{
  if(!u){gate('Log masuk dengan akaun Google yang didaftarkan oleh pusat.',{login:true});return}
@@ -174,6 +173,6 @@ $('gList').onclick=e=>{const b=e.target.closest('[data-guru]');if(!b)return;cons
 function mula(p){utama=p==='utama';H.toggleAttribute('data-guru',!utama);$('akaun').textContent=me+(utama?' (akaun utama)':'');$('ruangBox').hidden=$('guruCard').hidden=!utama;
  APP.simpan=simpan;gate('Memuatkan rekod…',{out:true});
  if(!utama){ruang=me;langgan(me);return}
- langganP();urus??=pengurusanGuru({db,me,akses:()=>guru});urus.tengok();
- let kali=0;unG=onSnapshot(collection(db,'guru'),q=>{guru=q.docs.map(d=>({emel:d.id,...d.data()})).sort((a,b)=>(a.nama||'').localeCompare(b.nama||''));urus.lukis();
+ langganP();
+ let kali=0;unG=onSnapshot(collection(db,'guru'),q=>{guru=q.docs.map(d=>({emel:d.id,...d.data()})).sort((a,b)=>(a.nama||'').localeCompare(b.nama||''));
   if(!kali++||ruang===SEMUA){if(!ruang)ruang=LS.get('ruang')||me;senarai();pilih(ruang)}else senarai();pindahSemua()},()=>{})}
