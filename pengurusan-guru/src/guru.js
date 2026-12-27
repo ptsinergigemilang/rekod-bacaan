@@ -55,6 +55,11 @@ export function pengurusanGuru({db,me,akses}){
  const kelas=()=>[...G.hrKelas].map(([id,k])=>({...k,id,hari:k.hari||[]})).sort((a,b)=>nama1(a.mula,b.mula)||nama1(a.nama,b.nama));
  const cutiPada=(g,t)=>[...G.hrCuti.values()].find(c=>c.guru===g&&c.dari<=t&&t<=c.hingga);
  const tindih=(a,b)=>minit(a.mula)<minit(b.tamat)&&minit(b.mula)<minit(a.tamat);
+ // Dua kadar: kadar = sekolah rendah, kadarM = sekolah menengah. Jika satu sahaja diisi, ia digunakan untuk kedua-duanya.
+ const TAHAP={rendah:'Sekolah rendah',menengah:'Sekolah menengah'};
+ const tahapK=k=>TAHAP[k.tahap]?k.tahap:/tingkatan|menengah/i.test(k.nama||'')?'menengah':'rendah';
+ const kadarG=(g,t)=>(t==='menengah'?g?.kadarM||g?.kadar:g?.kadar||g?.kadarM)||0;
+ const pilihT=t=>med('fP','Kadar bayaran',`<select id="fP">${Object.entries(TAHAP).map(([k,n])=>`<option value="${k}"${k===t?' selected':''}>${n}</option>`).join('')}</select>`,'full');
  // Kelas gabungan: guru, hari, masa mula dan masa tamat yang sama. Dibenarkan, dan dibayar sekali sahaja.
  const sama=(a,b)=>a.mula===b.mula&&a.tamat===b.tamat;
  const serentak=(k,L)=>k.guru?L.filter(x=>x.id!==k.id&&x.guru===k.guru&&x.hari.some(h=>k.hari.includes(h))&&tindih(x,k)):[];
@@ -62,15 +67,15 @@ export function pengurusanGuru({db,me,akses}){
 
  // Sesi pada satu tarikh: jadual biasa + rekod yang sudah ditanda (walaupun kelas kemudian diubah atau dipadam)
  function sesiHari(t,K=kelas(),R=null){const h=pd(t).getDay(),L=[],ada=new Set();R??=[...G.hrSesi].filter(([,r])=>r.tarikh===t);const M=new Map(R);
-  const tambahS=(id,r,k)=>{const a=r?.status?r:k,s={id,tarikh:t,kelas:k?.id||r?.kelas||'',nama:r?.status?r.nama:k.nama,guru:a.guru||'',mula:a.mula,tamat:a.tamat,luar:!!r?.luar,ganti:r?.ganti||'',tanda:!!r?.status};
+  const tambahS=(id,r,k)=>{const a=r?.status?r:k,s={id,tarikh:t,kelas:k?.id||r?.kelas||'',nama:r?.status?r.nama:k.nama,guru:a.guru||'',mula:a.mula,tamat:a.tamat,luar:!!r?.luar,ganti:r?.ganti||'',tanda:!!r?.status,tahap:tahapK(a)};
    s.status=r?.status||(cutiPada(s.guru,t)?'cuti':'');s.jam=r&&r.mula===s.mula&&r.tamat===s.tamat?r.jam:tempoh(s.mula,s.tamat);
    s.ajar=s.status==='hadir'||s.status==='lewat'?s.guru:s.status==='tidak'||s.status==='cuti'?s.ganti:'';
-   s.kadar=r?.kadar&&r.kadarGuru===s.ajar?r.kadar:guru(s.ajar)?.kadar||0;s.sen=s.ajar?Math.round(s.jam*s.kadar*100):0;ada.add(id);L.push(s)};
+   s.kadar=r?.kadar&&r.kadarGuru===s.ajar?r.kadar:kadarG(guru(s.ajar),s.tahap);s.sen=s.ajar?Math.round(s.jam*s.kadar*100):0;ada.add(id);L.push(s)};
   for(const k of K)if(k.hari.includes(h)&&(!k.sejak||k.sejak<=t)){const id=t+'_'+k.id;tambahS(id,M.get(id),k)}
   for(const[id,r]of R)if(!ada.has(id)&&r.status)tambahS(id,r,null);
   L.sort((a,b)=>nama1(a.mula,b.mula)||nama1(a.nama,b.nama));
-  // kira = jam yang dikira untuk bayaran; sesi kedua dan seterusnya dalam kelas gabungan ialah 0
-  L.forEach((s,i)=>{const u=s.ajar&&L.slice(0,i).find(x=>x.ajar===s.ajar&&sama(x,s));s.gabung=u?u.nama:'';s.kira=s.ajar&&!u?s.jam:0;if(u)s.sen=0});
+  // kira = jam yang dikira untuk bayaran; dalam kelas gabungan, hanya sesi dengan kadar tertinggi dikira
+  for(const s of L){const u=s.ajar?L.filter(x=>x.ajar===s.ajar&&sama(x,s)).reduce((a,x)=>x.kadar>a.kadar?x:a):s;s.gabung=u===s?'':u.nama;s.kira=s.ajar&&u===s?s.jam:0;if(u!==s)s.sen=0}
   return L}
  function julat(a,b){const K=kelas(),I=new Map(),L=[];for(const e of G.hrSesi){const t=e[1].tarikh;if(t>=a&&t<=b)(I.get(t)||I.set(t,[]).get(t)).push(e)}
   for(let t=a;t<=b;t=tambah(t,1))L.push(...sesiHari(t,K,I.get(t)||[]));return L}
@@ -78,8 +83,8 @@ export function pengurusanGuru({db,me,akses}){
  // Kadar disimpan bersama sesi, supaya perubahan kadar tidak mengubah bayaran lama
  function simpanSesi(s,u,ok){const n={...s,...u},ajar=n.status==='hadir'||n.status==='lewat'?n.guru:n.status==='tidak'||n.status==='cuti'?n.ganti:'';
   if(!s.tanda&&u.status===undefined)n.status=''; // cuti dari senarai cuti kekal mengikut senarai itu
-  const lama=G.hrSesi.get(s.id),kadar=!ajar?0:lama?.kadar&&lama.kadarGuru===ajar?lama.kadar:guru(ajar)?.kadar||0;
-  const d={tarikh:n.tarikh,kelas:n.kelas,nama:n.nama,guru:n.guru,mula:n.mula,tamat:n.tamat,status:n.status,ganti:n.ganti||'',jam:n.jam,kadar,kadarGuru:kadar?ajar:'',luar:n.luar};
+  const lama=G.hrSesi.get(s.id),kadar=!ajar?0:lama?.kadar&&lama.kadarGuru===ajar?lama.kadar:kadarG(guru(ajar),n.tahap);
+  const d={tarikh:n.tarikh,kelas:n.kelas,nama:n.nama,guru:n.guru,mula:n.mula,tamat:n.tamat,status:n.status,ganti:n.ganti||'',tahap:n.tahap,jam:n.jam,kadar,kadarGuru:kadar?ajar:'',luar:n.luar};
   return b=>b.set(ref('hrSesi',s.id),d)}
 
  /* --- pilihan --- */
@@ -95,7 +100,7 @@ export function pengurusanGuru({db,me,akses}){
  /* --- paparan --- */
  const V={
  utama(){const t=kini(),H=sesiHari(t),K=kelas(),{L,baki}=gaji(t.slice(0,7)),akt=SG.filter(g=>g.aktif),C=[...G.hrCuti.values()].filter(c=>c.hingga>=t&&c.dari<=tambah(t,7)).sort((a,b)=>nama1(a.dari,b.dari));
-  const perluG=K.filter(k=>!guru(k.guru)?.aktif).length,tiadaK=akt.filter(g=>!g.kadar).length,B=[];
+  const perluG=K.filter(k=>!guru(k.guru)?.aktif).length,tiadaK=akt.filter(g=>!kadarG(g)).length,B=[];
   if(baki)B.push([`${baki} sesi bulan ini belum ditanda kehadirannya`,'id="hBaki"','Tanda']);
   if(perluG)B.push([`${perluG} kelas perlu guru`,'data-papar="jadual"','Tugaskan']);
   if(tiadaK)B.push([`${tiadaK} guru aktif belum ada kadar sejam`,'data-papar="guru"','Lengkapkan']);
@@ -109,7 +114,7 @@ export function pengurusanGuru({db,me,akses}){
   <div class="hbar"><div class="hchip" role="group" aria-label="Status guru">${[['aktif','Aktif'],['tidak','Tidak aktif'],['semua','Semua']].map(([k,n])=>`<button type="button" data-tapis="${k}" data-f="t${k}" aria-pressed="${tapis===k}">${n}</button>`).join('')}</div><button class="btn" type="button" data-borang="guru">Tambah guru</button></div>
   <div class="hgrid">${L.map(g=>{const k=K.filter(x=>x.guru===g.id),j=[...new Set(k.flatMap(x=>x.hari.map(h=>h+' '+x.mula+' '+x.tamat)))].reduce((a,x)=>a+tempoh(...x.split(' ').slice(1)),0),c=cutiPada(g.id,t);
    return `<article class="hkad"><div class="hkh"><h3>${esc(g.nama)}</h3>${g.aktif?tag('Aktif','ok'):tag('Tidak aktif')}${c?tag('Cuti hari ini','am'):''}</div>
-   <dl><dt>Subjek</dt><dd>${esc(g.subjek)||'–'}</dd><dt>Telefon</dt><dd>${g.tel?`<a href="tel:${esc(g.tel.replace(/[^\d+]/g,''))}">${esc(g.tel)}</a>`:'–'}</dd><dt>Kadar sejam</dt><dd>${g.kadar?rm(Math.round(g.kadar*100)):'Belum ditetapkan'}</dd><dt>Kelas</dt><dd>${k.length?k.map(x=>esc(x.nama)).join(', ')+` <span class="small">(${no(j)} jam seminggu)</span>`:'Belum ditugaskan'}</dd><dt>App bacaan</dt><dd>${g.akses?esc(g.emel):'Tiada'}</dd>${g.catatan?`<dt>Catatan</dt><dd>${esc(g.catatan)}</dd>`:''}</dl>
+   <dl><dt>Subjek</dt><dd>${esc(g.subjek)||'–'}</dd><dt>Telefon</dt><dd>${g.tel?`<a href="tel:${esc(g.tel.replace(/[^\d+]/g,''))}">${esc(g.tel)}</a>`:'–'}</dd><dt>Kadar sejam</dt><dd>${!kadarG(g)?'Belum ditetapkan':g.kadar&&g.kadarM&&g.kadar!==g.kadarM?`Rendah ${rm(Math.round(g.kadar*100))}<br>Menengah ${rm(Math.round(g.kadarM*100))}`:rm(Math.round(kadarG(g)*100))+' <span class="small">(rendah dan menengah)</span>'}</dd><dt>Kelas</dt><dd>${k.length?k.map(x=>esc(x.nama)).join(', ')+` <span class="small">(${no(j)} jam seminggu)</span>`:'Belum ditugaskan'}</dd><dt>App bacaan</dt><dd>${g.akses?esc(g.emel):'Tiada'}</dd>${g.catatan?`<dt>Catatan</dt><dd>${esc(g.catatan)}</dd>`:''}</dl>
    <div class="acts"><button class="btn alt" type="button" data-borang="guru" data-id="${esc(g.id)}">${g.lengkap?'Edit':'Lengkapkan maklumat'}</button>${g.aktif?`<button class="btn alt" type="button" data-borang="tugas" data-id="${esc(g.id)}">Tugaskan kelas</button>`:''}<button class="${g.aktif?'del':'btn'}" type="button" data-status="${esc(g.id)}">${g.aktif?'Nyahaktifkan':'Aktifkan semula'}</button></div></article>`}).join('')}</div>${L.length?'':kosong(SG.length?'Tiada guru dalam senarai ini.':'Belum ada guru. Tekan "Tambah guru" untuk bermula.')}`},
 
  jadual(){const K=kelas(),L=K.filter(k=>!jGuru||(jGuru==='-'?!guru(k.guru)?.aktif:k.guru===jGuru));
@@ -138,7 +143,7 @@ export function pengurusanGuru({db,me,akses}){
   return `<div class="hbar"><div class="hsel"><label class="lbl" for="hbB">Bulan</label><select id="hbB" data-f="hbB">${B.map(b=>`<option value="${b}"${b===bulan?' selected':''}>${namaB(b)}</option>`).join('')}</select></div>${L.length?'<button class="btn alt" type="button" id="hCsv">Muat turun CSV</button>':''}</div>
   ${baki?`<p class="card"><b>${baki} sesi belum ditanda</b> dalam bulan ini dan tidak dikira. Tanda dahulu di Kehadiran supaya jumlah bayaran lengkap. <button class="hpaut" type="button" id="hBaki">Buka sesi pertama</button></p>`:''}
   ${L.length?`<table class="stack hbayar"><thead><tr><th>Guru</th><th>Sesi</th><th>Kelas ganti</th><th>Jam</th><th>Jumlah</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${esc(namaG(x.id))}</b></td><td>${x.n}</td><td>${x.ganti}</td><td>${no(x.jam)}</td><td><b>${rm(x.sen)}</b>${x.tiada?'<div class="small">Ada sesi tanpa kadar sejam</div>':''}</td><td><button class="hpaut" type="button" data-butir="${esc(x.id)}">Butiran</button></td></tr>`).join('')}</tbody><tfoot><tr><td><b>Jumlah</b></td><td>${T[0]}</td><td>${L.reduce((a,x)=>a+x.ganti,0)}</td><td>${no(T[1])}</td><td><b>${rm(T[2])}</b></td><td></td></tr></tfoot></table>`:kosong('Belum ada sesi yang dibayar dalam bulan ini. Tanda kehadiran guru dahulu.')}
-  <p class="small">Bayaran = jam dibayar × kadar sejam guru yang mengajar. Bagi kelas ganti, bayaran diberi kepada guru ganti. Kelas gabungan (guru dan masa yang sama) dikira satu sesi. Kadar baharu hanya digunakan untuk sesi yang ditanda selepas kadar diubah.</p>`},
+  <p class="small">Bayaran = jam dibayar × kadar sejam guru yang mengajar. Bagi kelas ganti, bayaran diberi kepada guru ganti. Kelas gabungan (guru dan masa yang sama) dikira satu sesi, pada kadar yang lebih tinggi. Kadar baharu hanya digunakan untuk sesi yang ditanda selepas kadar diubah.</p>`},
 
  prestasi(){const t=kini(),S=julat(tambah(t,-89),t),P=[...G.hrPrestasi].map(([id,p])=>({...p,id})).sort((a,b)=>nama1(b.tarikh,a.tarikh)),L=SG.filter(g=>g.aktif),pr=(a,b)=>b?Math.round(a/b*100)+'%':'–';
   const R=P.filter(p=>!pGuru||p.guru===pGuru);
@@ -170,14 +175,15 @@ export function pengurusanGuru({db,me,akses}){
  const F={
  guru(id){const g=guru(id)||{aktif:true};
   const kosongkan=id&&g.lengkap&&!g.akses&&![...G.hrKelas.values(),...G.hrSesi.values(),...G.hrCuti.values(),...G.hrPrestasi.values()].some(x=>x.guru===id||x.ganti===id);
-  buka(id?'Maklumat guru':'Tambah guru',med('fN','Nama guru',`<input id="fN" required maxlength="60" value="${esc(g.nama)}">`,'full')+med('fT','Telefon',`<input id="fT" type="tel" maxlength="20" value="${esc(g.tel)}" placeholder="Contoh: 0123456789">`)+med('fK','Kadar bayaran sejam (RM)',`<input id="fK" type="number" inputmode="decimal" min="0" max="9999" step="0.01" value="${g.kadar||''}" placeholder="Contoh: 25">`)+med('fS','Subjek diajar',`<input id="fS" maxlength="120" value="${esc(g.subjek)}" placeholder="Contoh: Bacaan BM, Mengaji">`)+med('fM','Tarikh mula bekerja',`<input id="fM" type="date" value="${esc(g.mula)}">`)
+  buka(id?'Maklumat guru':'Tambah guru',med('fN','Nama guru',`<input id="fN" required maxlength="60" value="${esc(g.nama)}">`,'full')+med('fT','Telefon',`<input id="fT" type="tel" maxlength="20" value="${esc(g.tel)}" placeholder="Contoh: 0123456789">`)+med('fS','Subjek diajar',`<input id="fS" maxlength="120" value="${esc(g.subjek)}" placeholder="Contoh: Bacaan BM, Mengaji">`)+med('fM','Tarikh mula bekerja',`<input id="fM" type="date" value="${esc(g.mula)}">`,'full')
+   +[['fK','Kadar sejam sekolah rendah (RM)',g.kadar,25],['fKM','Kadar sejam sekolah menengah (RM)',g.kadarM,35]].map(([i,l,n,c])=>med(i,l,`<input id="${i}" type="number" inputmode="decimal" min="0" max="9999" step="0.01" value="${n||''}" placeholder="Contoh: ${c}">`)).join('')+'<p class="small full" style="margin:0">Jika satu kadar sahaja diisi, ia digunakan untuk kedua-duanya.</p>'
    +med('fE','E-mel Google (pilihan)',`<input id="fE" type="email" autocapitalize="none" value="${esc(g.emel)}"${g.akses?' readonly':''} placeholder="nama@gmail.com">`,'full')
    +(g.akses?'<p class="small full" style="margin:0">Guru ini boleh log masuk app Rekod Bacaan dengan e-mel ini semasa berstatus aktif.</p>':`<label class="full hcek"><input type="checkbox" id="fA"><span>Benarkan guru ini log masuk app Rekod Bacaan untuk merekod bacaan muridnya</span></label>`)
    +med('fC','Catatan (pilihan)',`<textarea id="fC" rows="2" maxlength="500">${esc(g.catatan)}</textarea>`,'full'),
   ()=>{const n=v('fN'),emel=v('fE').toLowerCase(),beri=!!$('fA')?.checked;if(!n)return'Isi nama guru.';
    if(emel&&!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(emel))return'E-mel tidak lengkap.';if(beri&&!emel)return'Isi e-mel Google untuk membenarkan log masuk.';
    if(emel&&SG.some(x=>x.id!==id&&x.emel===emel))return'E-mel ini sudah digunakan oleh guru lain.';if(beri&&emel===me)return'Ini akaun utama. Ia sudah ada akses.';
-   const d={nama:n,tel:v('fT'),kadar:Math.round((+v('fK')||0)*100)/100,subjek:v('fS'),mula:v('fM'),emel,catatan:v('fC'),aktif:g.aktif},ops=[b=>b.set(ref('hrGuru',id||uid()),d)];
+   const d={nama:n,tel:v('fT'),kadar:Math.round((+v('fK')||0)*100)/100,kadarM:Math.round((+v('fKM')||0)*100)/100,subjek:v('fS'),mula:v('fM'),emel,catatan:v('fC'),aktif:g.aktif},ops=[b=>b.set(ref('hrGuru',id||uid()),d)];
    if(beri||(g.akses&&n!==g.nama))ops.push(b=>b.set(doc(db,'guru',emel),{nama:n,aktif:g.aktif}));
    tulis(ops,`Maklumat ${n} disimpan.`+(beri?` Hantar pautan app Rekod Bacaan, dan minta log masuk dengan ${emel}.`:''));if(!id)tapis='aktif'},
   kosongkan?`<button class="del" type="button" data-padam="hrGuru" data-id="${esc(id)}">Padam guru</button>`:'')},
@@ -189,16 +195,16 @@ export function pengurusanGuru({db,me,akses}){
    if(U.length)tulis(U.map(k=>b=>b.update(ref('hrKelas',k.id),{guru:S.has(k.id)?id:''})),`Tugasan kelas ${g.nama} dikemas kini.`)})},
 
  kelas(id,g0=''){const k=kelas().find(x=>x.id===id)||{hari:[],guru:g0||(jGuru==='-'?'':jGuru),mula:'20:00',tamat:'21:00',sejak:kini()};
-  buka(id?'Edit kelas':'Tambah kelas',med('fN','Nama kelas',`<input id="fN" required maxlength="60" value="${esc(k.nama)}" placeholder="Contoh: Phonics A">`,'full')+med('fG','Guru',`<select id="fG">${pilihG(k.guru,'Belum ditugaskan')}</select>`,'full')+hariB(k.hari)+med('fM','Masa mula',`<input id="fM" type="time" required value="${k.mula}">`)+med('fT','Masa tamat',`<input id="fT" type="time" required value="${k.tamat}">`)+med('fS','Kelas bermula pada',`<input id="fS" type="date" required value="${esc(k.sejak)}">`)+(id?'<p class="small full" style="margin:0">Kehadiran yang sudah ditanda tidak berubah. Sesi lama yang belum ditanda akan mengikut jadual baharu.</p>':'<p class="small full" style="margin:0">Jika masa berbeza mengikut hari, tambah satu kelas bagi setiap masa.</p>'),
-  ()=>{const d={nama:v('fN'),guru:v('fG'),hari:[...document.querySelectorAll('#hrForm [name=hari]:checked')].map(e=>+e.value),mula:v('fM'),tamat:v('fT'),sejak:v('fS')};
+  buka(id?'Edit kelas':'Tambah kelas',med('fN','Nama kelas',`<input id="fN" required maxlength="60" value="${esc(k.nama)}" placeholder="Contoh: Phonics A">`,'full')+med('fG','Guru',`<select id="fG">${pilihG(k.guru,'Belum ditugaskan')}</select>`,'full')+pilihT(tahapK(k))+hariB(k.hari)+med('fM','Masa mula',`<input id="fM" type="time" required value="${k.mula}">`)+med('fT','Masa tamat',`<input id="fT" type="time" required value="${k.tamat}">`)+med('fS','Kelas bermula pada',`<input id="fS" type="date" required value="${esc(k.sejak)}">`)+(id?'<p class="small full" style="margin:0">Kehadiran yang sudah ditanda tidak berubah. Sesi lama yang belum ditanda akan mengikut jadual baharu.</p>':'<p class="small full" style="margin:0">Jika masa berbeza mengikut hari, tambah satu kelas bagi setiap masa.</p>'),
+  ()=>{const d={nama:v('fN'),guru:v('fG'),tahap:v('fP'),hari:[...document.querySelectorAll('#hrForm [name=hari]:checked')].map(e=>+e.value),mula:v('fM'),tamat:v('fT'),sejak:v('fS')};
    if(!d.nama)return'Isi nama kelas.';if(!d.hari.length)return'Pilih sekurang-kurangnya satu hari.';if(minit(d.tamat)<=minit(d.mula))return'Masa tamat mesti selepas masa mula.';
    const x=bertembung({...d,id},kelas())[0];if(x)return`${namaG(d.guru)} sudah ada kelas ${x.nama} pada masa ini (${waktu(x)}). Untuk kelas gabungan, samakan masa mula dan tamat.`;
    const y=gabungan({...d,id},kelas());tulis([b=>b.set(ref('hrKelas',id||uid()),d)],`Kelas ${d.nama} disimpan.`+(y.length?` Kelas gabungan dengan ${y.map(x=>x.nama).join(', ')}, bayaran dikira sekali.`:''));jGuru='';pergi('jadual')},
   id?`<button class="del" type="button" data-padam="hrKelas" data-id="${esc(id)}">Padam kelas</button>`:'')},
 
- luar(){buka('Sesi luar jadual',`<p class="small full" style="margin:0">Untuk kelas tambahan, atau kelas yang diganti pada hari lain.</p>`+med('fN','Nama kelas',`<input id="fN" required maxlength="60" placeholder="Contoh: Phonics A (ganti)">`,'full')+med('fG','Guru yang mengajar',`<select id="fG" required>${pilihG('','Pilih guru')}</select>`,'full')+med('fD','Tarikh',`<input id="fD" type="date" required max="${kini()}" value="${hTarikh>kini()?kini():hTarikh}">`,'full')+med('fM','Masa mula',`<input id="fM" type="time" required value="20:00">`)+med('fT','Masa tamat',`<input id="fT" type="time" required value="21:00">`),
+ luar(){buka('Sesi luar jadual',`<p class="small full" style="margin:0">Untuk kelas tambahan, atau kelas yang diganti pada hari lain.</p>`+med('fN','Nama kelas',`<input id="fN" required maxlength="60" placeholder="Contoh: Phonics A (ganti)">`,'full')+med('fG','Guru yang mengajar',`<select id="fG" required>${pilihG('','Pilih guru')}</select>`,'full')+pilihT('rendah')+med('fD','Tarikh',`<input id="fD" type="date" required max="${kini()}" value="${hTarikh>kini()?kini():hTarikh}">`,'full')+med('fM','Masa mula',`<input id="fM" type="time" required value="20:00">`)+med('fT','Masa tamat',`<input id="fT" type="time" required value="21:00">`),
   ()=>{const t=v('fD'),m=v('fM'),a=v('fT'),g=v('fG');if(!v('fN')||!g||!t)return'Lengkapkan semua maklumat.';if(t>kini())return'Pilih hari ini atau tarikh yang sudah lepas.';if(minit(a)<=minit(m))return'Masa tamat mesti selepas masa mula.';
-   perlu(t);const s={id:t+'_x'+uid(),tarikh:t,kelas:'',nama:v('fN'),guru:g,mula:m,tamat:a,luar:true,ganti:'',jam:tempoh(m,a)};
+   perlu(t);const s={id:t+'_x'+uid(),tarikh:t,kelas:'',nama:v('fN'),guru:g,tahap:v('fP'),mula:m,tamat:a,luar:true,ganti:'',jam:tempoh(m,a)};
    tulis([simpanSesi(s,{status:'hadir'})],'Sesi ditambah dan ditanda hadir.');hTarikh=t})},
 
  cuti(id){const c=G.hrCuti.get(id)||{dari:kini(),hingga:kini(),jenis:JENIS[0]};
@@ -217,7 +223,7 @@ export function pengurusanGuru({db,me,akses}){
  const cari=id=>sesiHari(id.slice(0,10)).find(s=>s.id===id);
  const pasti=(b,t)=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false};
  function muatCsv(){const q=x=>{let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},{L}=gaji();
-  const R=[['Guru','Tarikh','Kelas','Masa','Kelas ganti','Jam','Kadar sejam (RM)','Jumlah (RM)','Catatan']];for(const x of L){for(const s of x.S)R.push([namaG(x.id),s.tarikh,s.nama,s.mula+' - '+s.tamat,s.ajar!==s.guru?'Ya, ganti '+namaG(s.guru):'',no(s.kira),s.kadar.toFixed(2),(s.sen/100).toFixed(2),s.gabung?'Gabungan dengan '+s.gabung:'']);R.push([namaG(x.id),'JUMLAH','','','',no(x.jam),'',(x.sen/100).toFixed(2),''])}
+  const R=[['Guru','Tarikh','Kelas','Kadar bayaran','Masa','Kelas ganti','Jam','Kadar sejam (RM)','Jumlah (RM)','Catatan']];for(const x of L){for(const s of x.S)R.push([namaG(x.id),s.tarikh,s.nama,TAHAP[s.tahap],s.mula+' - '+s.tamat,s.ajar!==s.guru?'Ya, ganti '+namaG(s.guru):'',no(s.kira),s.kadar.toFixed(2),(s.sen/100).toFixed(2),s.gabung?'Gabungan dengan '+s.gabung:'']);R.push([namaG(x.id),'JUMLAH','','','','',no(x.jam),'',(x.sen/100).toFixed(2),''])}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+R.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=`bayaran-guru-${bulan}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
  $('guru').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.type==='submit')return;const d=b.dataset;
   if('tutup'in d){$('hrDlg').close();return}
