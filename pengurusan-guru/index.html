@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pengurusan Guru</title>
+<meta name="description" content="Sistem pengurusan guru: jadual, kehadiran, cuti, bayaran dan prestasi.">
+<meta name="theme-color" content="#14573a">
+<meta name="apple-mobile-web-app-title" content="Guru PTSG">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:Lexend;src:url(lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12112b);--ink:light-dark(#1b1a38,#f1f0fa);--mute:light-dark(#5c5a78,#b1afd0);--blue:light-dark(#2d2a5c,#403c86);--blue2:light-dark(#2d2a5c,#f9ed12);--sun:#f9ed12;--coral:light-dark(#cf3f22,#ff8a6e);--panel:light-dark(#f1f0f8,#1f1d47);--line:light-dark(#d9d7e8,#37346b);--field:light-dark(#fff,#12112b);--focus:light-dark(#6a63d8,#f9ed12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#1b1a38}
+.lbl{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.small{font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+:root{--blue:light-dark(#14573a,#1f6b49);--blue2:light-dark(#14573a,#f9ed12);--panel:light-dark(#edf6f1,#15342a);--line:light-dark(#cde3d7,#2d5a48);--bg:light-dark(#fff,#0d1c16);--field:light-dark(#fff,#0d1c16);--focus:light-dark(#1d8a5b,#f9ed12)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.stat b{display:block;font-size:clamp(32px,5vw,46px);line-height:1;font-weight:800;color:var(--blue2)}
+.stat span{font-size:14px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.card{background:var(--panel);border-radius:18px;padding:20px;margin-bottom:26px}
+.card h2{font-size:24px;margin-bottom:14px}
+.del{background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
+.full{grid-column:1/-1}
+header{background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
+.atas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:14px;padding-bottom:14px}.atas img{width:60px;height:auto}.atas h1{font-size:clamp(20px,4vw,30px)}.atas>div{flex:1 1 130px;overflow-wrap:anywhere;font-size:14px}
+#outBtn{background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}header :focus-visible{outline-color:var(--sun)!important}
+#hrTab{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:4px}#hrTab button{flex:none;min-height:46px;padding:10px 16px;border:0;border-radius:14px 14px 0 0;background:none;color:#fff;font-weight:500;cursor:pointer}#hrTab button[aria-current]{background:var(--bg);color:var(--ink);font-weight:700}#hrTab button:focus-visible{outline-offset:-4px}
+.hchip button{border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);min-height:44px;cursor:pointer}.hchip button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
+main.wrap{padding-top:24px;padding-bottom:56px}.hkad h3{font-size:19px}.hkad .hganti.hlaku{grid-template-columns:minmax(0,1fr) max-content}
+#gate{padding:32px 20px 48px}#gate .card{max-width:520px;margin:0 auto;text-align:center}#gate img{width:190px;height:auto;background:#14573a;border-radius:22px;padding:18px}
+html[data-masuk] #gate,html:not([data-masuk]) :is(main,#hrTab,#outBtn){display:none!important}
+.hchip{display:flex;flex-wrap:wrap;gap:6px}.hchip button{padding:6px 13px;font-size:14px}.hchip button:disabled{opacity:.45;cursor:default}
+#hrMsg,#hrStat{margin:0;min-height:0}#hrMsg:not(:empty){font-weight:700;padding:6px 0}#hrIsi{margin-top:14px}
+.hbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:18px 0}.hsel{flex:0 1 280px}.htkh{display:flex;flex-wrap:wrap;gap:6px}.htkh input{width:auto}.hh2{font-size:22px;margin:0 0 6px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.hkad{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.hkad p{margin:0}.hkad .acts{margin-top:auto}.hkh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.hkh h3{font-size:19px;margin-right:auto}
+.hkad dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}.hkad dt{color:var(--mute);font-size:14px}.hkad dd{margin:0}.hkad dl.hn{grid-template-columns:minmax(0,1fr) max-content}
+.htag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;background:var(--panel);border:1px solid var(--line);white-space:nowrap}.htag.ok{background:var(--blue);border-color:var(--blue);color:#fff}.htag.am{background:var(--sun);border-color:var(--sun);color:#1b1a38}.htag.me{background:none;border-color:var(--coral);color:var(--coral)}
+.hminggu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.hhari h3{font-size:16px;margin-bottom:8px}.hsesi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:10px;margin-bottom:8px;font-size:14px;cursor:pointer;overflow-wrap:anywhere;color:var(--ink)}.hsesi .small{font-size:13px}
+@media(max-width:1000px){.hminggu{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}.hhari.kos{display:none}}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 20px;padding:16px 0;border-bottom:1.5px solid var(--line)}.hinfo{display:flex;flex-direction:column;overflow-wrap:anywhere}.hlagi{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:10px}.hlagi:empty{display:none}.hlagi>div{flex:0 1 260px}.hlagi .hjam{flex:0 0 110px}.hlagi p{margin:0;padding-bottom:10px}
+@media(max-width:760px){.hrow{grid-template-columns:minmax(0,1fr)}}
+.hganti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.hka,.hganti>b:last-child{text-align:right}.hkad h4{margin:0;font-size:15px}
+.hkad a{color:inherit}.hkad .hganti{grid-template-columns:minmax(0,1fr)}
+.hpaut{border:0;background:none;padding:4px 0;min-height:36px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.hbayar tfoot td{border-top:2px solid var(--ink)}
+#hrDlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);padding:20px}#hrDlg::backdrop{background:rgba(10,9,30,.55)}#hrDlg h2{font-size:23px;margin-bottom:14px}#hrDlg input:not([type=checkbox]),#hrDlg select{min-width:0}.herr{color:var(--coral);font-weight:700;margin:10px 0}.herr:empty{margin:6px 0}
+#hrDlg fieldset{border:0;padding:0;margin:0}.hcek{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}#hrDlg [type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;margin:0;padding:0;accent-color:var(--blue)}
+.hhr{display:flex;flex-wrap:wrap;gap:6px}.hhr label{position:relative;cursor:pointer}#hrDlg .hhr input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.hhr span{display:grid;place-items:center;min-height:44px;padding:6px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:14px}.hhr input:checked+span{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}.hhr input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="guru">
+<header><div class="wrap atas"><img src="logo.png" width="60" height="52" alt="Logo Pusat Tuisyen Sinergi Gemilang"><div><h1>Pengurusan Guru</h1><span id="akaun"></span></div><button type="button" id="outBtn">Log keluar</button></div>
+<nav class="wrap" id="hrTab" aria-label="Menu utama"></nav></header>
+<main class="wrap"><p class="small" id="hrStat" role="status"></p><p id="hrMsg" role="status"></p><div id="hrIsi"></div></main>
+<dialog id="hrDlg" aria-labelledby="hrDlgH"></dialog>
+</div>
+<div id="gate"><div class="card"><img src="logo-penuh.png" alt="Pusat Tuisyen Sinergi Gemilang"><h2 style="margin-top:18px">Pengurusan Guru</h2><p id="gTxt" role="status">Memuatkan…</p>
+<div class="acts" style="justify-content:center"><button class="btn" type="button" id="gIn" hidden>Log masuk dengan Google</button><button class="btn" type="button" id="gAgain" hidden>Cuba lagi</button><button class="btn alt" type="button" id="gOut" hidden>Guna akaun lain</button></div><p class="small" id="gErr" role="alert"></p></div></div>
+<script src="app.js?v=1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script>
+<script>navigator.serviceWorker?.register('sw.js').catch(()=>{})</script>
+</body></html>
