@@ -39,13 +39,14 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 .del{background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
 .full{grid-column:1/-1}
 header{background:var(--blue);color:#fff;padding-top:env(safe-area-inset-top)}
-.atas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:14px;padding-bottom:14px}.atas img{width:60px;height:auto}.atas h1{font-size:clamp(20px,4vw,30px)}.atas>div{flex:1 1 130px;overflow-wrap:anywhere;font-size:14px}
+.atas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-top:14px;padding-bottom:14px}.atas img{width:60px;height:auto}.atas h1{font-size:clamp(18px,4vw,30px)}.atas>div{flex:1 1 130px;overflow-wrap:anywhere;font-size:14px}
 #outBtn{background:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}header :focus-visible{outline-color:var(--sun)!important}
+#hrGear{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}#hrGear:hover{background:#ffffff26}#hrGear[aria-current=page]{background:var(--bg);color:var(--ink)}
 #hrTab{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:4px}#hrTab button{flex:none;min-height:46px;padding:10px 16px;border:0;border-radius:14px 14px 0 0;background:none;color:#fff;font-weight:500;cursor:pointer}#hrTab button[aria-current]{background:var(--bg);color:var(--ink);font-weight:700}#hrTab button:focus-visible{outline-offset:-4px}
 .hchip button{border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);min-height:44px;cursor:pointer}.hchip button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
 main.wrap{padding-top:24px;padding-bottom:56px}.hkad h3{font-size:19px}.hkad .hganti.hlaku{grid-template-columns:minmax(0,1fr) max-content}
 #gate{padding:32px 20px 48px}#gate .card{max-width:520px;margin:0 auto;text-align:center}#gate img{width:190px;height:auto;background:#14573a;border-radius:22px;padding:18px}
-html[data-masuk] #gate,html:not([data-masuk]) :is(main,#hrTab,#outBtn){display:none!important}
+html[data-masuk] #gate,html:not([data-masuk]) :is(main,#hrTab,#hrGear,#outBtn){display:none!important}
 .hchip{display:flex;flex-wrap:wrap;gap:6px}.hchip button{padding:6px 13px;font-size:14px}.hchip button:disabled{opacity:.45;cursor:default}
 #hrMsg,#hrStat{margin:0;min-height:0}#hrMsg:not(:empty){font-weight:700;padding:6px 0}#hrIsi{margin-top:14px}
 .hbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:18px 0}.hsel{flex:0 1 280px}.htkh{display:flex;flex-wrap:wrap;gap:6px}.htkh input{width:auto}.hh2{font-size:22px;margin:0 0 6px}
@@ -75,7 +76,7 @@ html[data-masuk] #gate,html:not([data-masuk]) :is(main,#hrTab,#outBtn){display:n
 </head>
 <body>
 <div id="guru">
-<header><div class="wrap atas"><img src="logo.png" width="60" height="52" alt="Logo Pusat Tuisyen Sinergi Gemilang"><div><h1>Pengurusan Guru</h1><div id="hrPusat">Pusat Tuisyen Sinergi Gemilang</div><span id="akaun"></span></div><button type="button" id="outBtn">Log keluar</button></div>
+<header><div class="wrap atas"><img src="logo.png" width="60" height="52" alt="Logo Pusat Tuisyen Sinergi Gemilang"><div><h1>Pengurusan Guru</h1><div id="hrPusat">Pusat Tuisyen Sinergi Gemilang</div><span id="akaun"></span></div><button type="button" id="hrGear" data-papar="tetapan" aria-label="Tetapan" title="Tetapan"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0-1.17-2.8H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.08-2.9l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button type="button" id="outBtn">Log keluar</button></div>
 <nav class="wrap" id="hrTab" aria-label="Menu utama"></nav></header>
 <main class="wrap"><p class="small" id="hrStat" role="status"></p><p id="hrMsg" role="status"></p><div id="hrIsi"></div></main>
 <dialog id="hrDlg" aria-labelledby="hrDlgH"></dialog>

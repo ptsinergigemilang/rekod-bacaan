@@ -201,7 +201,7 @@ export function pengurusanGuru({db,me,akses}){
    <div class="acts"><button class="btn alt" type="button" data-borang="bintang" data-id="${esc(g.id)}">Minta bintang</button>${b.jum?`<button class="hpaut" type="button" data-borang="rekodB" data-id="${esc(g.id)}">Lihat rekod</button>`:''}</div></article>`}).join('')}</div><p class="small">Bintang dikira daripada semua rekod. Kehadiran dan jam mengajar ialah untuk 90 hari lepas. Kelas batal tidak menjejaskan peratus kehadiran.</p>`:kosong('Belum ada guru aktif.')}`},
 
  tetapan(){const{P,T}=tet(),b=(a,x)=>`<dt>${a}</dt><dd>${x?esc(x).replace(/\n/g,'<br>'):'<span class="small">Belum diisi</span>'}</dd>`,kad=(t,s,f,isi)=>`<article class="hkad"><h3>${t}</h3><p class="small">${s}</p>${isi}<div class="acts"><button class="btn alt" type="button" data-borang="${f}">Ubah</button></div></article>`;
-  return `<div class="hgrid">${kad('Maklumat pusat','Dipaparkan di atas app dan pada kepala surat.','pusat',`<dl>${b('Nama',P.nama)+b('Alamat',P.alamat)+b('Telefon',P.tel)+b('E-mel',P.emel)+b('Laman web',P.web)+b('No. daftar',P.daftar)}</dl>`)}
+  return `<h2 class="hh2">Tetapan</h2><div class="hgrid">${kad('Maklumat pusat','Dipaparkan di atas app dan pada kepala surat.','pusat',`<dl>${b('Nama',P.nama)+b('Alamat',P.alamat)+b('Telefon',P.tel)+b('E-mel',P.emel)+b('Laman web',P.web)+b('No. daftar',P.daftar)}</dl>`)}
   ${kad('Surat pelantikan','Penandatangan dan butiran asas bagi setiap surat.','penanda',`<dl>${b('Ditandatangani oleh',T.nama)+b('Jawatan',T.jawatan)+b('Jawatan tutor',T.jawatanT)+b('Rujukan',ruj(T))}</dl>`)}
   ${kad('Terma pelantikan','Dimasukkan dalam setiap surat baharu.','terma',`<ol class="hterma">${T.terma.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)}</div>
   <p class="small">Perubahan digunakan untuk surat baharu. Surat yang sudah dimuat turun tidak berubah.</p>`}};
@@ -235,7 +235,8 @@ export function pengurusanGuru({db,me,akses}){
   const r=Object.values(st).find(s=>s.ralat),muat=Object.values(st).some(s=>!s.ok);
   $('hrStat').textContent=r?'Data guru tidak dapat dibaca ('+r.ralat+'). Buka semula app.':muat?(navigator.onLine?'Memuatkan data guru…':'Tiada internet. Data yang dipaparkan mungkin belum lengkap.'):'';
   $('hrPusat').textContent=tet().P.nama;
-  $('hrTab').innerHTML=PAPAR.map(([k,n])=>`<button type="button" data-papar="${k}" data-f="p${k}" ${papar===k?'aria-current="page"':''}>${n}</button>`).join('');
+  $('hrGear').setAttribute('aria-current',papar==='tetapan'?'page':'false');
+  $('hrTab').innerHTML=PAPAR.filter(([k])=>k!=='tetapan').map(([k,n])=>`<button type="button" data-papar="${k}" data-f="p${k}" ${papar===k?'aria-current="page"':''}>${n}</button>`).join('');
   {const a=document.querySelector('#hrTab [aria-current]'),n=$('hrTab');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}
   const f=document.activeElement?.dataset?.f;$('hrIsi').innerHTML=V[papar]();
   if(f)[...document.querySelectorAll('#guru [data-f]')].find(e=>e.dataset.f===f)?.focus({preventScroll:true})}
