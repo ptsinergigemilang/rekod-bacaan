@@ -24,7 +24,8 @@ const STATUS={hadir:'Hadir',lewat:'Lewat',tidak:'Tidak hadir',batal:'Kelas batal
 
 // Bintang daripada pelajar. hrPrestasi: satu rekod bagi setiap kali telefon dihulur, {guru,tarikh,n:[1 bintang … 5 bintang]}, tanpa nama pelajar
 const BINTANG=['Tidak suka','Kurang suka','Biasa','Suka','Suka sangat'];
-const PAPAR=[['utama','Ringkasan'],['guru','Guru'],['jadual','Kelas & jadual'],['hadir','Kehadiran'],['bayar','Bayaran'],['prestasi','Prestasi']];
+const PUSAT='Pusat Tuisyen Sinergi Gemilang';
+const PAPAR=[['utama','Ringkasan'],['guru','Guru'],['jadual','Kelas & jadual'],['hadir','Kehadiran'],['bayar','Bayaran'],['prestasi','Prestasi'],['tetapan','Tetapan']];
 
 /* --- surat pelantikan (PDF) --- */
 const TERMA=['Bayaran dikira mengikut jam mengajar yang dihadiri, berdasarkan kadar sejam yang dinyatakan di atas.',
@@ -43,8 +44,8 @@ function buatSurat(jsPDF,D){const d=new jsPDF({unit:'mm',format:'a4'}),K=22,W=16
  const ruang=h=>{if(y+h>B-22){d.addPage();y=24}};
  const tulis=(t,{b=0,z=11,x=K,w=W,jarak=3,c}={})=>{f(b,z,c);const h=z*.48;for(const l of d.splitTextToSize(String(t),w)){ruang(h);d.text(l,x,y);y+=h}y+=jarak};
  // kepala surat
- d.addImage(self.LOGO_SURAT,'JPEG',K,12,30,25.9);f(1,17,'#14573a');d.text(d.splitTextToSize(D.pusat,W-36),K+36,20);
- f(0,9.5,'#45445e');{let a=26;for(const l of[...d.splitTextToSize(D.alamatP||'',W-36),[D.telP&&'Tel: '+D.telP,D.daftar&&'No. pendaftaran: '+D.daftar].filter(Boolean).join('   ')].filter(Boolean)){d.text(l,K+36,a);a+=4.4}y=Math.max(42,a)}
+ d.addImage(self.LOGO_SURAT,'JPEG',K,12,30,25.9);f(1,17,'#14573a');const NP=d.splitTextToSize(D.pusat,W-36);d.text(NP,K+36,20);
+ f(0,9.5,'#45445e');{let a=26+(NP.length-1)*7;for(const l of[...d.splitTextToSize(D.alamatP||'',W-36),[D.telP&&'Tel: '+D.telP,D.emelP].filter(Boolean).join('   '),[D.webP,D.daftar&&'No. pendaftaran: '+D.daftar].filter(Boolean).join('   ')].flatMap(l=>l?d.splitTextToSize(l,W-36):[])){d.text(l,K+36,a);a+=4.4}y=Math.max(42,a)}
  d.setFillColor('#14573a');d.rect(K,y,W,1.1,'F');d.setFillColor('#f9ed12');d.rect(K,y+1.1,W,.7,'F');y+=11;
  f(0);d.text('Rujukan: '+D.ruj,K,y);d.text('Tarikh: '+tkhP(D.tarikh),K+W,y,{align:'right'});y+=11;
  tulis(D.nama,{b:1,jarak:.4});if(D.ic)tulis('No. KP: '+D.ic,{jarak:.4});if(D.alamat)for(const l of D.alamat.split('\n'))tulis(l,{jarak:.4});
@@ -73,6 +74,8 @@ export function pengurusanGuru({db,me,akses}){
  const pergi=k=>{papar=k;if(dariHash()!==k)location.hash=k;lukisKini();scrollTo(0,0)};
  let papar=dariHash(),tapis='aktif',jGuru='',hTarikh=kini(),bulan=kini().slice(0,7),hantarForm=null,tm=0;
  let batas=tambah(kini(),-100).slice(0,8)+'01'; // rekod sesi dimuat dari tarikh ini; dilanjutkan jika bulan lama dibuka
+ // Tetapan: hrTetapan/pusat {nama,alamat,tel,emel,web,daftar} dan hrTetapan/surat {nama,jawatan,jawatanT,awalan,terma,bil}
+ const tet=()=>{const P=G.hrTetapan.get('pusat')||{},T=G.hrTetapan.get('surat')||{};return{P:{...P,nama:P.nama||PUSAT,alamat:P.alamat??T.alamat??'',tel:P.tel??T.tel??'',daftar:P.daftar??T.daftar??''},T:{...T,jawatan:T.jawatan||'Pengurus',jawatanT:T.jawatanT||'Tutor Sambilan',awalan:T.awalan||'PTSG/TUTOR',terma:T.terma?.length?T.terma:TERMA}}};
  const ref=(c,id)=>doc(db,'data',me,c,id);
 
  /* --- data --- */
@@ -195,7 +198,14 @@ export function pengurusanGuru({db,me,akses}){
    return `<article class="hkad"><h3>${esc(g.nama)}</h3>${b.jum?`<div class="hbtg"><b>${b.purata.toFixed(1)}</b><div>${bintang(b.purata)}<span class="small">${b.jum} pelajar menilai</span></div></div>
    <div class="hbar5">${[5,4,3,2,1].map(k=>`<span>${k} ★</span><i><u style="width:${b.n[k-1]/b.jum*100}%"></u></i><span>${b.n[k-1]}</span>`).join('')}</div>`:'<p class="small">Belum ada bintang.</p>'}
    <dl class="hn"><dt>Kehadiran</dt><dd>${pr(h+l,h+l+x)}</dd><dt>Tepat masa</dt><dd>${pr(h,h+l)}</dd><dt>Jam mengajar</dt><dd>${no(A.reduce((a,s)=>a+s.kira,0))}</dd><dt>Kelas ganti diambil</dt><dd>${A.filter(s=>s.guru!==g.id&&!s.gabung).length}</dd></dl>
-   <div class="acts"><button class="btn alt" type="button" data-borang="bintang" data-id="${esc(g.id)}">Minta bintang</button>${b.jum?`<button class="hpaut" type="button" data-borang="rekodB" data-id="${esc(g.id)}">Lihat rekod</button>`:''}</div></article>`}).join('')}</div><p class="small">Bintang dikira daripada semua rekod. Kehadiran dan jam mengajar ialah untuk 90 hari lepas. Kelas batal tidak menjejaskan peratus kehadiran.</p>`:kosong('Belum ada guru aktif.')}`}};
+   <div class="acts"><button class="btn alt" type="button" data-borang="bintang" data-id="${esc(g.id)}">Minta bintang</button>${b.jum?`<button class="hpaut" type="button" data-borang="rekodB" data-id="${esc(g.id)}">Lihat rekod</button>`:''}</div></article>`}).join('')}</div><p class="small">Bintang dikira daripada semua rekod. Kehadiran dan jam mengajar ialah untuk 90 hari lepas. Kelas batal tidak menjejaskan peratus kehadiran.</p>`:kosong('Belum ada guru aktif.')}`},
+
+ tetapan(){const{P,T}=tet(),b=(a,x)=>`<dt>${a}</dt><dd>${x?esc(x).replace(/\n/g,'<br>'):'<span class="small">Belum diisi</span>'}</dd>`,kad=(t,s,f,isi)=>`<article class="hkad"><h3>${t}</h3><p class="small">${s}</p>${isi}<div class="acts"><button class="btn alt" type="button" data-borang="${f}">Ubah</button></div></article>`;
+  return `<div class="hgrid">${kad('Maklumat pusat','Dipaparkan di atas app dan pada kepala surat.','pusat',`<dl>${b('Nama',P.nama)+b('Alamat',P.alamat)+b('Telefon',P.tel)+b('E-mel',P.emel)+b('Laman web',P.web)+b('No. daftar',P.daftar)}</dl>`)}
+  ${kad('Surat pelantikan','Penandatangan dan butiran asas bagi setiap surat.','penanda',`<dl>${b('Ditandatangani oleh',T.nama)+b('Jawatan',T.jawatan)+b('Jawatan tutor',T.jawatanT)+b('Rujukan',ruj(T))}</dl>`)}
+  ${kad('Terma pelantikan','Dimasukkan dalam setiap surat baharu.','terma',`<ol class="hterma">${T.terma.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`)}</div>
+  <p class="small">Perubahan digunakan untuk surat baharu. Surat yang sudah dimuat turun tidak berubah.</p>`}};
+ const ruj=T=>`${T.awalan}/${kini().slice(0,4)}/${String((T.bil||0)+1).padStart(3,'0')}`;
  const kiraB=id=>{const n=[0,0,0,0,0];for(const p of G.hrPrestasi.values())if(p.guru===id)p.n?.forEach((x,i)=>n[i]+=x);const jum=n.reduce((a,b)=>a+b,0);return{n,jum,purata:jum?n.reduce((a,x,i)=>a+x*(i+1),0)/jum:0}};
  const bintang=p=>`<span class="hstar" role="img" aria-label="${p.toFixed(1)} daripada 5 bintang" style="--p:${p*20}%">★★★★★</span>`;
 
@@ -224,6 +234,7 @@ export function pengurusanGuru({db,me,akses}){
  function lukisKini(){if(!document.documentElement.hasAttribute('data-masuk'))return;SG=semua();
   const r=Object.values(st).find(s=>s.ralat),muat=Object.values(st).some(s=>!s.ok);
   $('hrStat').textContent=r?'Data guru tidak dapat dibaca ('+r.ralat+'). Buka semula app.':muat?(navigator.onLine?'Memuatkan data guru…':'Tiada internet. Data yang dipaparkan mungkin belum lengkap.'):'';
+  $('hrPusat').textContent=tet().P.nama;
   $('hrTab').innerHTML=PAPAR.map(([k,n])=>`<button type="button" data-papar="${k}" data-f="p${k}" ${papar===k?'aria-current="page"':''}>${n}</button>`).join('');
   {const a=document.querySelector('#hrTab [aria-current]'),n=$('hrTab');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}
   const f=document.activeElement?.dataset?.f;$('hrIsi').innerHTML=V[papar]();
@@ -234,6 +245,8 @@ export function pengurusanGuru({db,me,akses}){
  const hariB=H=>`<fieldset class="full hhr"><legend class="lbl">Hari</legend>${SUSUN.map(h=>`<label><input type="checkbox" name="hari" value="${h}"${H.includes(h)?' checked':''}><span>${HP[h]}</span></label>`).join('')}</fieldset>`;
  function buka(tajuk,isi,fn,padam=''){hantarForm=fn;$('hrDlg').innerHTML=`<form method="dialog" id="hrForm"><h2 id="hrDlgH">${tajuk}</h2><div class="grid2">${isi}</div><p class="herr" id="hrErr" role="alert"></p><div class="acts">${fn?'<button class="btn" type="submit">Simpan</button>':''}<button class="btn alt" type="button" data-tutup>${fn?'Batal':'Tutup'}</button>${padam}</div></form>`;if(!$('hrDlg').open)$('hrDlg').showModal()}
  const v=id=>$(id).value.trim();
+ const ta=(i,x,n=2)=>`<textarea id="${i}" rows="${n}" maxlength="3000">${esc(x)}</textarea>`,in1=(i,x,s='')=>`<input id="${i}" maxlength="120" value="${esc(x)}" ${s}>`;
+ const simpanT=(d,ok)=>tulis([b=>b.set(ref('hrTetapan','surat'),{...G.hrTetapan.get('surat'),...d})],ok);
  const F={
  guru(id){const g=guru(id)||{aktif:true};
   const kosongkan=id&&g.lengkap&&!g.akses&&![...G.hrKelas.values(),...G.hrSesi.values(),...G.hrPrestasi.values()].some(x=>x.guru===id||x.ganti===id);
@@ -251,17 +264,24 @@ export function pengurusanGuru({db,me,akses}){
    tulis(ops,`Maklumat ${n} disimpan.`+(beri?` Hantar pautan app Rekod Bacaan, dan minta log masuk dengan ${emel}.`:''));if(!id)tapis='aktif'},
   kosongkan?`<button class="del" type="button" data-padam="hrGuru" data-id="${esc(id)}">Padam guru</button>`:'')},
 
- surat(id){const g=guru(id),T=G.hrTetapan.get('surat')||{},thn=kini().slice(0,4),K=slotGuru(id,kelas()),bil=(T.bil||0)+1,ta=(i,x,n=2)=>`<textarea id="${i}" rows="${n}" maxlength="3000">${esc(x)}</textarea>`,in1=(i,x,s='')=>`<input id="${i}" maxlength="120" value="${esc(x)}" ${s}>`;alatSurat().catch(()=>{});
-  buka('Surat pelantikan: '+esc(g.nama),med('uN','Nama penuh tutor',in1('uN',g.namaPenuh||g.nama,'required'),'full')+med('uI','No. kad pengenalan (pilihan)',in1('uI',g.ic,'inputmode="numeric"'))+med('uJ','Jawatan',in1('uJ','Tutor Sambilan','required'))+med('uA','Alamat tutor (pilihan)',ta('uA',g.alamat),'full')
-   +med('uM','Mula bertugas',`<input id="uM" type="date" required value="${esc(g.mula||kini())}">`)+med('uH','Tamat (pilihan)','<input id="uH" type="date">')+med('uT','Tarikh surat',`<input id="uT" type="date" required value="${kini()}">`)+med('uR','No. rujukan',in1('uR',g.rujukan||`PTSG/TUTOR/${thn}/${String(bil).padStart(3,'0')}`,'required'))
+ pusat(){const{P}=tet();buka('Maklumat pusat',med('fN','Nama pusat',in1('fN',P.nama,'required'),'full')+med('fA','Alamat',ta('fA',P.alamat,3),'full')+med('fT','Telefon',in1('fT',P.tel,'type="tel"'))+med('fE','E-mel (pilihan)',in1('fE',P.emel,'type="email"'))+med('fW','Laman web (pilihan)',in1('fW',P.web))+med('fD','No. pendaftaran (pilihan)',in1('fD',P.daftar)),
+  ()=>{if(!v('fN'))return'Isi nama pusat.';tulis([b=>b.set(ref('hrTetapan','pusat'),{nama:v('fN'),alamat:v('fA'),tel:v('fT'),emel:v('fE'),web:v('fW'),daftar:v('fD')})],'Maklumat pusat disimpan.')})},
+ penanda(){const{T}=tet();buka('Surat pelantikan',med('fN','Nama penandatangan',in1('fN',T.nama),'full')+med('fJ','Jawatan penandatangan',in1('fJ',T.jawatan,'required'))+med('fT','Jawatan tutor',in1('fT',T.jawatanT,'required'))+med('fR','Awalan rujukan',in1('fR',T.awalan,'required'),'full')+'<p class="small full" style="margin:0">Tahun dan nombor surat ditambah sendiri selepas awalan.</p>',
+  ()=>{if(!v('fJ')||!v('fT')||!v('fR'))return'Lengkapkan jawatan dan awalan rujukan.';simpanT({nama:v('fN'),jawatan:v('fJ'),jawatanT:v('fT'),awalan:v('fR').replace(/\/+$/,'')},'Tetapan surat disimpan.')})},
+ terma(){const{T}=tet();buka('Terma pelantikan',med('fX','Satu baris untuk satu terma',ta('fX',T.terma.join('\n'),12),'full')+'<p class="small full" style="margin:0">Kosongkan semua untuk kembali kepada terma asal.</p>',
+  ()=>simpanT({terma:v('fX').split('\n').map(x=>x.trim()).filter(Boolean)},'Terma disimpan.'))},
+
+ surat(id){const g=guru(id),{P,T}=tet(),K=slotGuru(id,kelas()),tiada=[!P.alamat&&'alamat pusat',!P.tel&&'telefon pusat',!T.nama&&'nama penandatangan'].filter(Boolean);alatSurat().catch(()=>{});
+  buka('Surat pelantikan: '+esc(g.nama),med('uN','Nama penuh tutor',in1('uN',g.namaPenuh||g.nama,'required'),'full')+med('uI','No. kad pengenalan (pilihan)',in1('uI',g.ic,'inputmode="numeric"'))+med('uJ','Jawatan',in1('uJ',T.jawatanT,'required'))+med('uA','Alamat tutor (pilihan)',ta('uA',g.alamat),'full')
+   +med('uM','Mula bertugas',`<input id="uM" type="date" required value="${esc(g.mula||kini())}">`)+med('uH','Tamat (pilihan)','<input id="uH" type="date">')+med('uT','Tarikh surat',`<input id="uT" type="date" required value="${kini()}">`)+med('uR','No. rujukan',in1('uR',g.rujukan||ruj(T),'required'))
    +(K.length?`<label class="full hcek"><input type="checkbox" id="uK" checked><span>Sertakan jadual kelas (${K.length} sesi seminggu)</span></label>`:'')
-   +`<details class="full hbtl"${T.nama?'':' open'}><summary>Maklumat pusat dan terma</summary><p class="small">Isi sekali sahaja. Digunakan untuk semua surat.</p><div class="grid2">${med('uP','Alamat pusat',ta('uP',T.alamat),'full')+med('uPT','Telefon pusat',in1('uPT',T.tel))+med('uPD','No. pendaftaran (pilihan)',in1('uPD',T.daftar))+med('uS','Nama penandatangan',in1('uS',T.nama))+med('uSJ','Jawatan penandatangan',in1('uSJ',T.jawatan||'Pengurus'))+med('uX','Terma (satu baris satu terma)',ta('uX',(T.terma||TERMA).join('\n'),9),'full')}</div></details>`,
+   +(tiada.length?`<p class="card full" style="margin:0">Belum diisi: ${tiada.join(', ')}. <button class="hpaut" type="button" data-papar="tetapan">Buka Tetapan</button></p>`:''),
   ()=>{const kd=kadarG(g);if(!kd)return'Kadar sejam guru ini belum diisi. Isi dahulu di Edit.';const mula=v('uM'),tamat=v('uH');if(!v('uN')||!v('uJ')||!v('uR')||!mula||!v('uT'))return'Lengkapkan nama, jawatan, tarikh dan rujukan.';if(tamat&&tamat<mula)return'Tarikh tamat mesti selepas tarikh mula.';
-   const terma=v('uX').split('\n').map(x=>x.trim()).filter(Boolean),sen=n=>rm(Math.round(n*100))+' sejam';
-   const D={pusat:'Pusat Tuisyen Sinergi Gemilang',alamatP:v('uP').replace(/\s*\n\s*/g,' '),telP:v('uPT'),daftar:v('uPD'),tt:v('uS'),ttJ:v('uSJ'),terma,ruj:v('uR'),tarikh:v('uT'),nama:v('uN'),ic:v('uI'),alamat:v('uA'),jawatan:v('uJ'),mula,tamat,subjek:g.subjek,
+   const sen=n=>rm(Math.round(n*100))+' sejam';
+   const D={pusat:P.nama,alamatP:P.alamat.replace(/[\s,]*\n\s*/g,', '),telP:P.tel,emelP:P.emel,webP:P.web,daftar:P.daftar,tt:T.nama,ttJ:T.jawatan,terma:T.terma,ruj:v('uR'),tarikh:v('uT'),nama:v('uN'),ic:v('uI'),alamat:v('uA'),jawatan:v('uJ'),mula,tamat,subjek:g.subjek,
     kadar:g.kadar&&g.kadarM&&g.kadar!==g.kadarM?[['Kadar sekolah rendah',sen(g.kadar)],['Kadar sekolah menengah',sen(g.kadarM)]]:[['Kadar bayaran',sen(kd)]],
     kelas:$('uK')?.checked?K.map(t=>[HP[t.h],waktu(t),namaGab(t.K.map(x=>x.nama))]):[]};
-   tulis([b=>b.update(ref('hrGuru',id),{namaPenuh:D.nama,ic:D.ic,alamat:D.alamat,rujukan:D.ruj}),b=>b.set(ref('hrTetapan','surat'),{alamat:v('uP'),tel:D.telP,daftar:D.daftar,nama:D.tt,jawatan:D.ttJ,terma,bil:g.rujukan?T.bil||0:bil})],'Menyediakan surat…');
+   tulis([b=>b.update(ref('hrGuru',id),{namaPenuh:D.nama,ic:D.ic,alamat:D.alamat,rujukan:D.ruj}),...(g.rujukan?[]:[b=>b.set(ref('hrTetapan','surat'),{...G.hrTetapan.get('surat'),bil:(T.bil||0)+1})])],'Menyediakan surat…');
    alatSurat().then(J=>simpanFail(`Surat pelantikan ${D.nama.replace(/[^\p{L}\p{N} ]/gu,'')}.pdf`,buatSurat(J,D),'application/pdf')).catch(()=>nota('Surat tidak dapat dibuat. Semak internet, kemudian cuba lagi.'))});
   $('hrForm').querySelector('[type=submit]').textContent='Muat turun PDF'},
 
@@ -301,7 +321,7 @@ export function pengurusanGuru({db,me,akses}){
  $('guru').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.type==='submit')return;const d=b.dataset;
   if('tutup'in d){$('hrDlg').close();return}
   if(d.borang){F[d.borang](d.id||'',d.g);return}
-  if(d.papar){nota('');if(d.papar==='hadir')hTarikh=kini();pergi(d.papar);return}
+  if(d.papar){if($('hrDlg').open)$('hrDlg').close();nota('');if(d.papar==='hadir')hTarikh=kini();pergi(d.papar);return}
   if(d.tapis){tapis=d.tapis;lukisKini();return}
   if(d.hari){hTarikh=d.hari==='0'?kini():tambah(hTarikh,+d.hari);perlu(hTarikh);nota('');lukisKini();return}
   if(d.status){const g=guru(d.status);if(g.aktif&&!pasti(b,g.akses?'Pasti? Akses app bacaan juga dihentikan':'Pasti nyahaktifkan?'))return;const ops=[],a=!g.aktif;
