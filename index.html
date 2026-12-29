@@ -72,7 +72,7 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
    <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
   </div>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
-  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat kehadiran dan bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
  <div id="ruangBox" hidden><label for="ruang">Guru</label><select id="ruang"></select></div>
  </div>
 </header>
@@ -153,6 +153,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <div><label class="lbl" for="dPer">Tempoh</label><select id="dPer"><option value="30">30 hari lepas</option><option value="month">Bulan ini</option><option value="90">90 hari lepas</option><option value="all">Semua rekod</option></select></div>
  </div>
  <h2 id="dHead" style="font-size:clamp(24px,3.8vw,36px);margin-bottom:18px;max-width:30ch"></h2>
+ <div class="card" id="dHari" hidden></div>
  <div class="stats" id="dStats"></div>
  <div class="dgrid">
   <div class="dcard"><h3 data-t="Taburan murid mengikut {u}">Taburan murid mengikut konstruk</h3><p class="small" data-t="{U} semasa setiap murid"></p><div id="dKons"></div></div>
@@ -198,7 +199,27 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 .del{background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
 </style>
 <section id="rekod" hidden="">
- <p id="lihatNota" class="card">Ini paparan semua guru. Pilih seorang guru di bahagian atas untuk mencatat sesi.</p>
+ <style>
+#modBar{margin-bottom:18px;padding:4px;gap:4px;border-radius:999px;background:var(--panel)}#modBar button{flex:1;border-color:transparent}
+#rekod[data-mod=hadir]>:not(style,#modBar,#hadirBox),#rekod:not([data-mod=hadir]) #hadirBox{display:none!important}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1.5px solid var(--line)}.hrow b{overflow-wrap:anywhere}.hrow .small{display:block}
+.hbt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:252px}.hbt button{min-height:44px;padding:0 2px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.hbt button:disabled{cursor:default}.hbt button:disabled[aria-pressed=false]{opacity:.45}
+.hbt [data-st=h][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}.hbt [data-st=t][aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}.hbt [data-st=b][aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
+@media(max-width:480px){.hrow{grid-template-columns:minmax(0,1fr)}.hbt{width:100%}}
+.hsk{overflow-x:auto}.htb{border-collapse:collapse;font-size:14px}.htb :is(th,td){padding:8px;border-bottom:1.5px solid var(--line);text-align:center;white-space:nowrap}.htb th{font-weight:500;color:var(--mute);font-size:13px}.htb :is(th,td):first-child{text-align:left;position:sticky;left:0;background:var(--bg);white-space:normal;min-width:110px;max-width:150px;overflow-wrap:anywhere;font-weight:700}.htb .t{color:var(--coral);font-weight:700}
+html[data-lihat] #hTanda{display:none}html:not([data-lihat]) #hLihat{display:none}html[data-lihat] [data-isi]{display:none}
+.hhr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:10px 0;border-top:1.5px solid var(--line)}.hhr>span{flex:1 1 200px;overflow-wrap:anywhere}
+</style>
+<div class="lihat" id="modBar" role="group" aria-label="Jenis catatan"><button type="button" data-mod="hadir" aria-pressed="false">Kehadiran</button><button type="button" data-mod="baca" aria-pressed="true">Bacaan</button></div>
+<div id="hadirBox">
+ <div class="ctrl"><div><label class="lbl" for="hCls">Kelas</label><select id="hCls"></select></div><div><label class="lbl" for="hDate">Tarikh</label><input type="date" id="hDate"></div></div>
+ <p class="card" id="hLihat">Ini paparan semua guru. Pilih seorang guru di bahagian atas untuk menanda kehadiran.</p>
+ <div class="card" id="hTanda"><h2 id="hHead" style="margin-bottom:4px"></h2><p class="small" id="hInfo" style="margin:0 0 12px"></p>
+  <div class="acts" style="margin-bottom:12px"><button class="btn" type="button" id="hAll">Tanda semua hadir</button><b id="hSum" role="status"></b></div><div id="hList"></div>
+  <p class="small" style="margin:12px 0 0">Tanda disimpan serta-merta. Tekan sekali lagi untuk membuang tanda.</p></div>
+ <h2 style="font-size:24px;margin-bottom:6px" id="hBln"></h2><div class="hsk" id="hTbl" tabindex="0" role="region" aria-labelledby="hBln"></div>
+</div>
+<p id="lihatNota" class="card">Ini paparan semua guru. Pilih seorang guru di bahagian atas untuk mencatat sesi.</p>
  <form class="card" id="logForm">
   <h2 data-t="Catat sesi {a}">Catat sesi membaca</h2>
   <div class="grid2 duo">
@@ -314,7 +335,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-26.5';
+const VER='2026-12-29.1';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -380,7 +401,9 @@ function clean(o,NL){
  const ids=new Set(students.map(s=>s.id));
  const logs=o.logs.filter(l=>l&&dt(l.date)&&ids.has(S(l.sid))).map(l=>{const r={id:S(l.id)||uid(),sid:S(l.sid),date:l.date,title:S(l.title),mat:S(l.mat),bk:N(l.bk),upto:N(l.upto),lang:S(l.lang),comp:Math.min(5,Math.max(0,parseInt(l.comp,10)||0)),note:S(l.note)};
   if(l.sec)r.sec=S(l.sec);if(l.k){r.k=K(l.k);r.st=SV(l.st)}if(l.s1){r.s1=SV(l.s1);r.s2=SV(l.s2)}if(l.gf)r.gf=S(l.gf);if(l.mins)r.mins=parseInt(l.mins,10)||0;return r});
- const r={students,logs,k12:o.k12?1:0,k2:o.k2?1:0};
+ const r={students,logs,k12:o.k12?1:0,k2:o.k2?1:0,hd:{}};
+ // hd: kehadiran yang ditanda, {id murid:{tarikh:'h' hadir | 't' tidak hadir | 'b' bersebab}}
+ for(const i of ids){const q=o.hd&&typeof o.hd==='object'&&Object.hasOwn(o.hd,i)?o.hd[i]:null,m={};if(q&&typeof q==='object')for(const d in q)if(dt(d)&&['h','t','b'].includes(q[d]))m[d]=q[d];if(Object.keys(m).length)r.hd[i]=m}
  if(Array.isArray(o.classes))r.classes=o.classes.map(S).filter(Boolean);
  r.jad=arr(o.jad).filter(j=>j&&S(j.c)).map(j=>({c:S(j.c),h:[...new Set(arr(j.h).map(Number))].filter(x=>x>=0&&x<=6&&x%1===0).sort(),m:/^([01]\d|2[0-3]):[0-5]\d$/.test(j.m)?j.m:''}));
  if(Array.isArray(o.mats))r.mats=o.mats.map(S).filter(Boolean);
@@ -393,7 +416,7 @@ function cleanAll(o){const r={p:{}};const T=(v,n)=>v==null?'':String(v).trim().s
  r.sample=!!o.sample;r.teacher=S(o.teacher);r.school=S(o.school);r.prog=Object.hasOwn(PROG,o.prog)?o.prog:'bm';if(dt(o.since))r.since=o.since;if(dt(o.backupAt))r.backupAt=o.backupAt;return r}
 const each=()=>Object.values(R.p||{}),cnt=r=>{const v=Object.values(r.p||{});return[new Set(v.flatMap(d=>(d.students||[]).map(s=>s.id))).size,v.reduce((a,d)=>a+(d.logs||[]).length,0)]};
 function norm(){R.school||=PUSAT;R.p??={};R.cp??=[];PROG=progs(R);if(!Object.hasOwn(PROG,R.prog||''))R.prog='bm';
- for(const k in PROG){const d=R.p[k]??={k12:1,k2:1};d.students??=[];d.logs??=[];d.jad??=[];if(!d.logs.length||k!=='bm')d.mats??=[...PROG[k].mats]}
+ for(const k in PROG){const d=R.p[k]??={k12:1,k2:1};d.students??=[];d.logs??=[];d.jad??=[];d.hd??={};if(!d.logs.length||k!=='bm')d.mats??=[...PROG[k].mats]}
  D=R.p[R.prog];useProg()}
 function setProg(k){R.prog=k;$('stuForm').hidden=true;for(const i of['logMsg','clsMsg','matMsg','gfMsg'])$(i).textContent='';$('lSec').value='';$('lUpto').value='';$('lComp').value='';renderAll();$('lLang').value=P.lang;srcT();syncK();save();tab()}
 $('prog').onclick=e=>{const b=e.target.closest('[data-prog]');if(e.target.id==='addProg'){location.hash='tetapan';setTimeout(()=>{openCp(null);$('cpCard').scrollIntoView({block:'start'});$('cpName').focus()},150);return}if(b&&b.dataset.prog!==R.prog)setProg(b.dataset.prog)};
@@ -452,7 +475,7 @@ function report(){
  // ayat ringkasan
  const first=s.name.split(/\s+(bin|binti|a\/l|a\/p)\s+/i)[0].split(' ').slice(0,2).join(' ');
  let sum;
- if(!L.length)sum=`Tiada rekod bacaan untuk ${first} dalam tempoh ini.`;
+ if(!L.length)sum=`Tiada rekod bacaan untuk ${first} dalam tempoh ini.`+(kl?` ${first} hadir ${hd} daripada ${kl} kelas.`:'');
  else{
   sum=`${first} hadir ${hd} daripada ${kl} kelas${P.act==='kelas'?' '+P.name:P.act==='mengaji'?' mengaji':` dan membaca ${books} bahan bacaan`}.`;
   sum+=P.fb[comp>=4?0:comp>=3?1:2];
@@ -536,23 +559,48 @@ function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const 
 const jadU=c=>{let j=(D.jad??=[]).find(x=>x.c===c);if(!j)D.jad.push(j={c,h:[],m:''});return j};
 $('clsList').addEventListener('click',e=>{const b=e.target.closest('[data-hari]');if(!b)return;const x=+b.dataset.hari,c=b.dataset.c,j=jadU(c);j.h=j.h.includes(x)?j.h.filter(y=>y!==x):[...j.h,x].sort();renderAll();save();$('clsMsg').textContent=c+': '+(jadT(c)||'hari kelas belum dipilih')+'.';[...document.querySelectorAll('[data-hari]')].find(y=>y.dataset.c===c&&+y.dataset.hari===x)?.focus()});
 $('clsList').addEventListener('change',e=>{const c=e.target.dataset.masa;if(c===undefined)return;jadU(c).m=e.target.value;dash();save();$('clsMsg').textContent=c+': '+(jadT(c)||'masa dibuang')+'.'});
-function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();head()}
-/* --- hari kelas & kehadiran: murid dikira hadir pada tarikh yang ada rekodnya --- */
+function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();hadirR();head()}
+/* --- hari kelas & kehadiran: murid hadir jika ditanda hadir atau ada rekod bacaan pada tarikh itu --- */
 const HR=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],HRP=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],hari=d=>pd(d).getDay();
 const jadK=c=>(D.jad||[]).find(j=>j.c===c&&j.h.length);
 const masa=m=>{if(!m)return'';const[a,b]=m.split(':');return`${(+a+11)%12+1}.${b} ${a<12?'pagi':a<14?'tengah hari':a<19?'petang':'malam'}`};
 const jadT=c=>{const j=(D.jad||[]).find(x=>x.c===c);return j?[j.h.length?'Setiap '+[1,2,3,4,5,6,0].filter(x=>j.h.includes(x)).map(x=>HRP[x]).join(', '):'',masa(j.m)].filter(Boolean).join(', '):''};
 // Semua tarikh satu kelas. hadir: murid yang ada rekod; jum: murid yang sudah mula pada tarikh itu;
 // ganti: di luar hari kelas; kosong: hari kelas tanpa sebarang rekod (cuti atau belum diisi), tidak dikira
-function tarikhK(c,m={}){if(m[c])return m[c];const ids=new Set(D.students.filter(s=>(s.cls||'')===c).map(s=>s.id)),T={},F={},J=jadK(c);
+function tarikhK(c,m={}){if(m[c])return m[c];const ids=new Set(D.students.filter(s=>(s.cls||'')===c).map(s=>s.id)),T={},F={},A={},J=jadK(c);
  for(const l of D.logs)if(ids.has(l.sid)){(T[l.date]??=new Set()).add(l.sid);if(!F[l.sid]||l.date<F[l.sid])F[l.sid]=l.date}
+ for(const i of ids)for(const[d,x]of Object.entries(D.hd[i]||{})){T[d]??=new Set();if(x==='h')T[d].add(i);else(A[d]??=new Set()).add(i);if(!F[i]||d<F[i])F[i]=d}
  const K=Object.keys(T).sort(),n=today();if(J&&K.length)for(let d=pd(K[0]);ymd(d)<n;d.setDate(d.getDate()+1)){const y=ymd(d);if(J.h.includes(d.getDay())&&!T[y])T[y]=new Set()}
  const mula=Object.values(F);
- return m[c]=Object.keys(T).sort().map(d=>{const ganti=!!J&&!J.h.includes(hari(d)),hadir=T[d].size;return{d,ganti,kosong:!hadir,hadir,ids:T[d],jum:!hadir?0:ganti?hadir:mula.filter(f=>f<=d).length}})}
+ return m[c]=Object.keys(T).sort().map(d=>{const ganti=!!J&&!J.h.includes(hari(d)),hadir=T[d].size,x=[...(A[d]||[])].filter(i=>!T[d].has(i)).length,ada=hadir+x;return{d,ganti,kosong:!ada,hadir,ids:T[d],jum:!ada?0:ganti?ada:mula.filter(f=>f<=d).length}})}
 const dlm=(d,a,b)=>(!a||d>=a)&&d<=b;
-function hadirM(s,a,b,m){const own=new Set(D.logs.filter(l=>l.sid===s.id).map(l=>l.date)),f=[...own].sort()[0];if(!f)return[0,0];
- const K=new Set([...own].filter(d=>dlm(d,a,b))),n=K.size;for(const r of tarikhK(s.cls||'',m))if(!r.ganti&&!r.kosong&&r.d>=f&&dlm(r.d,a,b))K.add(r.d);return[n,K.size]}
-function dash(){
+function hadirM(s,a,b,m){const H=D.hd[s.id]||{},own=new Set(D.logs.filter(l=>l.sid===s.id).map(l=>l.date)),tak=Object.keys(H).filter(d=>H[d]!=='h');for(const d in H)if(H[d]==='h')own.add(d);const f=[...own,...tak].sort()[0];if(!f)return[0,0];
+ const K=new Set([...own].filter(d=>dlm(d,a,b))),n=K.size;for(const d of tak)if(dlm(d,a,b))K.add(d);for(const r of tarikhK(s.cls||'',m))if(!r.ganti&&!r.kosong&&r.d>=f&&dlm(r.d,a,b))K.add(r.d);return[n,K.size]}
+const ST3={h:'Hadir',t:'Tidak hadir',b:'Bersebab'},adaL=(i,d)=>D.logs.some(l=>l.sid===i&&l.date===d),stH=(i,d)=>adaL(i,d)?'h':(D.hd[i]||{})[d]||'';
+const mod=m=>{$('rekod').dataset.mod=m;document.querySelectorAll('[data-mod]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.mod===m))};
+const murK=c=>D.students.filter(s=>s.cls===c).sort((a,b)=>a.name.localeCompare(b.name));
+const kira=(M,d)=>{const n={h:0,t:0,b:0,'':0};for(const s of M)n[stH(s.id,d)]++;return n};
+const ayatH=n=>[n.h+' hadir',n.t?n.t+' tidak hadir':'',n.b?n.b+' bersebab':'',n['']?n['']+' belum ditanda':''].filter(Boolean).join(' · ');
+function hadirR(){const n0=today(),el=$('hCls'),C=D.classes||[];let v=el.value;
+ if(!C.includes(v))v=C.find(c=>jadK(c)?.h.includes(hari(n0)))||C[0]||'';
+ el.innerHTML=C.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')||'<option value="">— Tambah kelas dahulu —</option>';el.value=v;
+ $('hDate').max=n0;if(!$('hDate').value||$('hDate').value>n0)$('hDate').value=n0;
+ const c=v,d=$('hDate').value,M=c?murK(c):[],J=jadK(c);
+ $('hHead').textContent=HRP[hari(d)]+', '+fd(d);
+ $('hInfo').textContent=!c?'Tambah kelas dan murid di menu Murid.':!J?'Hari kelas belum ditetapkan (menu Murid).':J.h.includes(hari(d))?jadT(c):jadT(c)+'. Tarikh ini dikira sebagai kelas ganti.';
+ $('hAll').hidden=!M.length;$('hSum').textContent=M.length?ayatH(kira(M,d)):'';
+ $('hList').innerHTML=M.map(s=>{const L=adaL(s.id,d),x=stH(s.id,d);return `<div class="hrow"><b>${esc(s.name)}${L?'<span class="small">Hadir: ada rekod bacaan</span>':''}</b><div class="hbt" role="group" aria-label="Kehadiran ${esc(s.name)}">${Object.entries(ST3).map(([k,t])=>`<button type="button" data-st="${k}" data-hs="${esc(s.id)}" aria-pressed="${x===k}"${L?' disabled':''}>${t}</button>`).join('')}</div></div>`}).join('')||(c?'<p class="small">Belum ada murid dalam kelas ini.</p>':'');
+ const b=d.slice(0,7),K=c?tarikhK(c).filter(r=>r.d.slice(0,7)===b&&!r.kosong):[];$('hBln').textContent='Rekod '+BLN[b.slice(5)-1]+' '+b.slice(0,4);
+ $('hTbl').innerHTML=K.length&&M.length?`<table class="htb"><thead><tr><th>Murid</th><th>Jumlah</th>${K.map(r=>`<th>${HR[hari(r.d)]}<br>${+r.d.slice(8)}</th>`).join('')}</tr></thead><tbody>${M.map(s=>{const[n,z]=hadirM(s,b+'-01',b+'-31');return `<tr><td>${esc(s.name)}</td><td>${z?n+'/'+z:'–'}</td>${K.map(r=>{const x=stH(s.id,r.d);return `<td class="${x==='t'?'t':''}">${x==='h'?'✔':x==='t'?'✘':x==='b'?'B':'–'}</td>`}).join('')}</tr>`}).join('')}</tbody></table><p class="small">✔ hadir · ✘ tidak hadir · B bersebab · – belum ditanda</p>`:'<p class="small">Belum ada kehadiran dalam bulan ini.</p>'}
+function hariIniR(){const d=today(),C=(D.classes||[]).filter(c=>murK(c).length&&jadK(c)?.h.includes(hari(d)));$('dHari').hidden=!C.length;
+ $('dHari').innerHTML='<h2 style="margin-bottom:8px">Kelas hari ini</h2>'+C.map(c=>{const n=kira(murK(c),d),siap=n.h+n.t+n.b;return `<div class="hhr"><span><b>${esc(c)}</b> <span class="small">${esc(masa(jadK(c).m))}</span><br><span class="${siap?'':'warn'}">${siap?ayatH(n):'Kehadiran belum diisi'}</span></span><button type="button" class="btn${n['']?'':' alt'}" data-isi="${esc(c)}">${n['']?'Isi kehadiran':'Semak'}</button></div>`}).join('')}
+$('hList').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b||b.disabled)return;const i=b.dataset.hs,x=b.dataset.st,d=$('hDate').value,m=D.hd[i]??={};if(m[d]===x)delete m[d];else m[d]=x;if(!Object.keys(m).length)delete D.hd[i];
+ renderAll();save();[...document.querySelectorAll('[data-hs]')].find(y=>y.dataset.hs===i&&y.dataset.st===x)?.focus({preventScroll:true})});
+$('hAll').onclick=()=>{const d=$('hDate').value;for(const s of murK($('hCls').value))if(!stH(s.id,d))(D.hd[s.id]??={})[d]='h';renderAll();save()};
+$('hCls').onchange=$('hDate').onchange=hadirR;
+$('modBar').onclick=e=>{const b=e.target.closest('[data-mod]');if(b)mod(b.dataset.mod)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-isi]');if(!b)return;$('hCls').value=b.dataset.isi;$('hDate').value=today();hadirR();mod('hadir');location.hash='rekod';scrollTo(0,0)});
+function dash(){hariIniR();
  const c=$('dCls').value,p=$('dPer').value,t=new Date();t.setHours(0,0,0,0);
  let from=null;if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p!=='all'){from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
  const inR=d=>(!from||pd(d)>=from)&&pd(d)<=t;
@@ -622,12 +670,12 @@ $('stuForm').onsubmit=e=>{e.preventDefault();const id=$('sId').value,lv=+$('sLev
  $('sPick').value='';$('stuForm').hidden=!!D.students.length;renderAll();syncK();save()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-ed]');if(!b)return;
  if(b.dataset.ed){openStu(stu(b.dataset.ed));return}
- const id=b.dataset.id;$('rCls').value=$('lCls').value=stu(id).cls||'';fillSelects();if(b.dataset.go==='laporan'){$('rSid').value=id;report()}else{$('lSid').value=id;syncK()}
+ const id=b.dataset.id;$('rCls').value=$('lCls').value=stu(id).cls||'';fillSelects();if(b.dataset.go==='laporan'){$('rSid').value=id;report()}else{$('lSid').value=id;syncK();mod('baca')}
  location.hash=b.dataset.go;scrollTo(0,0)});
 document.addEventListener('click',e=>{const b=e.target.closest('.del');if(!b||b.id==='wipe')return;
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti padam?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Padam'}},4000);return}
  if(b.dataset.log)D.logs=D.logs.filter(l=>l.id!==b.dataset.log);
- if(b.dataset.stu){D.students=D.students.filter(s=>s.id!==b.dataset.stu);D.logs=D.logs.filter(l=>l.sid!==b.dataset.stu)}
+ if(b.dataset.stu){D.students=D.students.filter(s=>s.id!==b.dataset.stu);D.logs=D.logs.filter(l=>l.sid!==b.dataset.stu);delete D.hd[b.dataset.stu]}
  renderAll();if(b.dataset.stu)syncK();save()});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.lv){const s=stu(t.dataset.lv);s.level=+t.value;renderAll();save()}
@@ -748,15 +796,15 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.
  semak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak()});setInterval(semak,9e5)}
 $('verBtn').onclick=()=>location.reload();$('verTxt').textContent='Versi app: '+VER;
 document.addEventListener('submit',()=>navigator.storage?.persist?.().catch(()=>{}),{once:true});
-let day=today();document.addEventListener('visibilitychange',()=>{const n=today();if(!document.hidden&&n!==day){if($('lDate').value===day)$('lDate').value=n;day=n;renderAll();lSum()}});
+let day=today();document.addEventListener('visibilitychange',()=>{const n=today();if(!document.hidden&&n!==day){if($('lDate').value===day)$('lDate').value=n;if($('hDate').value===day)$('hDate').value=n;day=n;renderAll();lSum()}});
 
 // Sambungan untuk awan.js. Borang yang sedang diisi dikekalkan apabila data baharu tiba dari peranti lain.
 self.APP={get R(){return R},clean:cleanAll,cnt,tab,progs,ringkas:null,simpan:null,set(r,baru){
- const el=baru?[]:[...document.querySelectorAll('#stuForm :is(input,select),#logForm :is(input,select,textarea),#cpForm :is(input,textarea),#rSid,#rCls,#dCls,#sFCls,#fSid')].map(e=>[e,e.value]),k=$('komen'),kv=document.activeElement===k?k.value:null;
+ const el=baru?[]:[...document.querySelectorAll('#stuForm :is(input,select),#logForm :is(input,select,textarea),#cpForm :is(input,textarea),#rSid,#rCls,#dCls,#sFCls,#fSid,#hCls,#hDate')].map(e=>[e,e.value]),k=$('komen'),kv=document.activeElement===k?k.value:null;
  r.prog=R.prog;if(baru)try{r.prog=localStorage.getItem(KEY+'_prog')||'bm'}catch(e){}
  if(R.backupAt)r.backupAt=R.backupAt;R=r;if(baru)$('stuForm').hidden=$('cpForm').hidden=true;renderAll();
  for(const[e,v]of el)if(e.value!==v&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))e.value=v;
- if(baru){$('lLang').value=P.lang;srcT();syncK();prof()}else{report();students();logs();dash();kHint();lSum();if(!$('profForm').contains(document.activeElement))prof()}
+ if(baru){$('lLang').value=P.lang;srcT();syncK();prof()}else{report();students();logs();dash();hadirR();kHint();lSum();if(!$('profForm').contains(document.activeElement))prof()}
  if(kv!==null)k.value=kv;head()}};
 if(CLOUD)$('goSample').hidden=true;
 R=CLOUD?{}:load();
@@ -764,4 +812,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-26.5" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-29.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>

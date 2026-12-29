@@ -61,7 +61,7 @@ function mentah(e){const s=S.get(e),o={...(s.tet.get('utama')||{}),p:{}};
  const P=k=>o.p[k]??={k12:1,k2:1,students:[],logs:[]};
  for(const[id,d]of s.tet)if(id.startsWith('p_'))Object.assign(P(id.slice(2)),d);
  const M=[...s.murid.values()].filter(d=>d.s&&d.p).sort((a,b)=>(a.o||0)-(b.o||0));
- for(const d of M){const q=P(d.p);q.students.push(d.s);q.logs.push(...Object.values(d.r||{}))}
+ for(const d of M){const q=P(d.p);q.students.push(d.s);q.logs.push(...Object.values(d.r||{}));if(d.h)(q.hd??={})[d.s.id]=d.h}
  for(const k in o.p)o.p[k].logs.sort((a,b)=>(a.o||0)-(b.o||0));
  return o}
 // Nama dan telefon penjaga disimpan di data/<akaun utama>/penjaga/<e-mel guru>, di luar capaian guru
@@ -85,15 +85,15 @@ async function pindahSemua(){if(sibuP||!penjOk||!guru.length)return;sibuP=true;
   pindah(g.emel,new Map(q.docs.map(d=>[d.id,d.data()])));LS.set('pindah',[...a,g.emel])}}catch(e){}sibuP=false}
 function hantarOps(ops){for(let i=0;i<ops.length;i+=200){const b=writeBatch(db);ops.slice(i,i+200).forEach(f=>f(b));b.commit().catch(x=>{$('status').textContent=x.code==='permission-denied'?'Rekod ditolak: akses akaun ini telah berubah.':'Rekod tidak dapat dihantar ('+x.code+').'})}}
 function rata(R){const m=new Map();m.set('tet/utama',{teacher:R.teacher||'',school:R.school||'',cp:R.cp||[],since:R.since||null});
- for(const k in R.p||{}){const{students=[],logs=[],...x}=R.p[k];m.set('tet/p_'+k,{classes:x.classes||[],mats:x.mats||[],jad:x.jad||[],k12:x.k12?1:0,k2:x.k2?1:0});
+ for(const k in R.p||{}){const{students=[],logs=[],hd={},...x}=R.p[k];m.set('tet/p_'+k,{classes:x.classes||[],mats:x.mats||[],jad:x.jad||[],k12:x.k12?1:0,k2:x.k2?1:0});
   const g={};for(const l of logs)(g[l.sid]??={})[l.id]=l;
-  for(const s of students)m.set('murid/'+encodeURIComponent(k+'__'+s.id),{p:k,s,r:g[s.id]||{}})}
+  for(const s of students)m.set('murid/'+encodeURIComponent(k+'__'+s.id),{p:k,s,r:g[s.id]||{},h:hd[s.id]||{}})}
  return m}
 function gabung(){const o={cp:[],p:{}};
  [...S.keys()].forEach((e,i)=>{const r=bersih(e),n=namaG(e),t=c=>c?c+' · '+n:'';o.cp.push(...r.cp);
   for(const k in r.p){const d=r.p[k],q=o.p[k]??={k12:1,k2:1,classes:[],mats:[],jad:[],students:[],logs:[]};
    q.classes.push(...(d.classes||[]).map(t));q.jad.push(...(d.jad||[]).map(j=>({...j,c:t(j.c)})));for(const m of d.mats||[])if(!q.mats.includes(m))q.mats.push(m);
-   for(const s of d.students)q.students.push({...s,id:i+'~'+s.id,cls:t(s.cls)});for(const l of d.logs)q.logs.push({...l,id:i+'~'+l.id,sid:i+'~'+l.sid})}});
+   for(const s of d.students)q.students.push({...s,id:i+'~'+s.id,cls:t(s.cls)});for(const l of d.logs)q.logs.push({...l,id:i+'~'+l.id,sid:i+'~'+l.sid});for(const x in d.hd||{})(q.hd??={})[i+'~'+x]=d.hd[x]}});
  return APP.clean(o)}
 const namaG=e=>e===me&&utama?'Saya':guru.find(g=>g.emel===e)?.nama||e;
 
@@ -118,13 +118,15 @@ function simpan(){if(ruang===SEMUA||papSiap!==ruang)return;const e=ruang,s=S.get
  const lama=rata(bersih(e)),baru=rata(APP.R),ops=[];
  for(const[k,v]of baru){const a=lama.get(k),[c,id]=k.split('/'),ref=doc(db,'data',e,c,id);
   if(c==='tet'){if(!a||!s.tet.has(id)||canon(a)!==canon(v)){const d=plain(v);ops.push(b=>b.set(ref,d));s.tet.set(id,d)}continue}
-  const old=s.murid.get(id),d={},f=[],r={};
+  const old=s.murid.get(id),d={},f=[],r={},hh={},ah=a?.h||{},kh={...old?.h};
+  for(const x in v.h)if(ah[x]!==v.h[x]){hh[x]=kh[x]=v.h[x];f.push(new FieldPath('h',x))}
+  for(const x in ah)if(!v.h[x]){hh[x]=deleteField();delete kh[x];f.push(new FieldPath('h',x))}
   if(!a){d.p=v.p;d.o=turut();f.push('p','o')}
   if(!a||canon(tanpaP(a.s))!==canon(tanpaP(v.s))){d.s=plain(tanpaP(v.s));f.push('s')}
   for(const x in v.r)if(!a||!a.r[x]||canon(a.r[x])!==canon(v.r[x])){r[x]={...plain(v.r[x]),o:old?.r?.[x]?.o||turut()};f.push(new FieldPath('r',x))}
   const buang=a?Object.keys(a.r).filter(x=>!v.r[x]):[];
   if(!f.length&&!buang.length)continue;
-  const kini={...old,...d,r:{...old?.r,...r}};for(const x of buang){delete kini.r[x];r[x]=deleteField();f.push(new FieldPath('r',x))}
+  const kini={...old,...d,r:{...old?.r,...r},h:kh};if(Object.keys(hh).length)d.h=hh;for(const x of buang){delete kini.r[x];r[x]=deleteField();f.push(new FieldPath('r',x))}
   if(Object.keys(r).length)d.r=r;
   ops.push(b=>b.set(ref,d,{mergeFields:f}));s.murid.set(id,kini)}
  for(const k of lama.keys())if(!baru.has(k)){const[c,id]=k.split('/');ops.push(b=>b.delete(doc(db,'data',e,c,id)));s[c].delete(id)}
@@ -148,7 +150,7 @@ $('naikYa').onclick=()=>{const o=lamaP();if(!o||ruang!==me)return;const R=APP.R;
   for(const f of['classes','mats']){const l=a[f]||(f==='classes'?[...new Set(a.students.map(s=>s.cls).filter(Boolean))]:[]);q[f]=[...new Set([...(q[f]||[]),...l])]}
   q.jad=[...(q.jad||[]),...(a.jad||[]).filter(j=>!(q.jad||[]).some(x=>x.c===j.c))];
   const I=new Set(q.students.map(s=>s.id)),J=new Set(q.logs.map(l=>l.id));
-  q.students.push(...a.students.filter(s=>!I.has(s.id)));q.logs.push(...a.logs.filter(l=>!J.has(l.id)))}
+  q.students.push(...a.students.filter(s=>!I.has(s.id)));q.logs.push(...a.logs.filter(l=>!J.has(l.id)));q.hd??={};for(const x in a.hd||{})q.hd[x]={...a.hd[x],...q.hd[x]}}
  if(o.teacher&&(!R.teacher||R.teacher===nama))R.teacher=o.teacher;R.since??=o.since;
  APP.set(R,true);simpan();selesaiN()};
 
