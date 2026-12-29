@@ -199,7 +199,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 .del{background:none;border:0;color:var(--coral);font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
 </style>
 <section id="hadir" hidden>
-<div class="lihat" id="hBar" role="group" aria-label="Kehadiran"><button type="button" data-hm="tanda" aria-pressed="true">Tanda hadir</button><button type="button" data-hm="tet" aria-pressed="false">Tetapan kelas</button></div>
+<div class="lihat" id="hBar" role="group" aria-label="Kehadiran"><button type="button" data-hm="tanda" aria-pressed="true">Tanda hadir</button><button type="button" data-hm="tet" aria-pressed="false">Satu kelas</button><button type="button" data-hm="tah" aria-pressed="false">Ikut tahap</button></div>
 <div id="hadirBox">
  <div class="ctrl"><div><label class="lbl" for="hCls">Kelas</label><select id="hCls"></select></div><div><label class="lbl" for="hDate">Tarikh</label><input type="date" id="hDate"></div></div>
  <p class="card" id="hLihat">Ini paparan semua guru. Pilih seorang guru di bahagian atas untuk menanda kehadiran.</p>
@@ -207,6 +207,19 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <div class="acts" style="margin-bottom:12px"><button class="btn" type="button" id="hAll">Tanda semua hadir</button><b id="hSum" role="status"></b></div><div id="hList"></div>
   <p class="small" style="margin:12px 0 0">Tanda disimpan serta-merta. Tekan sekali lagi untuk membuang tanda.</p></div>
  <h2 style="font-size:24px;margin-bottom:6px" id="hBln"></h2><div class="hsk" id="hTbl" tabindex="0" role="region" aria-labelledby="hBln"></div>
+</div>
+<div id="hTah">
+ <details class="card" id="tBina"><summary>Buat kelas sekali gus</summary>
+  <p class="small" style="margin:10px 0 12px">Untuk pusat yang ada banyak tahap dan subjek. App membuat satu kelas bagi setiap tahap dalam setiap subjek.</p>
+  <div class="grid2"><div><label class="lbl" for="tSub">Subjek (satu baris satu)</label><textarea id="tSub" rows="4" placeholder="Matematik&#10;Sains"></textarea></div>
+  <div><label class="lbl" for="tTah">Tahap (satu baris satu)</label><textarea id="tTah" rows="4" placeholder="Tahun 1&#10;Tahun 2"></textarea></div></div>
+  <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="tBuat">Buat kelas</button><button class="btn alt" type="button" id="tIsi">Isi Tahun 1 – Tingkatan 5</button></div><p class="small" id="tKira" role="status" style="margin:10px 0 0"></p></details>
+ <div id="tAda"><label class="lbl" for="tCls">Tahap</label><select id="tCls" style="margin-bottom:18px"></select>
+  <div class="card"><h2 style="margin-bottom:4px">Hari dan masa</h2><div id="tJad"></div></div>
+  <div class="card"><h2 style="margin-bottom:4px">Pelajar dan subjek</h2><p class="small" style="margin:0 0 10px">Tanda subjek yang diambil. Disimpan serta-merta.</p><div id="tMur"></div>
+   <form id="tForm" style="margin-top:18px"><label class="lbl" for="tBaru">Tambah pelajar (satu baris satu nama)</label><textarea id="tBaru" rows="3" required></textarea>
+   <span class="lbl" id="tPilL" style="margin-top:12px">Subjek yang diambil</span><div id="tPil" role="group" aria-labelledby="tPilL"></div>
+   <div class="acts" style="margin-top:12px"><button class="btn" type="submit">Tambah</button><span class="small" id="tMsg" role="status"></span></div></form></div></div>
 </div>
 <form class="card" id="hTet"><h2>Tetapan kelas</h2>
  <div class="grid2">
@@ -224,8 +237,11 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <style>
 html[data-hs1] :is(#gfCard,#rLevel,#rBA,#rSteps,#rStepNote,#rSkill,.xh){display:none!important}html[data-hs1] :is(#rStats,#dStats) .stat:nth-child(n+3),html[data-hs1] #rStats .stat:nth-child(2),html[data-hs1] #stuSum>:nth-child(n+2){display:none}
 #hBar{margin-bottom:18px;padding:4px;gap:4px;border-radius:999px;background:var(--panel)}#hBar button{flex:1;border-color:transparent}
-html:not([data-lihat]) #hadir[data-m=tet] #hadirBox,#hadir:not([data-m=tet]) #hTet,html[data-lihat] :is(#hBar,#hTet),html[data-hs1] #tabs a[href="#rekod"]{display:none!important}
+html:not([data-lihat]) #hadir:is([data-m=tet],[data-m=tah]) #hadirBox,#hadir:not([data-m=tet]) #hTet,#hadir:not([data-m=tah]) #hTah,html[data-lihat] :is(#hBar,#hTet,#hTah),html[data-hs1] #tabs a[href="#rekod"]{display:none!important}
 #kMurid{display:grid;gap:8px}
+#hBar button{padding:6px 4px}#tBina summary{font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center;cursor:pointer}#tBina summary::after{content:"+";margin-left:auto;font-size:24px}#tBina[open] summary::after{content:"–"}
+.tsb{padding:12px 0;border-top:1.5px solid var(--line)}.tsb>b{display:block;margin-bottom:6px;overflow-wrap:anywhere}.tsb .kmasa{flex-wrap:wrap}.tsb .kmasa input[type=text]{flex:1 1 150px}
+.tpl{padding:8px 0 4px;border-top:1.5px solid var(--line)}.tpl b{overflow-wrap:anywhere}.tpl>div,#tPil{display:flex;flex-wrap:wrap;gap:0 18px}#tMur label,#tPil label{display:inline-flex;align-items:center;gap:8px;min-width:44px;min-height:44px;cursor:pointer}#hTah input[type=checkbox]{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--focus)}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1.5px solid var(--line)}.hrow b{overflow-wrap:anywhere}.hrow .small{display:block}
 .hbt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:252px}.hbt button{min-height:44px;padding:0 2px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.hbt button:disabled{cursor:default}.hbt button:disabled[aria-pressed=false]{opacity:.45}
 .hbt [data-st=h][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}.hbt [data-st=t][aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}.hbt [data-st=b][aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
@@ -351,7 +367,7 @@ html[data-lihat] #hTanda{display:none}html:not([data-lihat]) #hLihat{display:non
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2026-12-29.3';
+const VER='2026-12-29.4';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -579,7 +595,7 @@ function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const 
 const jadU=c=>{let j=(D.jad??=[]).find(x=>x.c===c);if(!j)D.jad.push(j={c,h:[],m:''});return j};
 $('clsList').addEventListener('click',e=>{const b=e.target.closest('[data-hari]');if(!b)return;const x=+b.dataset.hari,c=b.dataset.c,j=jadU(c);j.h=j.h.includes(x)?j.h.filter(y=>y!==x):[...j.h,x].sort();renderAll();save();$('clsMsg').textContent=c+': '+(jadT(c)||'hari kelas belum dipilih')+'.';[...document.querySelectorAll('[data-hari]')].find(y=>y.dataset.c===c&&+y.dataset.hari===x)?.focus()});
 $('clsList').addEventListener('change',e=>{const c=e.target.dataset.masa;if(c===undefined)return;jadU(c).m=e.target.value;dash();save();$('clsMsg').textContent=c+': '+(jadT(c)||'masa dibuang')+'.'});
-function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();hadirR();tetR();if(P.hs&&!$('rekod').hidden)tab();head()}
+function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();hadirR();tetR();tahR();if(P.hs&&!$('rekod').hidden)tab();head()}
 /* --- hari kelas & kehadiran: murid hadir jika ditanda hadir atau ada rekod bacaan pada tarikh itu --- */
 const HR=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],HRP=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],hari=d=>pd(d).getDay();
 const jadK=c=>(D.jad||[]).find(j=>j.c===c&&j.h.length);
@@ -601,6 +617,41 @@ const hmod=m=>{$('hadir').dataset.m=m;document.querySelectorAll('[data-hm]').for
 const murK=c=>D.students.filter(s=>s.cls===c).sort((a,b)=>a.name.localeCompare(b.name));
 const kira=(M,d)=>{const n={h:0,t:0,b:0,'':0};for(const s of M)n[stH(s.id,d)]++;return n};
 const ayatH=n=>[n.h+' hadir',n.t?n.t+' tidak hadir':'',n.b?n.b+' bersebab':'',n['']?n['']+' belum ditanda':''].filter(Boolean).join(' · ');
+// Ikut tahap: satu kelas bagi setiap tahap dalam setiap program kehadiran sahaja; pelajar berkongsi id antara subjek
+const HS=()=>(R.cp||[]).filter(d=>PROG[d.id]?.hs&&R.p[d.id]),susun=a=>a.sort((x,y)=>x.localeCompare(y,undefined,{numeric:true})),baris=s=>s.split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter((x,i,a)=>x&&a.findIndex(y=>y.toLowerCase()===x.toLowerCase())===i);
+const tahL=()=>susun([...new Set(HS().flatMap(d=>R.p[d.id].classes||[]))]);
+let tPilih='',tAuto=false;
+function tahR(){const L=tahL(),H=HS();$('tAda').hidden=!L.length;if(!L.includes(tPilih))tPilih=L[0]||'';if(!L.length){$('tBina').open=tAuto=true;return}if(tAuto)$('tBina').open=tAuto=false;
+ const c=tPilih,ae=document.activeElement;$('tCls').innerHTML=L.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('tCls').value=c;
+ if(!($('tJad').contains(ae)&&ae.tagName==='INPUT'&&$('tJad').dataset.c===c)){$('tJad').dataset.c=c;$('tJad').innerHTML=H.map(d=>{const q=R.p[d.id],j=(q.jad||[]).find(x=>x.c===c)||{h:[],m:''},n=esc(d.name);return `<div class="tsb" data-tp="${esc(d.id)}"><b>${n}</b>${(q.classes||[]).includes(c)?`<div class="khari" role="group" aria-label="Hari ${n}">${[1,2,3,4,5,6,0].map(x=>`<button type="button" data-th="${x}" aria-pressed="${j.h.includes(x)}" aria-label="${HRP[x]}">${HR[x]}</button>`).join('')}</div><div class="kmasa"><input type="time" data-tm value="${esc(j.m)}" aria-label="Masa ${n}"><input type="text" data-tg value="${esc(j.g||'')}" maxlength="60" placeholder="${esc(R.teacher||'Nama guru')}" aria-label="Guru ${n}"></div>`:`<button type="button" class="btn alt" data-tk>Tambah kelas ${esc(c)}</button>`}</div>`}).join('')}
+ const M=new Map();for(const d of H)for(const s of R.p[d.id].students)if(s.cls===c)(M.get(s.id)||M.set(s.id,{s,p:[]}).get(s.id)).p.push(d.id);
+ const K=H.filter(d=>(R.p[d.id].classes||[]).includes(c));
+ $('tMur').innerHTML=M.size?[...M.values()].sort((a,b)=>a.s.name.localeCompare(b.s.name)).map(({s,p})=>`<div class="tpl" role="group" aria-label="${esc(s.name)}"><b>${esc(s.name)}</b><div>${K.map(d=>`<label><input type="checkbox" data-ts="${esc(s.id)}" data-tp="${esc(d.id)}"${p.includes(d.id)?' checked':''}>${esc(d.name)}</label>`).join('')}</div></div>`).join(''):'<p class="small">Belum ada pelajar dalam tahap ini.</p>';
+ const on=new Set([...document.querySelectorAll('#tPil :checked')].map(e=>e.value));$('tPil').innerHTML=K.map(d=>`<label><input type="checkbox" value="${esc(d.id)}"${on.has(d.id)?' checked':''}>${esc(d.name)}</label>`).join('')}
+$('tCls').onchange=()=>{tPilih=$('tCls').value;$('tMsg').textContent='';tahR()};
+const tKiraR=()=>{const a=baris($('tSub').value).length,b=baris($('tTah').value).length;$('tKira').textContent=a&&b?`${a} subjek × ${b} tahap = ${a*b} kelas.`:''};
+$('tSub').oninput=$('tTah').oninput=tKiraR;
+$('tIsi').onclick=()=>{$('tTah').value=[1,2,3,4,5,6].map(x=>'Tahun '+x).concat([1,2,3,4,5].map(x=>'Tingkatan '+x)).join('\n');tKiraR()};
+$('tBuat').onclick=()=>{const A=baris($('tSub').value).map(x=>x.slice(0,24)),B=baris($('tTah').value).map(x=>x.slice(0,40)),m=$('tKira');if(!A.length||!B.length){m.textContent='Isi sekurang-kurangnya satu subjek dan satu tahap.';return}
+ if(A.length>15||B.length>30){m.textContent='Paling banyak 15 subjek dan 30 tahap.';return}
+ const kc=x=>x.toLowerCase(),salah=A.filter(n=>Object.values(PROG).some(q=>!q.hs&&kc(q.name)===kc(n)));if(salah.length){m.textContent=`${salah.join(', ')} sudah wujud sebagai program dengan tahap bacaan. Guna nama lain.`;return}
+ const id=A.map(n=>{let d=R.cp.find(x=>kc(x.name)===kc(n));if(!d){d={id:'c_'+uid(),name:n,lv:[HSAJA],s1:'Kemahiran 1',s2:'Kemahiran 2'};R.cp.push(d)}return d.id});norm();
+ let z=0;for(const k of id){const C=R.p[k].classes??=[];for(const c of B)if(!C.some(x=>kc(x)===kc(c))){C.push(c);z++}susun(C)}
+ tPilih=tahL().find(x=>kc(x)===kc(B[0]))||'';$('tSub').value=$('tTah').value='';$('tBina').open=false;setProg(id[0]);$('tMsg').textContent='';m.textContent='';status(`${z} kelas dibuat`);$('tCls').scrollIntoView({block:'center'})};
+const tJ=(e,f)=>{const k=e.target.closest('[data-tp]')?.dataset.tp;if(!k)return;dlmP(k,()=>f(jadU(tPilih)));renderAll();save()};
+$('tJad').addEventListener('click',e=>{const k=e.target.closest('[data-tp]')?.dataset.tp;if(e.target.closest('[data-tk]')){susun((R.p[k].classes??=[],R.p[k].classes.push(tPilih),R.p[k].classes));renderAll();save();return}
+ const b=e.target.closest('[data-th]');if(!b)return;const x=+b.dataset.th;tJ(e,j=>{j.h=j.h.includes(x)?j.h.filter(y=>y!==x):[...j.h,x].sort()});document.querySelector(`#tJad [data-tp="${k}"] [data-th="${x}"]`)?.focus()});
+$('tJad').addEventListener('change',e=>{const v=e.target.value.trim();if('tm'in e.target.dataset)tJ(e,j=>{j.m=v});else if('tg'in e.target.dataset)tJ(e,j=>{if(v&&v!==R.teacher)j.g=v;else delete j.g})});
+const tAmbil=(k,x)=>{const s={id:x.id,startLevel:1,level:1,comment:''};F.forEach(f=>s[f]=x[f]||'');s.cls=tPilih;R.p[k].students.push(s)};
+$('tMur').addEventListener('change',e=>{const i=e.target.dataset.ts,k=e.target.dataset.tp;if(!i)return;const semua=HS().map(d=>R.p[d.id].students.find(s=>s.id===i)).filter(Boolean),x=semua.find(s=>s.cls===tPilih),q=R.p[k],lain=q.students.find(s=>s.id===i);$('tMsg').textContent='';
+ if(e.target.checked){if(lain){$('tMsg').textContent=`${x.name} sudah ada dalam ${PROG[k].name} (${lain.cls||'tiada kelas'}). Tukar kelasnya di menu Murid.`;tahR();return}tAmbil(k,x)}
+ else{const n=Object.keys(q.hd?.[i]||{}).length,akhir=semua.length<2;if((n||akhir)&&!confirm(`Keluarkan ${x.name} daripada ${PROG[k].name}?`+(n?` ${n} rekod kehadirannya dalam subjek ini akan dipadam.`:'')+(akhir?' Ini subjek terakhirnya, jadi namanya akan hilang daripada senarai.':''))){e.target.checked=true;return}q.students=q.students.filter(s=>s.id!==i);if(q.hd)delete q.hd[i]}
+ renderAll();save();[...document.querySelectorAll('[data-ts]')].find(y=>y.dataset.ts===i&&y.dataset.tp===k)?.focus({preventScroll:true})});
+$('tForm').onsubmit=e=>{e.preventDefault();const m=$('tMsg'),K=[...document.querySelectorAll('#tPil :checked')].map(x=>x.value),kc=x=>x.toLowerCase();if(!K.length){m.textContent='Pilih sekurang-kurangnya satu subjek.';return}
+ const N=baris($('tBaru').value.split('\n').map(x=>x.replace(/^\s*(\d+\s*[.)]|[-•*])\s*/,'').slice(0,80)).join('\n'));if(!N.length){m.textContent='Isi nama pelajar.';return}
+ const S=HS().flatMap(d=>R.p[d.id].students);let baru=0;const ada=[];
+ for(const n of N){const x=S.find(s=>s.cls===tPilih&&kc(s.name)===kc(n))||{id:uid(),name:n};let t=0;for(const k of K){if(R.p[k].students.some(s=>s.id===x.id||kc(s.name)===kc(n))){ada.push(`${n} (${PROG[k].name})`);continue}tAmbil(k,x);t=1}baru+=t}
+ $('tBaru').value='';renderAll();save();m.textContent=`${baru} pelajar ditambah ke ${tPilih}.`+(ada.length?` Sudah ada: ${ada.join(', ')}.`:'')};
 const guruK=c=>(D.jad||[]).find(j=>j.c===c)?.g||'';
 // Tetapan kelas: borang tidak dilukis semula semasa guru sedang mengisi, supaya data masuk dari peranti lain tidak memadam taipan
 let kUbah=false,kPilih=null,kKunci='';
@@ -640,14 +691,17 @@ function hadirR(){const n0=today(),el=$('hCls'),C=D.classes||[];let v=el.value;
  $('hList').innerHTML=M.map(s=>{const L=adaL(s.id,d),x=stH(s.id,d);return `<div class="hrow"><b>${esc(s.name)}${L?'<span class="small">Hadir: ada rekod bacaan</span>':''}</b><div class="hbt" role="group" aria-label="Kehadiran ${esc(s.name)}">${Object.entries(ST3).map(([k,t])=>`<button type="button" data-st="${k}" data-hs="${esc(s.id)}" aria-pressed="${x===k}"${L?' disabled':''}>${t}</button>`).join('')}</div></div>`}).join('')||(c?'<p class="small">Belum ada murid dalam kelas ini.</p>':'');
  const b=d.slice(0,7),K=c?tarikhK(c).filter(r=>r.d.slice(0,7)===b&&!r.kosong):[];$('hBln').textContent='Rekod '+BLN[b.slice(5)-1]+' '+b.slice(0,4);
  $('hTbl').innerHTML=K.length&&M.length?`<table class="htb"><thead><tr><th>Murid</th><th>Jumlah</th>${K.map(r=>`<th>${HR[hari(r.d)]}<br>${+r.d.slice(8)}</th>`).join('')}</tr></thead><tbody>${M.map(s=>{const[n,z]=hadirM(s,b+'-01',b+'-31');return `<tr><td>${esc(s.name)}</td><td>${z?n+'/'+z:'–'}</td>${K.map(r=>{const x=stH(s.id,r.d);return `<td class="${x==='t'?'t':''}">${x==='h'?'✔':x==='t'?'✘':x==='b'?'B':'–'}</td>`}).join('')}</tr>`}).join('')}</tbody></table><p class="small">✔ hadir · ✘ tidak hadir · B bersebab · – belum ditanda</p>`:'<p class="small">Belum ada kehadiran dalam bulan ini.</p>'}
-function hariIniR(){const d=today(),C=(D.classes||[]).filter(c=>murK(c).length&&jadK(c)?.h.includes(hari(d)));$('dHari').hidden=!C.length;
- $('dHari').innerHTML='<h2 style="margin-bottom:8px">Kelas hari ini</h2>'+C.map(c=>{const n=kira(murK(c),d),siap=n.h+n.t+n.b;return `<div class="hhr"><span><b>${esc(c)}</b> <span class="small">${esc([masa(jadK(c).m),jadK(c).g].filter(Boolean).join(' · '))}</span><br><span class="${siap?'':'warn'}">${siap?ayatH(n):'Kehadiran belum diisi'}</span></span><button type="button" class="btn${n['']?'':' alt'}" data-isi="${esc(c)}">${n['']?'Isi kehadiran':'Semak'}</button></div>`}).join('')}
+const dlmP=(k,f)=>{const a=D;D=R.p[k];try{return f()}finally{D=a}};
+function hariIniR(){const d=today(),L=Object.keys(PROG).filter(k=>R.p[k]).flatMap(k=>dlmP(k,()=>hariK(k,d))).sort((a,b)=>(a.m||'99').localeCompare(b.m||'99'));$('dHari').hidden=!L.length;
+ const b=L.filter(x=>x.b).length;$('dHari').innerHTML=`<h2 style="margin-bottom:4px">Kelas hari ini</h2><p class="small" style="margin:0 0 8px">${L.length} kelas, semua subjek · ${b?b+' belum diisi':'semua sudah diisi'}</p>`+L.map(x=>x.t).join('')}
+function hariK(k,d){const C=(D.classes||[]).filter(c=>murK(c).length&&jadK(c)?.h.includes(hari(d)));
+ return C.map(c=>{const n=kira(murK(c),d),siap=n.h+n.t+n.b;return {m:jadK(c).m,b:!siap,t:`<div class="hhr"><span><b>${esc(PROG[k].name)} · ${esc(c)}</b> <span class="small">${esc([masa(jadK(c).m),jadK(c).g].filter(Boolean).join(' · '))}</span><br><span class="${siap?'':'warn'}">${siap?ayatH(n):'Kehadiran belum diisi'}</span></span><button type="button" class="btn${n['']?'':' alt'}" data-isi="${esc(c)}" data-p="${esc(k)}">${n['']?'Isi kehadiran':'Semak'}</button></div>`}})}
 $('hList').addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(!b||b.disabled)return;const i=b.dataset.hs,x=b.dataset.st,d=$('hDate').value,m=D.hd[i]??={};if(m[d]===x)delete m[d];else m[d]=x;if(!Object.keys(m).length)delete D.hd[i];
  renderAll();save();[...document.querySelectorAll('[data-hs]')].find(y=>y.dataset.hs===i&&y.dataset.st===x)?.focus({preventScroll:true})});
 $('hAll').onclick=()=>{const d=$('hDate').value;for(const s of murK($('hCls').value))if(!stH(s.id,d))(D.hd[s.id]??={})[d]='h';renderAll();save()};
 $('hCls').onchange=$('hDate').onchange=hadirR;
 $('hBar').onclick=e=>{const b=e.target.closest('[data-hm]');if(!b)return;if(b.dataset.hm==='tet'&&!kUbah){kPilih=$('hCls').value;tetR(1)}hmod(b.dataset.hm)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-isi]');if(!b)return;$('hCls').value=b.dataset.isi;$('hDate').value=today();hadirR();hmod('tanda');location.hash='hadir';scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-isi]');if(!b)return;if(b.dataset.p!==R.prog)setProg(b.dataset.p);$('hCls').value=b.dataset.isi;$('hDate').value=today();hadirR();hmod('tanda');location.hash='hadir';scrollTo(0,0)});
 function dash(){hariIniR();
  const c=$('dCls').value,p=$('dPer').value,t=new Date();t.setHours(0,0,0,0);
  let from=null;if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p!=='all'){from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
@@ -864,4 +918,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2026-12-29.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2026-12-29.4" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>

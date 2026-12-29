@@ -89,9 +89,9 @@ function rata(R){const m=new Map();m.set('tet/utama',{teacher:R.teacher||'',scho
   const g={};for(const l of logs)(g[l.sid]??={})[l.id]=l;
   for(const s of students)m.set('murid/'+encodeURIComponent(k+'__'+s.id),{p:k,s,r:g[s.id]||{},h:hd[s.id]||{}})}
  return m}
-function gabung(){const o={cp:[],p:{}},G=[];
- [...S.keys()].forEach((e,i)=>{const r=bersih(e),n=namaG(e),t=c=>c?c+' · '+n:'';for(const d of r.cp){o.cp.push(d);G.push(n)}
-  for(const k in r.p){const d=r.p[k],q=o.p[k]??={k12:1,k2:1,classes:[],mats:[],jad:[],students:[],logs:[]};
+function gabung(){const o={cp:[],p:{}},G=[],sama=new Map(),hs=d=>d.lv?.length===1&&d.lv[0]==='Kehadiran sahaja';
+ [...S.keys()].forEach((e,i)=>{const r=bersih(e),n=namaG(e),t=c=>c?c+' · '+n:'';const ke={};for(const d of r.cp){const nm=d.name.toLowerCase();if(hs(d)&&sama.has(nm)){ke[d.id]=sama.get(nm);continue}if(hs(d))sama.set(nm,d.id);o.cp.push(d);G.push(n)}
+  for(const k in r.p){const d=r.p[k],q=o.p[ke[k]||k]??={k12:1,k2:1,classes:[],mats:[],jad:[],students:[],logs:[]};
    q.classes.push(...(d.classes||[]).map(t));q.jad.push(...(d.jad||[]).map(j=>({...j,c:t(j.c)})));for(const m of d.mats||[])if(!q.mats.includes(m))q.mats.push(m);
    for(const s of d.students)q.students.push({...s,id:i+'~'+s.id,cls:t(s.cls)});for(const l of d.logs)q.logs.push({...l,id:i+'~'+l.id,sid:i+'~'+l.sid});for(const x in d.hd||{})(q.hd??={})[i+'~'+x]=d.hd[x]}});
  const N=o.cp.map(d=>d.name.toLowerCase());o.cp=o.cp.map((d,i)=>N.indexOf(N[i])===N.lastIndexOf(N[i])?d:{...d,name:d.name+' · '+G[i]});
