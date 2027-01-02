@@ -160,9 +160,9 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div class="dgrid">
   <div class="dcard"><h3 data-t="Taburan murid mengikut {u}">Taburan murid mengikut konstruk</h3><p class="small" data-t="{U} semasa setiap murid"></p><div id="dKons"></div></div>
   <div class="dcard" style="display:none"><h3 id="dWkH">Kehadiran murid</h3><p class="small" id="dWkP"></p><div id="dWeeks"></div></div>
-  <div class="dcard"><h3 data-t="Kemahiran bagi {u} semasa">Kemahiran bagi konstruk semasa</h3><p class="small">Berapa murid sudah menguasai kemahiran 1 dan 2</p><div id="dSkill"></div></div>
+  <div class="dcard" style="display:none"><h3 data-t="Kemahiran bagi {u} semasa">Kemahiran bagi konstruk semasa</h3><p class="small">Berapa murid sudah menguasai kemahiran 1 dan 2</p><div id="dSkill"></div></div>
   <div class="dcard"><h3>Perlu perhatian</h3><p class="small">Murid tiada rekod bacaan lebih 7 hari</p><ul class="att" id="dAtt"></ul></div>
-  <div class="dcard" style="grid-column:1/-1"><h3>Perbandingan kelas</h3><p class="small">Dalam tempoh yang dipilih</p><div id="dClsT"></div></div>
+  <div class="dcard utamaSahaja" style="grid-column:1/-1"><h3>Perbandingan kelas</h3><p class="small">Dalam tempoh yang dipilih</p><div id="dClsT"></div></div>
  </div>
 </section>
 <section id="laporan">
@@ -184,7 +184,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
      <div class="acts" style="margin-top:8px"><button class="btn alt" id="saveKomen">Simpan catatan</button></div>
     </div>
    </div>
-   <div><h3 data-t="Latihan mengikut {u}">Latihan mengikut konstruk</h3><div id="rKons"></div></div>
+   <div style="display:none"><h3 data-t="Latihan mengikut {u}">Latihan mengikut konstruk</h3><div id="rKons"></div></div>
    <div><h3>Bahan / buku yang dibaca</h3><div id="rBooks"></div></div>
    <div><h3>Komen guru setiap sesi</h3><div id="rNotes"></div></div>
    <div class="acts"><button class="btn sun" id="copyRep">Salin laporan untuk WhatsApp</button><a class="btn" id="waLink" target="_blank" rel="noopener" hidden="">Hantar ke WhatsApp penjaga</a><button class="btn alt" type="button" id="printRep">Simpan PDF</button><button class="btn alt" type="button" id="printRep2">Cetak</button><span class="small" id="copyMsg"></span></div>
@@ -224,11 +224,11 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <details id="lMore"><summary><b>Butiran lanjut</b><span class="small" id="lSum"></span></summary>
   <div class="grid2">
    <div><label class="lbl" for="lDate">Tarikh</label><input type="date" id="lDate" required=""></div>
-   <div><label class="lbl" for="lLang">Bahasa</label><select id="lLang"><option>BM</option><option>BI</option><option>Arab</option><option>Mandarin</option><option>Tamil</option><option>Lain-lain</option></select></div>
+   <div style="display:none"><label class="lbl" for="lLang">Bahasa</label><select id="lLang"><option>BM</option><option>BI</option><option>Arab</option><option>Mandarin</option><option>Tamil</option><option>Lain-lain</option></select></div>
   </div></details>
   <div class="acts" style="margin-top:14px"><button class="btn" type="submit" id="lSave">Simpan rekod</button><button class="btn alt" type="button" id="lCancel" hidden>Batal edit</button><span class="small" id="logMsg"></span></div>
  </form>
- <div class="card" id="matCard"><h2>Senarai bahan bacaan</h2><p class="small" style="margin:0 0 10px">Bahan dalam senarai ini muncul sebagai pilihan dalam borang di atas.</p><div class="chips" id="matList"></div><div class="acts" style="margin-top:12px"><input id="newMat" placeholder="Contoh: Buku teks BM Tahun 1" style="max-width:320px;background:var(--bg)" aria-label="Nama bahan bacaan baru"><button class="btn" type="button" id="addMat">Tambah bahan</button><span class="small" id="matMsg"></span></div></div>
+ 
  <h2 style="font-size:24px;margin-bottom:10px">Rekod terkini</h2>
  <div class="ctrl" style="margin-bottom:8px"><div><label class="lbl" for="fSid">Tapis murid</label><select id="fSid"></select></div></div>
  <table class="stack"><thead><tr><th>Tarikh</th><th>Murid</th><th data-t="{U}"></th><th>Penguasaan</th><th>Bahan</th><th data-t="{C}"></th><th>Komen guru</th><th></th></tr></thead><tbody id="logRows"></tbody></table>
@@ -264,9 +264,12 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <h2 style="font-size:clamp(24px,3.8vw,34px);margin:0 0 6px">Urus kelas &amp; murid</h2>
  <p class="small" id="uFor" style="margin:0 0 10px;max-width:70ch"></p>
  <div class="acts" id="uGuru" style="margin-bottom:14px"></div>
- <div class="pgsw" id="uSeg" role="group" aria-label="Urus"><button type="button" data-useg="kelas" aria-pressed="true">Kelas</button><button type="button" data-useg="murid" aria-pressed="false">Murid</button></div>
+ <div class="pgsw" id="uSeg" role="group" aria-label="Urus"><button type="button" data-useg="kelas" aria-pressed="true">Kelas</button><button type="button" data-useg="murid" aria-pressed="false">Murid</button><button type="button" data-useg="bahan" aria-pressed="false">Bahan bacaan</button></div>
  <div id="uKelas">
   <div class="card" id="clsCard"><h2>Senarai kelas</h2><p class="small" style="margin:0 0 12px">Kelas guru yang dipilih di atas. Kelas yang masih ada murid tidak boleh dipadam.</p><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px;background:var(--bg)" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
+ </div>
+ <div id="uBahan" hidden>
+ <div class="card" id="matCard"><h2>Senarai bahan bacaan</h2><p class="small" style="margin:0 0 10px">Bahan dalam senarai ini muncul sebagai pilihan dalam borang Catat bacaan guru yang dipilih di atas. Guru juga boleh tambah bahan terus dalam borang.</p><div class="chips" id="matList"></div><div class="acts" style="margin-top:12px"><input id="newMat" placeholder="Contoh: Buku teks BM Tahun 1" style="max-width:320px;background:var(--bg)" aria-label="Nama bahan bacaan baru"><button class="btn" type="button" id="addMat">Tambah bahan</button><span class="small" id="matMsg"></span></div></div>
  </div>
  <div id="uMurid" hidden>
  <div class="acts" style="margin-bottom:14px"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div>
@@ -321,11 +324,8 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <div class="acts"><button class="btn" type="button" id="bakBtn">Simpan sandaran</button><button class="btn alt" type="button" id="resBtn">Pulihkan daripada fail</button><input type="file" id="resFile" accept=".json,application/json" hidden></div>
   <div class="acts" id="resAsk" hidden style="margin-top:14px"><span id="resTxt" style="flex:1 1 280px"></span><button class="btn sun" type="button" id="resYes">Ya, pulihkan</button><button class="btn alt" type="button" id="resNo">Batal</button></div>
   <p class="small" id="bakMsg" role="status" style="margin:10px 0 0;color:var(--ink)"></p></div>
- <div class="card"><h2>Pasang &amp; kongsi</h2>
-  <p style="max-width:65ch;margin:0 0 6px"><b>Android / komputer:</b> tekan “Pasang aplikasi” di bahagian atas, atau menu pelayar › Tambah ke skrin utama.</p>
-  <p style="max-width:65ch;margin:0 0 12px"><b>iPhone / iPad:</b> buka pautan dalam Safari, tekan butang Kongsi › Tambah ke Skrin Utama. Pasang dahulu sebelum mula mengisi rekod.</p>
-  <div class="acts"><button class="btn alt" type="button" id="shareApp">Kongsi app dengan guru lain</button><span class="small" id="shMsg" role="status"></span></div>
-  <p class="small" style="margin:10px 0 0">Yang dikongsi ialah pautan sahaja. Guru lain perlu didaftarkan oleh pentadbir sebelum boleh masuk.</p></div>
+ <div class="card"><h2>Kongsi app</h2><div class="acts"><button class="btn alt" type="button" id="shareApp">Kongsi app dengan guru lain</button><span class="small" id="shMsg" role="status"></span></div>
+  <p class="small" style="margin:10px 0 0">Guru perlu didaftarkan dalam kad Guru dahulu. Untuk pasang di telefon: menu pelayar › Tambah ke skrin utama (iPhone: Safari › Kongsi › Tambah ke Skrin Utama).</p></div>
  <div class="card" id="cpCard" style="display:none"><h2>Program / jenis kelas</h2>
   <p class="small" style="margin:0 0 12px;max-width:65ch">Bacaan BM, Phonics dan Mengaji sudah tersedia. Tambah jenis kelas lain di sini, contohnya Matematik atau Jawi, dengan tahap cikgu sendiri.</p>
   <div class="chips" id="cpChips"></div>
@@ -337,13 +337,13 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
    <div><label class="lbl" for="cpS2">Kemahiran 2</label><input id="cpS2" required maxlength="40"></div></div>
    <p class="small" style="margin:8px 0 0">Murid naik tahap apabila kedua-dua kemahiran dikuasai.</p>
    <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan program</button><button class="btn alt" type="button" id="cpCancel">Batal</button></div></form></div>
- <div class="card" id="gfCard">
+ <div class="card" id="gfCard" style="display:none">
   <h2>Import dari Google Form</h2>
   <p class="small" style="margin:0 0 12px;max-width:70ch">Pilihan untuk guru yang mengisi rekod melalui Google Form. Pilih program di bahagian atas app dahulu. Buka Google Sheets jawapan, pilih Fail › Muat turun › CSV, kemudian pilih fail itu di sini. Rekod yang sudah diimport akan dilangkau, jadi fail yang sama boleh diimport berulang kali.</p>
   <div class="acts"><input type="file" id="gfFile" accept=".csv,text/csv" aria-label="Fail CSV dari Google Sheets" style="max-width:340px;background:var(--bg)"></div><div class="acts" style="margin-top:14px"><select id="gfCls" aria-label="Kelas untuk disalin" style="max-width:220px"></select><button class="btn alt" type="button" id="gfCopy">Salin nama murid untuk Google Form</button></div>
   <p class="small" id="gfMsg" style="margin:10px 0 0;color:var(--ink)" aria-live="polite"></p>
  </div>
- <div class="card" id="wipeCard"><h2>Padam semua data</h2><p class="small" style="margin:0 0 6px">Membuang semua kelas, murid dan rekod dalam akaun ini, di semua peranti. Tidak boleh dibatalkan. Simpan sandaran dahulu.</p><button class="del" style="padding:0" type="button" id="wipe">Padam semua data</button></div>
+ <details class="card" id="wipeCard" style="padding-block:12px"><summary style="cursor:pointer;min-height:44px;padding:10px 0;color:var(--mute)"><b>Zon bahaya</b></summary><h2 style="margin-top:10px">Padam semua data</h2><p class="small" style="margin:0 0 6px">Membuang semua kelas, murid dan rekod dalam akaun ini, di semua peranti. Tidak boleh dibatalkan. Simpan sandaran dahulu.</p><button class="del" style="padding:0" type="button" id="wipe">Padam semua data</button></details>
  <p class="small" id="verTxt"></p>
 </section>
 </main>
@@ -357,7 +357,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.13';
+const VER='2027-01-02.14';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -559,7 +559,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-lihatm]'),
  else if(b){caraL='kad';students();const k=[...document.querySelectorAll('.sc')].find(x=>x.dataset.sid===b.dataset.buka);if(k){k.scrollIntoView({block:'center'});k.tabIndex=-1;k.focus({preventScroll:true})}try{caraL=localStorage.getItem(KEY+'_cara')||''}catch(x){}}
  else if(c){$('ruang').value=c.dataset.ruang;$('ruang').dispatchEvent(new Event('change'));scrollTo(0,0)}});
 function urusBar(){const o=[...$('ruang').options].filter(x=>x.value&&x.value!=='*');$('urusBtn').innerHTML=o.map(x=>`<button type="button" class="btn alt" data-ruang="${esc(x.value)}">Urus: ${esc(x.textContent)}</button>`).join('')||'<span class="small">Pilih guru di bahagian atas.</span>'}
-function useg(k){for(const b of document.querySelectorAll('[data-useg]'))b.setAttribute('aria-pressed',b.dataset.useg===k);$('uKelas').hidden=k!=='kelas';$('uMurid').hidden=k!=='murid';try{sessionStorage.setItem('useg',k)}catch(x){}}
+function useg(k){for(const b of document.querySelectorAll('[data-useg]'))b.setAttribute('aria-pressed',b.dataset.useg===k);$('uKelas').hidden=k!=='kelas';$('uMurid').hidden=k!=='murid';$('uBahan').hidden=k!=='bahan';try{sessionStorage.setItem('useg',k)}catch(x){}}
 $('uSeg').onclick=e=>{const b=e.target.closest('[data-useg]');if(b)useg(b.dataset.useg)};
 try{useg(sessionStorage.getItem('useg')||'kelas')}catch(x){}
 function uList(){const S=[...D.students].sort((a,b)=>(a.cls||'').localeCompare(b.cls||'',undefined,{numeric:true})||a.name.localeCompare(b.name));$('uList').innerHTML=S.length?`<thead><tr><th>Nama</th><th>Kelas</th><th>Umur</th><th>Darjah</th><th>No. IC</th><th>${esc(P.U)}</th><th></th></tr></thead><tbody>${S.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cls||'–')}</td><td>${esc(s.age||'–')}</td><td>${esc(s.grade||'–')}</td><td>${esc(s.ic||'–')}</td><td>${esc(CD(s.level))}</td><td><div class="acts"><button class="del" style="color:var(--blue2)" data-ed="${esc(s.id)}">Edit</button><button class="del" data-stu="${esc(s.id)}">Padam</button></div></td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Belum ada murid. Tekan "+ Tambah murid".</td></tr></tbody>'}
@@ -819,7 +819,6 @@ function pdfDoc(){const q=i=>document.getElementById(i),tx=i=>((q(i)||{}).textCo
  ${sec(h3('rSteps')||'Perjalanan tahap',stepT+`<p style="margin:6px 0 0;font-size:12px;color:#5a5f80">${E(tx('rStepNote'))}</p>`)}
  ${sk.length?sec(skT||'Kemahiran tahap semasa',`<table class="pav" style="width:100%;border-collapse:collapse;font-size:12.5px">${sk.map(x=>`<tr><td style="${td};width:28px;font-weight:800;color:${x.ok?'#1a7f37':'#9aa0bd'}">${x.ok?'Ya':'–'}</td><td style="${td};font-weight:600">${E(x.n)}</td><td style="${td};color:#5a5f80">${E(x.s)}</td></tr>`).join('')}</table>`):''}
  ${kom?sec('Catatan guru untuk ibu bapa',`<p class="pav" style="margin:0;white-space:pre-wrap">${E(kom)}</p>`):''}
- ${sec(h3('rKons')||'Latihan',tbl('rKons'))}
  ${sec(h3('rBooks')||'Bahan dibaca',tbl('rBooks'))}
  ${notes.length?sec('Komen guru setiap sesi',`<table style="width:100%;border-collapse:collapse;font-size:12px">${notes.map(([m,n])=>`<tr><td style="${td};width:190px;color:#5a5f80">${E(m)}</td><td style="${td}">${E(n)}</td></tr>`).join('')}</table>`):''}
  <p style="margin:22px 0 0;font-size:10.5px;color:#9aa0bd;text-align:right">Dijana pada ${E(fd(today()))} · ${E(PUSAT)}</p>
@@ -898,4 +897,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.13" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.14" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
