@@ -357,7 +357,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.14';
+const VER='2027-01-02.15';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -873,10 +873,13 @@ $('instBtn').onclick=async()=>{if(!inst)return;inst.prompt();await inst.userChoi
 addEventListener('appinstalled',()=>{$('instBtn').hidden=true});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});
  // Bandingkan VER dengan versi di internet; jika lain, simpan yang baharu dan tunjuk mesej
+ // Borang yang sedang diisi: jangan muat semula sendiri, tunjuk mesej sahaja
+ let ubah=false;document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('form'))ubah=true},true);document.addEventListener('submit',()=>setTimeout(()=>{ubah=false},0),true);
  let last=0;const semak=async()=>{if(Date.now()-last<6e5||!navigator.onLine)return;last=Date.now();
   try{const r=await fetch('./?semak='+last,{cache:'no-store'});if(!r.ok)return;const t=await r.text(),m=t.match(/const VER='([^']+)'/);if(!m||m[1]===VER)return;
    const w=t.match(/src="(awan\.js[^"]*)"/);
    for(const k of(await caches.keys()).filter(k=>k.startsWith('rekod-bacaan-'))){if(w)await(await caches.open(k)).add(w[1]);await(await caches.open(k)).put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}))}
+   if(!ubah){location.reload();return} // tiada borang yang sedang diisi: terus guna versi baharu
    $('verBar').hidden=false}catch(e){last=0}};
  semak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semak()});setInterval(semak,9e5)}
 $('verBtn').onclick=()=>location.reload();$('verTxt').textContent='Versi app: '+VER;
@@ -897,4 +900,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.14" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.15" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
