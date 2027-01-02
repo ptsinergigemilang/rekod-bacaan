@@ -339,7 +339,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.5';
+const VER='2027-01-02.6';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -775,7 +775,7 @@ function pdfDoc(){const q=i=>document.getElementById(i),tx=i=>((q(i)||{}).textCo
  const kom=q('komen').value.trim(),ba=q('rBA').hidden?'':tx('rBA');
  const h3=id=>((q(id)&&q(id).previousElementSibling)||{}).textContent||'';
  const el=document.createElement('div');
- el.innerHTML=`<div style="width:700px;padding:4px;background:#fff;color:#14183a;font-family:Lexend,Arial,sans-serif;font-size:13px;line-height:1.5">
+ el.innerHTML=`<div style="width:680px;box-sizing:border-box;padding:0;margin:0;background:#fff;color:#14183a;font-family:Lexend,Arial,sans-serif;font-size:13px;line-height:1.5">
  <table style="width:100%;border-collapse:collapse"><tr><td style="width:150px;vertical-align:middle"><img src="logo-penuh.png" alt="" style="width:130px;height:auto"></td><td style="vertical-align:middle;text-align:right;color:#5a5f80;font-size:12px">${E(PUSAT)}<br><b style="color:#14183a;font-size:14px">Laporan Kemajuan ${E(P.name)}</b><br>${E(tx('rRange'))}</td></tr></table>
  <div style="border-top:3px solid #2340a8;margin:10px 0 12px"></div>
  <div style="font-size:24px;font-weight:800;line-height:1.15">${E(tx('rName'))}</div>
@@ -798,7 +798,7 @@ $('printRep2').onclick=()=>{try{print()}catch(x){$('copyMsg').textContent='Cetak
 $('printRep').onclick=async()=>{const b=$('printRep'),m=$('copyMsg'),H=document.documentElement;b.disabled=true;m.textContent='Menyediakan PDF…';
  try{await muatJs('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
   const s=stu($('rSid').value),nm=('Laporan '+(s?s.name:'murid')+' '+today()).replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf';
-  const blob=await html2pdf().set({margin:[12,12,14,12],filename:nm,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff',windowWidth:760,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pav','tr']}}).from(pdfDoc()).outputPdf('blob');
+  const blob=await html2pdf().set({margin:[12,12,14,12],filename:nm,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff',windowWidth:760,scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pav','tr']}}).from(pdfDoc()).outputPdf('blob');
   const f=new File([blob],nm,{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});m.textContent='PDF sedia: '+nm;return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);m.textContent='PDF dimuat turun: '+nm;
@@ -865,4 +865,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.5" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.6" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
