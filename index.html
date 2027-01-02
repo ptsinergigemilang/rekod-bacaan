@@ -56,7 +56,7 @@ nav a.on{background:var(--bg);color:var(--ink);font-weight:700}
 nav a{display:flex;align-items:center;gap:8px}nav svg{width:20px;height:20px;flex:none}nav .sm{display:none}
 header{padding-top:env(safe-area-inset-top)}
 @media(max-width:760px){header .wrap{padding-bottom:16px}
-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav a,nav a.on{flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;background:none;color:var(--mute);font-size:13px;font-weight:500;line-height:1.2}
 nav a.on{color:var(--blue2);font-weight:700}nav svg{width:44px;height:28px;padding:3px 10px;border-radius:14px}nav a.on svg{background:var(--sun);color:#1b1a38}
 nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:84px}}
@@ -72,7 +72,7 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
    <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
   </div>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
-  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#panduan" aria-label="Panduan tahap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><span class="lg">Panduan tahap</span><span class="sm">Panduan</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#urus" class="utamaSahaja" aria-label="Urus kelas dan murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11h5M19.5 8.5v5"/></svg><span class="lg">Urus kelas &amp; murid</span><span class="sm">Urus</span></a><a href="#panduan" aria-label="Panduan tahap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><span class="lg">Panduan tahap</span><span class="sm">Panduan</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
  <div id="ruangBox" hidden><label for="ruang">Guru</label><select id="ruang"></select></div>
  </div>
 </header>
@@ -116,7 +116,7 @@ main section{padding:28px 0 56px}
 .kmasa{display:flex;align-items:center;gap:10px;margin-top:8px}.kmasa input{width:auto;min-width:130px}
 html[data-lihat] :is(.khari,.kmasa){pointer-events:none}
 /* data-guru: ditetapkan oleh awan.js untuk akaun guru; laporan ibu bapa hanya untuk akaun utama */
-html[data-guru] :is(#laporan,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
+html[data-guru] :is(#laporan,#urus,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
 @media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(5,1fr)!important}}
 .lihat{display:flex;align-items:center;gap:6px;margin:0 0 14px}.lihat span{margin-right:auto;font-weight:700}.lihat button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}.lihat button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
 .sen{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:15px}.sen caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}.sen th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:4px 6px}.sen td{border-top:1.5px solid var(--line);padding:4px 6px;overflow-wrap:anywhere;vertical-align:middle}.sen td .small{margin:-8px 0 6px}.sen .no{width:2.2em;color:var(--mute)}.sen .ka{text-align:right;white-space:nowrap}
@@ -248,9 +248,27 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
  <div class="card" id="urusBar" style="border:2px solid var(--sun)"><h2 style="font-size:20px;margin:0 0 6px">Anda sedang di paparan "Semua guru"</h2><p class="small" style="margin:0 0 12px;max-width:70ch">Paparan ini untuk melihat sahaja. Untuk menambah atau mengubah kelas dan murid, pilih guru yang mengajar kelas itu. Murid dan kelas disimpan di bawah guru masing-masing.</p><div class="acts" id="urusBtn"></div></div>
  <div class="card" id="gRing" hidden></div>
- <p class="small utamaSahaja" style="margin:0 0 14px">Kelas diurus di <a href="#tetapan">Tetapan › Urus kelas</a>.</p>
+ <p class="small utamaSahaja" style="margin:0 0 14px">Tambah atau ubah kelas dan murid di tab <a href="#urus">Urus</a>.</p>
  <div class="sTop" id="stuSum"></div>
  <p id="guruNota" class="small" style="margin:0 0 14px">Murid baru ditambah oleh admin. Hubungi admin jika nama murid tiada dalam senarai.</p>
+ 
+ <div class="ctrl" id="stuCari" style="margin-top:22px"><div><label class="lbl" for="sFCls">Kelas</label><select id="sFCls"></select></div><div><label class="lbl" for="sQ">Cari murid</label><input id="sQ" placeholder="Nama murid"></div><div><label class="lbl" for="sSort">Susun ikut</label><select id="sSort"><option value="nama">Nama</option><option value="k" data-t="{U} (paling rendah dahulu)"></option><option value="last">Paling lama tidak membaca</option></select></div></div>
+ <div class="lihat" role="group" aria-label="Paparan murid"><span id="stuBil" role="status"></span><button type="button" data-lihatm="kad">Kad</button><button type="button" data-lihatm="senarai">Senarai</button></div>
+ <div id="stuList" hidden></div>
+ <div id="stuCards" class="scards"></div>
+</section>
+<section id="urus" hidden>
+ <style>
+ #uSeg{margin:4px 0 18px}#uList td,#uList th{font-size:14px}#uList .acts{flex-wrap:nowrap;gap:4px}
+ </style>
+ <h2 style="font-size:clamp(24px,3.8vw,34px);margin:0 0 6px">Urus kelas &amp; murid</h2>
+ <p class="small" id="uFor" style="margin:0 0 10px;max-width:70ch"></p>
+ <div class="acts" id="uGuru" style="margin-bottom:14px"></div>
+ <div class="pgsw" id="uSeg" role="group" aria-label="Urus"><button type="button" data-useg="kelas" aria-pressed="true">Kelas</button><button type="button" data-useg="murid" aria-pressed="false">Murid</button></div>
+ <div id="uKelas">
+  <div class="card" id="clsCard"><h2>Senarai kelas</h2><p class="small" style="margin:0 0 12px">Kelas guru yang dipilih di atas. Kelas yang masih ada murid tidak boleh dipadam.</p><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px;background:var(--bg)" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
+ </div>
+ <div id="uMurid" hidden>
  <div class="acts" style="margin-bottom:14px"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div>
  <form class="card" id="stuForm" hidden="">
   <h2 id="stuFormH">Tambah murid</h2>
@@ -273,10 +291,8 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   </div></details>
   <div class="acts" style="margin-top:14px"><button class="btn" type="submit">Simpan</button><button class="btn alt" type="button" id="cancelStu">Batal</button><span class="small" id="stuMsg"></span></div>
  </form>
- <div class="ctrl" id="stuCari" style="margin-top:22px"><div><label class="lbl" for="sFCls">Kelas</label><select id="sFCls"></select></div><div><label class="lbl" for="sQ">Cari murid</label><input id="sQ" placeholder="Nama murid"></div><div><label class="lbl" for="sSort">Susun ikut</label><select id="sSort"><option value="nama">Nama</option><option value="k" data-t="{U} (paling rendah dahulu)"></option><option value="last">Paling lama tidak membaca</option></select></div></div>
- <div class="lihat" role="group" aria-label="Paparan murid"><span id="stuBil" role="status"></span><button type="button" data-lihatm="kad">Kad</button><button type="button" data-lihatm="senarai">Senarai</button></div>
- <div id="stuList" hidden></div>
- <div id="stuCards" class="scards"></div>
+ <div class="scroll"><table class="stack" id="uList"></table></div>
+ </div>
 </section>
 <section id="panduan" hidden>
  <style>
@@ -293,7 +309,6 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div class="pgl" id="pgList"></div>
 </section>
 <section id="tetapan" hidden>
- <div class="card utamaSahaja" id="clsCard"><h2>Urus kelas</h2><p class="small" id="clsFor" style="margin:0 0 10px"></p><div class="acts" id="clsUrus" style="margin-bottom:12px"></div><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px;background:var(--bg)" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
  <div class="card" id="akaunCard"><h2>Akaun</h2><p style="margin:0 0 12px;overflow-wrap:anywhere">Log masuk sebagai <b id="akaun"></b></p><div class="acts"><button class="btn alt" type="button" id="outBtn">Log keluar</button><span class="small" id="outMsg" role="status"></span></div></div>
  <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja, tanpa laporan ibu bapa dan maklumat penjaga. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
   <div id="gList"></div><form id="gForm" style="margin-top:16px"><div class="grid2"><div><label class="lbl" for="gNama">Nama guru</label><input id="gNama" required maxlength="60" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="gEmel">E-mel Google</label><input id="gEmel" type="email" required autocapitalize="none" placeholder="nama@gmail.com"></div></div><div class="acts" style="margin-top:14px"><button class="btn" type="submit">Tambah guru</button><span class="small" id="gMsg" role="status"></span></div></form></div>
@@ -342,7 +357,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.12';
+const VER='2027-01-02.13';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -436,8 +451,8 @@ function head(){tarikhAtas();
  if(!$('mula').hidden)$('dashboard').hidden=true;else if(tabNow()==='dashboard')$('dashboard').hidden=false}
 
 /* --- tab --- */
-const TABS=['dashboard','laporan','rekod','murid','panduan','tetapan'];
-const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!(h==='laporan'&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
+const TABS=['dashboard','laporan','rekod','murid','urus','panduan','tetapan'];
+const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!((h==='laporan'||h==='urus')&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
 function tab(){const t=tabNow();TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
 
@@ -544,7 +559,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-lihatm]'),
  else if(b){caraL='kad';students();const k=[...document.querySelectorAll('.sc')].find(x=>x.dataset.sid===b.dataset.buka);if(k){k.scrollIntoView({block:'center'});k.tabIndex=-1;k.focus({preventScroll:true})}try{caraL=localStorage.getItem(KEY+'_cara')||''}catch(x){}}
  else if(c){$('ruang').value=c.dataset.ruang;$('ruang').dispatchEvent(new Event('change'));scrollTo(0,0)}});
 function urusBar(){const o=[...$('ruang').options].filter(x=>x.value&&x.value!=='*');$('urusBtn').innerHTML=o.map(x=>`<button type="button" class="btn alt" data-ruang="${esc(x.value)}">Urus: ${esc(x.textContent)}</button>`).join('')||'<span class="small">Pilih guru di bahagian atas.</span>'}
-function students(){try{urusBar()}catch(x){}
+function useg(k){for(const b of document.querySelectorAll('[data-useg]'))b.setAttribute('aria-pressed',b.dataset.useg===k);$('uKelas').hidden=k!=='kelas';$('uMurid').hidden=k!=='murid';try{sessionStorage.setItem('useg',k)}catch(x){}}
+$('uSeg').onclick=e=>{const b=e.target.closest('[data-useg]');if(b)useg(b.dataset.useg)};
+try{useg(sessionStorage.getItem('useg')||'kelas')}catch(x){}
+function uList(){const S=[...D.students].sort((a,b)=>(a.cls||'').localeCompare(b.cls||'',undefined,{numeric:true})||a.name.localeCompare(b.name));$('uList').innerHTML=S.length?`<thead><tr><th>Nama</th><th>Kelas</th><th>Umur</th><th>Darjah</th><th>No. IC</th><th>${esc(P.U)}</th><th></th></tr></thead><tbody>${S.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.cls||'–')}</td><td>${esc(s.age||'–')}</td><td>${esc(s.grade||'–')}</td><td>${esc(s.ic||'–')}</td><td>${esc(CD(s.level))}</td><td><div class="acts"><button class="del" style="color:var(--blue2)" data-ed="${esc(s.id)}">Edit</button><button class="del" data-stu="${esc(s.id)}">Padam</button></div></td></tr>`).join('')}</tbody>`:'<tbody><tr><td>Belum ada murid. Tekan "+ Tambah murid".</td></tr></tbody>'}
+function students(){try{uList()}catch(x){}try{urusBar()}catch(x){}
  const t=new Date();t.setHours(0,0,0,0);const f30=new Date(t);f30.setDate(t.getDate()-29);
  const mk={},info=D.students.map(s=>{const L=D.logs.filter(l=>l.sid===s.id);const last=L.reduce((a,l)=>!a||l.date>a?l.date:a,'');const L30=L.filter(l=>pd(l.date)>=f30);return{s,last,n30:hadirM(s,ymd(f30),ymd(t),mk),m30:L30.reduce((a,l)=>a+(+l.mins||0),0),nm:Object.keys(s.mastered||{}).length,ba:lastBA(s.id),dg:last?Math.round((t-pd(last))/864e5):null}});
  const inact=info.filter(x=>x.dg===null||x.dg>7).length,mon=new Date(t.getFullYear(),t.getMonth(),1);
@@ -567,7 +586,7 @@ function students(){try{urusBar()}catch(x){}
  {const L=cara()==='senarai';$('stuCards').hidden=L;$('stuList').hidden=!L;$('stuList').innerHTML=L?senaraiM(rows):'';$('stuBil').textContent=rows.length+' murid '+P.name;document.querySelectorAll('[data-lihatm]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lihatm==='senarai')===L));ringG()}
  if(!D.students.length&&$('stuForm').hidden)openStu(null,1);
 }
-function classes(){{const L=document.documentElement.hasAttribute('data-lihat'),R0=$('ruang'),o=[...R0.options].filter(x=>x.value&&x.value!=='*'),cur=R0.selectedOptions[0];$('clsFor').textContent=!o.length?'':L?'Paparan semua guru: kelas semua guru dipaparkan. Pilih guru untuk menambah atau memadam kelas.':`Kelas untuk: ${cur?cur.textContent:'akaun ini'}. Untuk guru lain, tekan nama guru di bawah.`;$('clsUrus').innerHTML=o.filter(x=>L||x!==cur).map(x=>`<button type="button" class="btn alt" data-ruang="${esc(x.value)}">${esc(x.textContent)}</button>`).join('')}
+function classes(){{const L=document.documentElement.hasAttribute('data-lihat'),R0=$('ruang'),o=[...R0.options].filter(x=>x.value&&x.value!=='*'),cur=R0.selectedOptions[0];$('uFor').textContent=!o.length?'':L?'Paparan semua guru (lihat sahaja). Pilih guru di bawah untuk menambah atau mengubah kelas dan murid.':`Sedang mengurus: ${cur?cur.textContent:'akaun ini'}. Tukar guru:`;$('uGuru').innerHTML=o.filter(x=>L||x!==cur).map(x=>`<button type="button" class="btn alt" data-ruang="${esc(x.value)}">${esc(x.textContent)}</button>`).join('')}
  const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const n=D.students.filter(s=>s.cls===c).length,j=(D.jad||[]).find(x=>x.c===c)||{h:[],m:''};return `<div class="kls"><div class="khead"><b>${esc(c)}</b><span class="small">${n} murid</span><button type="button" class="kdel" data-delcls="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button></div></div>`}).join('')||'<span class="small">Belum ada kelas. Tambah kelas dahulu, kemudian tambah murid ke dalam kelas.</span>'}
 const jadU=c=>{let j=(D.jad??=[]).find(x=>x.c===c);if(!j)D.jad.push(j={c,h:[],m:''});return j};
 $('clsList').addEventListener('click',e=>{const b=e.target.closest('[data-hari]');if(!b)return;const x=+b.dataset.hari,c=b.dataset.c,j=jadU(c);j.h=j.h.includes(x)?j.h.filter(y=>y!==x):[...j.h,x].sort();renderAll();save();$('clsMsg').textContent=c+': '+(jadT(c)||'hari kelas belum dipilih')+'.';[...document.querySelectorAll('[data-hari]')].find(y=>y.dataset.c===c&&+y.dataset.hari===x)?.focus()});
@@ -666,7 +685,7 @@ const icD=v=>(v||'').replace(/\D/g,'');
 function icAge(v){const d=icD(v);if(d.length<6)return '';const yy=+d.slice(0,2),mm=+d.slice(2,4),dd=+d.slice(4,6),n=new Date(),y=yy>n.getFullYear()%100?1900+yy:2000+yy,b=new Date(y,mm-1,dd);if(b.getMonth()!==mm-1||b>n)return '';let a=n.getFullYear()-y;if(n.getMonth()<mm-1||(n.getMonth()===mm-1&&n.getDate()<dd))a--;return a>=0&&a<100?String(a):''}
 $('sIc').addEventListener('input',()=>{const a=icAge($('sIc').value);if(a&&(!$('sAge').value||$('sAge').dataset.auto)){$('sAge').value=a;$('sAge').dataset.auto=1}});
 $('sAge').addEventListener('input',()=>{delete $('sAge').dataset.auto});
-function openStu(s,quiet){$('stuForm').hidden=false;$('sId').value=s?s.id:'';$('stuFormH').textContent=s?'Kemas kini maklumat murid':'Tambah murid';const lc=$('sFCls').value||(D.students.length?D.students[D.students.length-1].cls||'':'');F.forEach(k=>$(FI[k]).value=s?(s[k]||''):(k==='cls'?lc:''));{const own=new Set(D.students.map(x=>x.id)),m=new Map();if(!s)for(const d of each())for(const x of d.students)if(!own.has(x.id))m.set(x.id,x);
+function openStu(s,quiet){if(!quiet){if(location.hash!=='#urus'){location.hash='urus';tab()}useg('murid')}$('stuForm').hidden=false;$('sId').value=s?s.id:'';$('stuFormH').textContent=s?'Kemas kini maklumat murid':'Tambah murid';const lc=$('sFCls').value||(D.students.length?D.students[D.students.length-1].cls||'':'');F.forEach(k=>$(FI[k]).value=s?(s[k]||''):(k==='cls'?lc:''));{const own=new Set(D.students.map(x=>x.id)),m=new Map();if(!s)for(const d of each())for(const x of d.students)if(!own.has(x.id))m.set(x.id,x);
  $('pickBox').hidden=!m.size;$('sPick').innerHTML='<option value="">— Murid baru —</option>'+[...m.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}${x.cls?' ('+esc(x.cls)+')':''}</option>`).join('')}
  $('sLevel').value=s?s.level:1;newC();$('stuMsg').textContent='';if(quiet)return;$('stuForm').scrollIntoView({behavior:'smooth',block:'start'});$('sName').focus()}
 $('sPick').onchange=()=>{const id=$('sPick').value,x=id&&each().flatMap(d=>d.students).find(y=>y.id===id);for(const k of F)if(k!=='cls')$(FI[k]).value=x?x[k]||'':''};
@@ -879,4 +898,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.12" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.13" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
