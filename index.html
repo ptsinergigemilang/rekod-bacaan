@@ -168,7 +168,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div class="ctrl">
   <div><label class="lbl" for="rCls">Kelas</label><select id="rCls"></select></div>
   <div><label class="lbl" for="rSid">Murid</label><select id="rSid"></select></div>
-  <div><label class="lbl" for="rPer">Tempoh laporan</label><select id="rPer"><option value="30">30 hari lepas</option><option value="month">Bulan ini</option><option value="90">90 hari lepas</option><option value="all">Semua rekod</option></select></div>
+  <div><label class="lbl" for="rPer">Tempoh laporan</label><select id="rPer"><option value="last">Sejak laporan lepas</option><option value="30">30 hari lepas</option><option value="month">Bulan ini</option><option value="90">90 hari lepas</option><option value="all">Semua rekod</option></select></div>
  </div>
  <article class="report" id="report">
   <div class="rhead"><img class="rlogo" src="logo-penuh.png" alt="Logo Pusat Tuisyen Sinergi Gemilang"><div style="flex:1 1 240px"><div class="small" id="rMeta"></div><h2 id="rName"></h2><div class="small" id="rRange" style="margin-top:6px"></div></div><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="badge" id="rLevel"></span><span class="badge" id="rBA" style="background:var(--blue);color:#fff"></span></div></div>
@@ -339,7 +339,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.6';
+const VER='2027-01-02.7';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -402,6 +402,7 @@ function clean(o,NL){
  const students=o.students.map(s=>{const r={id:S(s.id),startLevel:K(s.startLevel),comment:S(s.comment),level:K(s.level)};for(const k of['name','cls','sex','parent','phone','note','age','grade','ic'])r[k]=S(s[k]);
   if(s.mastered){r.mastered={};for(const k in s.mastered)if(+k>=1&&+k<=NL&&dt(s.mastered[k]))r.mastered[+k]=s.mastered[k]}
   if(s.sk){r.sk={};for(const k in s.sk)if(+k>=1&&+k<=NL)r.sk[+k]=[dt(arr(s.sk[k])[0]),dt(arr(s.sk[k])[1])]}
+  for(const k of['lastRep','prevRep'])if(s[k]&&dt(s[k].d))r[k]={d:s[k].d,lv:K(s[k].lv)};
   return r}).filter(s=>s.id&&s.name);
  const ids=new Set(students.map(s=>s.id));
  const logs=o.logs.filter(l=>l&&dt(l.date)&&ids.has(S(l.sid))).map(l=>{const r={id:S(l.id)||uid(),sid:S(l.sid),date:l.date,title:S(l.title),mat:S(l.mat),bk:N(l.bk),upto:N(l.upto),lang:S(l.lang),comp:Math.min(5,Math.max(0,parseInt(l.comp,10)||0)),note:S(l.note)};
@@ -452,14 +453,18 @@ function fillSelects(){
 }
 
 /* --- laporan --- */
-function range(){const p=$('rPer').value,t=new Date();t.setHours(0,0,0,0);let from;
- if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p==='all')from=null;else{from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
+// Laporan lepas murid: jika laporan sudah dibuat hari ini, sambung dari laporan sebelumnya
+const repAsas=s=>s&&s.lastRep?(s.lastRep.d===today()?s.prevRep||null:s.lastRep):null;
+function range(s){const p=$('rPer').value,t=new Date();t.setHours(0,0,0,0);let from;
+ if(p==='last'){const b=repAsas(s);if(b)return{from:pd(b.d),to:t,base:b};from=new Date(t);from.setDate(t.getDate()-29)}
+ else if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p==='all')from=null;else{from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
  return{from,to:t}}
 let lastText='';
 function report(){
  const s=stu($('rSid').value);$('report').hidden=!s;if(!s)return;
  const baP=lastBA(s.id);
- const {from,to}=range();
+ const {from,to,base}=range(s);
+ {const o=$('rPer').options[0],b=repAsas(s);o.textContent=b?`Sejak laporan lepas (${fd(b.d)})`:'Sejak laporan lepas (belum ada, 30 hari)'}
  const all=D.logs.filter(l=>l.sid===s.id).sort((a,b)=>a.date<b.date?-1:1);
  const L=all.filter(l=>(!from||pd(l.date)>=from)&&pd(l.date)<=to);
  const start=from||(all[0]?pd(all[0].date):to);
@@ -471,7 +476,7 @@ function report(){
  const perWk=Math.round(mins/weeks),pct=Math.round(perWk/s.target*100);
  $('rMeta').textContent=['Laporan kemajuan '+P.rt,s.cls,R.school,R.teacher].filter(Boolean).join(' · ');
  $('rName').textContent=s.name;
- $('rRange').textContent=`${fd(ymd(start))} – ${fd(ymd(to))}`+(s.parent?` · Untuk: ${s.parent}`:'');
+ $('rRange').textContent=`${fd(ymd(start))} – ${fd(ymd(to))}`+(base?` · Laporan sebelumnya: ${fd(base.d)}`:'')+(s.parent?` · Untuk: ${s.parent}`:'');
  $('rLevel').textContent=FL(s.level,': ');
  $('rBA').hidden=!baP;$('rBA').textContent=baP?fmtMat(baP):'';
  $('rStats').innerHTML=[[L.length,'sesi'],[books,'buku berbeza'],[comp?comp.toFixed(1)+'/5':'–','purata '+P.C.toLowerCase()]].map(([b,t])=>`<div class="stat"><b>${esc(b)}</b><span>${t}</span></div>`).join('');
@@ -485,7 +490,8 @@ function report(){
   const newM=Object.entries(s.mastered||{}).filter(([k,d])=>(!from||pd(d)>=from)&&pd(d)<=to).map(([k])=>+k).sort((a,b)=>a-b);
   if(newM.length)sum+=` Dalam tempoh ini, ${first} telah menguasai ${newM.map(NM).join(', ')}.`;
   if(baP)sum+=` Bacaan terkini: ${fmtMat(baP)}.`;
-  if(s.level>s.startLevel)sum+=` Telah maju dari ${NM(s.startLevel)} ke ${NM(s.level)}.`;
+  if(base)sum+=s.level>base.lv?` Sejak laporan lepas (${fd(base.d)}), ${first} maju dari ${NM(base.lv)} ke ${NM(s.level)}.`:` Sejak laporan lepas (${fd(base.d)}), ${first} masih di ${NM(s.level)}.`;
+  else if(s.level>s.startLevel)sum+=` Telah maju dari ${NM(s.startLevel)} ke ${NM(s.level)}.`;
   sum+=hd/kl>=.8?` Teruskan rutin ${P.home} di rumah!`:` Mohon ibu bapa luangkan masa ${P.home} bersama anak setiap hari.`;
  }
  $('rSum').textContent=sum;
@@ -625,7 +631,10 @@ function dash(){
 /* --- peristiwa --- */
 $('rSid').onchange=report;$('rPer').onchange=report;$('fSid').onchange=logs;
 $('saveKomen').onclick=()=>{const s=stu($('rSid').value);if(!s)return;s.comment=$('komen').value.trim();report();save()};
-$('copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Disalin! Tampal dalam WhatsApp atau e-mel.'}catch(e){const b=$('copyBox');b.value=lastText;b.hidden=false;b.select();$('copyMsg').textContent='Salin teks di bawah secara manual.'}};
+// Tandakan laporan sudah diberi (PDF, salin atau WhatsApp): laporan seterusnya bermula dari tarikh ini
+function tandaLaporan(){const s=stu($('rSid').value);if(!s)return '';if(document.documentElement.hasAttribute('data-lihat'))return ' Tarikh laporan tidak disimpan dalam paparan semua guru. Pilih guru murid ini di atas untuk menyimpannya.';const d=today();if(!(s.lastRep&&s.lastRep.d===d)){s.prevRep=s.lastRep||null;if(!s.prevRep)delete s.prevRep}s.lastRep={d,lv:s.level};save();return ` Laporan seterusnya bermula dari ${fd(d)}.`}
+$('waLink').addEventListener('click',()=>{$('copyMsg').textContent='WhatsApp dibuka.'+tandaLaporan()});
+$('copyRep').onclick=async()=>{try{await navigator.clipboard.writeText(lastText);$('copyMsg').textContent='Disalin! Tampal dalam WhatsApp atau e-mel.'+tandaLaporan()}catch(e){const b=$('copyBox');b.value=lastText;b.hidden=false;b.select();$('copyMsg').textContent='Salin teks di bawah secara manual.'}};
 $('logForm').onsubmit=e=>{e.preventDefault();if($('lSrc').value==='__new'){$('logMsg').textContent='Tekan "Tambah" untuk bahan baru dahulu, atau pilih bahan lain.';return}if(!stu($('lSid').value)){$('logMsg').textContent='Tambah murid dahulu.';return}
  const s=stu($('lSid').value),k=+$('lK').value||s.level,s1=$('lS1').value,s2=$('lS2').value,st=s1==='kuasai'&&s2==='kuasai'?'kuasai':s1==='belum'&&s2==='belum'?'belum':'latih',dt=$('lDate').value;let msg='Rekod disimpan.';
  const sv=$('lSrc').value,ba=sv!=='lain'&&!!sv,bk=ba?(+$('lBk').value||null):null,upto=+$('lUpto').value||null,sec=$('secBox').hidden?'':$('lSec').value.trim(),ttl=ba?mt(sv,bk):$('lTitle').value.trim();
@@ -800,8 +809,8 @@ $('printRep').onclick=async()=>{const b=$('printRep'),m=$('copyMsg'),H=document.
   const s=stu($('rSid').value),nm=('Laporan '+(s?s.name:'murid')+' '+today()).replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf';
   const blob=await html2pdf().set({margin:[12,12,14,12],filename:nm,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff',windowWidth:760,scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pav','tr']}}).from(pdfDoc()).outputPdf('blob');
   const f=new File([blob],nm,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});m.textContent='PDF sedia: '+nm;return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);m.textContent='PDF dimuat turun: '+nm;
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});m.textContent='PDF sedia: '+nm+'.'+tandaLaporan();return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);m.textContent='PDF dimuat turun: '+nm+'.'+tandaLaporan();
  }catch(e){H.classList.remove('pdfmode');m.textContent=navigator.onLine===false?'PDF perlukan internet kali pertama. Sambung internet dan cuba lagi.':'PDF tidak dapat disediakan. Cuba butang Cetak, atau menu pelayar › Cetak.'}
  finally{b.disabled=false}};
 $('profForm').onsubmit=e=>{e.preventDefault();R.teacher=$('pName').value.trim();R.school=$('pSch').value.trim()||PUSAT;prof();report();save();$('pMsg').textContent='Disimpan.'};
@@ -865,4 +874,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.6" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.7" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
