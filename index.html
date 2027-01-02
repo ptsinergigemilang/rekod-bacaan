@@ -134,7 +134,11 @@ html:not([data-awan]) :is(#akaunCard,#guruCard,#ruangBox){display:none}
 .grow{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);overflow-wrap:anywhere}
 #lihatNota{display:none}html[data-lihat] #lihatNota{display:block}
 html[data-guru] :is(#newStu,#stuForm,[data-ed],[data-stu],#newCls,#addCls,[data-delcls]){display:none!important}
-#urusBar{display:none!important}html[data-lihat]:not([data-guru]) #murid :is(#gRing,#stuSum,#stuCari,.lihat,#stuList,#stuCards){display:none!important}html[data-lihat]:not([data-guru]) #urusBar{display:block!important}
+#urusBar{display:none!important}
+#dAll{display:none}html:not([data-guru])[data-lihat] #dAll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px;margin-bottom:8px}
+html:not([data-guru])[data-lihat] #dashboard :is(#dHead,#dStats,.dgrid,.ctrl>div:first-child){display:none!important}
+.dpk h3{font-size:20px;margin:0 0 10px}.dpk .stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}.dpk .krow{grid-template-columns:3.4em minmax(0,1fr) 2em}
+html[data-lihat]:not([data-guru]) #murid :is(#gRing,#stuSum,#stuCari,.lihat,#stuList,#stuCards){display:none!important}html[data-lihat]:not([data-guru]) #urusBar{display:block!important}
 #guruNota,#guruKls{display:none}html[data-guru] :is(#guruNota,#guruKls){display:block}
 html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[data-delcls],[data-delmat],#newCls,#addCls,#newMat,#addMat,#addProg,#cpCard,#gfCard,#profForm,#bakCard,#wipeCard,#komen){display:none!important}
 </style>
@@ -160,6 +164,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <div><label class="lbl" for="dCls">Kelas</label><select id="dCls"></select></div>
   <div><label class="lbl" for="dPer">Tempoh</label><select id="dPer"><option value="30">30 hari lepas</option><option value="month">Bulan ini</option><option value="90">90 hari lepas</option><option value="all">Semua rekod</option></select></div>
  </div>
+ <div id="dAll"></div>
  <h2 id="dHead" style="font-size:clamp(24px,3.8vw,36px);margin-bottom:18px;max-width:30ch"></h2>
  <div class="stats" id="dStats"></div>
  <div class="dgrid">
@@ -379,7 +384,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-03.3';
+const VER='2027-01-03.4';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -467,7 +472,7 @@ $('prog').onclick=e=>{const b=e.target.closest('[data-prog]');if(e.target.id==='
 const tarikhAtas=()=>{const t=HRP[hari(today())]+', '+fd(today());if($('hariIni').textContent!==t)$('hariIni').textContent=t};setInterval(tarikhAtas,3e4);
 // Guru hanya nampak program yang ada kelasnya; admin nampak semua
 function progTampak(){const ks=Object.keys(PROG);if(!document.documentElement.hasAttribute('data-guru'))return ks;const own=ks.filter(k=>{const d=(R.p||{})[k];return d&&((d.classes||[]).length||(d.students||[]).length)});return own.length?own:ks}
-function progGuru(){const show=progTampak();document.querySelectorAll('#prog [data-prog]').forEach(b=>b.hidden=!show.includes(b.dataset.prog));$('prog').style.display=document.documentElement.hasAttribute('data-guru')&&show.length<2?'none':'';if(!show.includes(R.prog))setProg(show[0])}
+function progGuru(){const show=progTampak();document.querySelectorAll('#prog [data-prog]').forEach(b=>b.hidden=!show.includes(b.dataset.prog));{const H=document.documentElement,tb=tabNow();$('prog').style.display=(H.hasAttribute('data-guru')&&show.length<2)||(!H.hasAttribute('data-guru')&&H.hasAttribute('data-lihat')&&(tb==='dashboard'||tb==='murid'))?'none':''}if(!show.includes(R.prog))setProg(show[0])}
 function head(){tarikhAtas();try{progGuru()}catch(x){}
  $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
  const ref=R.backupAt||R.since;$('bakBar').hidden=CLOUD||!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
@@ -596,7 +601,7 @@ function uCards(){const L=document.documentElement.hasAttribute('data-lihat'),G=
  for(const k of PK)for(const s of((R.p||{})[k]||{}).students||[]){const i=+s.id.split('~')[0],g=G[i];if(!g)continue;const key=KEY(s);if(!M.has(key))M.set(key,{s,key,at:{}});const suf=' · '+g.nama,c=s.cls&&s.cls.endsWith(suf)?s.cls.slice(0,-suf.length):'';(M.get(key).at[k]??=[]).push({i,c,saya:g.saya})}
  const KL={};for(const k of PK){KL[k]=[];G.forEach((g,i)=>{if(g.saya||!g.aktif)return;const suf=' · '+g.nama;(((R.p||{})[k]||{}).classes||[]).filter(c=>c.endsWith(suf)).forEach(c=>KL[k].push([i,c.slice(0,-suf.length),g.nama]))});KL[k].sort((a,b)=>srt(a[1]+a[2],b[1]+b[2]))}
  const uq=($('uAllQ')||{}).value||'',busy=!!uGS('urusPend'),rows=[...M.values()].sort((a,b)=>srt(a.s.name,b.s.name));
- const allCard=`<article class="card" id="uAll"><h2 style="font-size:21px;margin:0 0 2px">Semua murid</h2><p class="small" style="margin:0 0 10px">${rows.length} murid. Tekan nama murid untuk menentukan kelas yang diambilnya. Perubahan disimpan terus.</p>${(KL[R.prog]||[]).length?`<div class="acts" id="uNew"><select id="uNewCls" aria-label="Kelas untuk murid baru">${KL[R.prog].map(([i,c,n])=>`<option value="${i}|${esc(c)}">${esc(c)} · ${esc(n)}</option>`).join('')}</select><button type="button" class="btn" id="uNewBtn">+ Murid baru</button></div>`:''}<input id="uAllQ" placeholder="Cari nama murid" aria-label="Cari murid" value="${esc(uq)}"><div class="uall">`
+ const allCard=`<article class="card" id="uAll"><h2 style="font-size:21px;margin:0 0 2px">Semua murid</h2><p class="small" style="margin:0 0 10px">${rows.length} murid. Tekan nama murid untuk menentukan kelas yang diambilnya. Perubahan disimpan terus.</p>${PK.some(k=>KL[k].length)?`<div class="acts" id="uNew"><select id="uNewCls" aria-label="Kelas untuk murid baru">${PK.map(k=>KL[k].length?`<optgroup label="${esc(PROG[k].name)}">${KL[k].map(([i,c,n])=>`<option value="${k}|${i}|${esc(c)}">${esc(c)} · ${esc(n)}</option>`).join('')}</optgroup>`:'').join('')}</select><button type="button" class="btn" id="uNewBtn">+ Murid baru</button></div>`:''}<input id="uAllQ" placeholder="Cari nama murid" aria-label="Cari murid" value="${esc(uq)}"><div class="uall">`
   +rows.filter(r=>!uq||r.s.name.toLowerCase().includes(uq.toLowerCase())).map(r=>{const ring=PK.map(k=>{const c=((r.at[k]||[]).find(x=>!x.saya)||{}).c;return c?PROG[k].name+': '+c:''}).filter(Boolean).join(' · ')||'Belum ada kelas';return `<details class="ucls umur" data-k="${esc(r.key)}"${uGS('uOpenK')===r.key?' open':''}><summary><span class="unm"><b>${esc(r.s.name)}</b><span class="small">${esc([r.s.age?r.s.age+' tahun':'',r.s.grade].filter(Boolean).join(' · '))}</span></span><span class="small uring">${esc(ring)}</span></summary>${r.s.ic?`<p class="small" style="margin:6px 0 0">No. IC: ${esc(r.s.ic)}</p>`:''}`
    +PK.map(k=>{const cur=(r.at[k]||[]).find(x=>!x.saya)||(r.at[k]||[])[0],v=cur&&!cur.saya?cur.i+'|'+cur.c:'';
     return `<label class="uprog"><span>${esc(PROG[k].name)}</span><select data-uprog="${esc(k)}" ${busy?'disabled':''} aria-label="${esc(PROG[k].name)} untuk ${esc(r.s.name)}"><option value="">${cur&&cur.saya?'Belum ada guru':'— Tidak ambil —'}</option>${KL[k].map(([i,c,n])=>`<option value="${i}|${esc(c)}"${v===i+'|'+c?' selected':''}>${esc(c)} · ${esc(n)}</option>`).join('')}</select></label>`}).join('')+`<details class="ugab"><summary class="small">Gabung dengan murid lain (nama berganda)</summary><div class="acts"><select class="ugto" aria-label="Gabung ${esc(r.s.name)} dengan"></select><button type="button" class="btn alt" data-ugab="1">Gabung</button></div><p class="small" style="margin:4px 0 0">Murid ini akan disatukan ke dalam murid yang dipilih. Rekod bacaan dikekalkan.</p></details></details>`}).join('')+`</div></article>`;
@@ -606,9 +611,11 @@ function uCards(){const L=document.documentElement.hasAttribute('data-lihat'),G=
   const B=new Map(C.sort(srt).map(c=>[c,[]]));for(const s of S){const c=un(s.cls);if(!B.has(c))B.set(c,[]);B.get(c).push(s)}
   const T=G.map((x,j)=>[x,j]).filter(([x])=>!x.saya&&x.aktif);
   if(g.saya)return `<article class="card uc" data-i="${i}" style="border:2px solid var(--sun)"><h2>Belum ada guru</h2><p class="small">Kelas dan murid ini tersimpan di bawah akaun admin, jadi tiada guru yang nampak. Pindahkan setiap kelas kepada guru yang mengajarnya.</p>`+[...B].map(([c,ss])=>`<div class="ucls"><div class="khead"><b>${esc(c||'Tanpa kelas')}</b><span class="small">${ss.length} murid</span></div><div class="small" style="margin-bottom:8px">${ss.map(s=>esc(s.name)).join(', ')||'Tiada murid'}</div>`+(T.length?`<div class="acts"><select class="ucto" aria-label="Pindah ${esc(c)} kepada guru">${T.map(([x,j])=>`<option value="${j}">${esc(x.nama)}</option>`).join('')}</select><button type="button" class="btn" data-uact="pindah" data-v="${esc(c)}">Pindah</button></div>`:'<p class="small">Daftarkan guru di Tetapan › Guru dahulu.</p>')+'</div>').join('')+'</article>';
-  return `<article class="card uc" data-i="${i}"><h2>${esc(g.nama)}</h2><p class="small">${esc(g.emel)}${g.aktif?'':' · akses dihentikan'} · ${B.size} kelas · ${S.length} murid</p>`
-   +([...B].map(([c,ss])=>`<div class="ucls"><div class="khead"><b>${esc(c||'Tanpa kelas')}</b><span class="small">${ss.length} murid</span>${c&&!ss.length?`<button type="button" class="ucdel" data-uact="delCls" data-v="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button>`:''}</div><div class="chips">${ss.sort((a,b)=>srt(a.name,b.name)).map(s=>`<button type="button" class="chip ucs" data-uact="stu" data-id="${esc(s.id.slice(s.id.indexOf('~')+1))}">${esc(s.name)}</button>`).join('')}${c?`<button type="button" class="chip ucs add" data-uact="stu" data-cls="${esc(c)}">+ Murid</button>`:''}</div></div>`).join('')||'<p class="small">Belum ada kelas.</p>')
-   +`<div class="acts"><input class="ucin" placeholder="Kelas baru, contoh: 2 Arif" aria-label="Kelas baru untuk ${esc(g.nama)}"><button type="button" class="btn" data-uact="addCls">Tambah kelas</button><button type="button" class="btn alt" data-uact="bahan">Bahan bacaan</button></div></article>`});const adm=CDx.filter((x,i)=>G[i].saya).join(''),gur=CDx.filter((x,i)=>!G[i].saya).join('');
+  const PKs=Object.keys(PROG),per=PKs.map(k=>{const d=(R.p||{})[k]||{},Ck=(d.classes||[]).filter(c=>c.endsWith(suf)).map(un),Sk=(d.students||[]).filter(s=>s.id.startsWith(i+'~')),Bk=new Map(Ck.sort(srt).map(c=>[c,[]]));for(const s of Sk){const c=un(s.cls);if(!Bk.has(c))Bk.set(c,[]);Bk.get(c).push(s)}return[k,Bk,Sk.length]}).filter(([,Bk])=>Bk.size);
+  const nK=per.reduce((a,[,Bk])=>a+Bk.size,0),nS=new Set(per.flatMap(([k])=>(((R.p||{})[k]||{}).students||[]).filter(s=>s.id.startsWith(i+'~')).map(s=>(s.ic||'').replace(/\D/g,'')||s.name.toLowerCase()))).size;
+  return `<article class="card uc" data-i="${i}"><h2>${esc(g.nama)}</h2><p class="small">${esc(g.emel)}${g.aktif?'':' · akses dihentikan'} · ${nK} kelas · ${nS} murid</p>`
+   +(per.map(([k,Bk])=>`<div class="small" style="font-weight:700;color:var(--ink);margin:10px 0 6px">${esc(PROG[k].name)}</div>`+[...Bk].map(([c,ss])=>`<div class="ucls"><div class="khead"><b>${esc(c||'Tanpa kelas')}</b><span class="small">${ss.length} murid</span>${c&&!ss.length?`<button type="button" class="ucdel" data-uact="delCls" data-prog="${k}" data-v="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button>`:''}</div><div class="chips">${ss.sort((a,b)=>srt(a.name,b.name)).map(s=>`<button type="button" class="chip ucs" data-uact="stu" data-prog="${k}" data-id="${esc(s.id.slice(s.id.indexOf('~')+1))}">${esc(s.name)}</button>`).join('')}${c?`<button type="button" class="chip ucs add" data-uact="stu" data-prog="${k}" data-cls="${esc(c)}">+ Murid</button>`:''}</div></div>`).join('')).join('')||'<p class="small">Belum ada kelas.</p>')
+   +`<div class="acts"><input class="ucin" placeholder="Kelas baru, contoh: 2 Arif" aria-label="Kelas baru untuk ${esc(g.nama)}"><select class="ucprog" aria-label="Program kelas baru">${PKs.map(k=>`<option value="${k}"${k===R.prog?' selected':''}>${esc(PROG[k].name)}</option>`).join('')}</select><button type="button" class="btn" data-uact="addCls">Tambah kelas</button></div></article>`});const adm=CDx.filter((x,i)=>G[i].saya).join(''),gur=CDx.filter((x,i)=>!G[i].saya).join('');
  $('uCards').innerHTML=(M.size?allCard:'')+adm+(gur?`<details class="card" id="uGuruBox"${uGS('uGuruOpen')?' open':''}><summary style="cursor:pointer;min-height:44px;padding:6px 0"><b style="font-size:19px">Kelas setiap guru</b><span class="small" style="display:block">Tambah atau padam kelas bagi setiap guru</span></summary><div class="ugrid">${gur}</div></details>`:'<p class="small">Belum ada guru. Daftarkan guru di Tetapan › Guru dahulu.</p>')}
 document.addEventListener('input',e=>{if(e.target.id==='uAllQ'){const v=e.target.value,pos=e.target.selectionStart;uCards();const q=$('uAllQ');q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}});
 document.addEventListener('change',e=>{const sel=e.target.closest('#uAll [data-uprog]');if(!sel)return;const k=sel.dataset.uprog,box=sel.closest('[data-k]'),key=box.dataset.k,G=APP.ringkas||[];
@@ -624,8 +631,8 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.id==='uGuruBox'){uS
  if(d.classList&&d.classList.contains('umur')){if(d.open){uSS('uOpenK',d.dataset.k);document.querySelectorAll('#uAll .umur[open]').forEach(x=>{if(x!==d)x.open=false})}else if(uGS('uOpenK')===d.dataset.k)uSS('uOpenK');return}
  if(d.classList&&d.classList.contains('ugab')&&d.open){const k=d.closest('[data-k]').dataset.k,sel=d.querySelector('.ugto');if(sel.options.length)return;
   sel.innerHTML=(uCards.rows||[]).filter(r=>r.key!==k).map(r=>`<option value="${esc(r.key)}">${esc(r.s.name)}${r.s.ic?' · '+esc(r.s.ic):''}</option>`).join('')}},true);
-document.addEventListener('click',e=>{if(e.target.id!=='uNewBtn')return;const[ti,c]=$('uNewCls').value.split(/\|(.*)/s),g=(APP.ringkas||[])[+ti];if(!g)return;
- uSS('urusPend',{ruang:g.emel,nama:g.nama,op:'stu',cls:c});$('uMsg').textContent=`Membuka borang murid baru untuk ${c} (${g.nama})…`;uPindah(g.emel)});
+document.addEventListener('click',e=>{if(e.target.id!=='uNewBtn')return;const v=$('uNewCls').value,a=v.indexOf('|'),b2=v.indexOf('|',a+1),k=v.slice(0,a),ti=v.slice(a+1,b2),c=v.slice(b2+1),g=(APP.ringkas||[])[+ti];if(!g)return;
+ uSS('urusPend',{ruang:g.emel,nama:g.nama,op:'stu',cls:c,prog:k});$('uMsg').textContent=`Membuka borang murid baru untuk ${c} (${g.nama})…`;uPindah(g.emel)});
 document.addEventListener('click',e=>{const b=e.target.closest('#uAll [data-ugab]');if(!b)return;const box=b.closest('[data-k]'),kb=box.dataset.k,ka=box.querySelector('.ugto').value,G=APP.ringkas||[];if(!ka)return;
  const KEY=s=>(s.ic||'').replace(/\D/g,'')||s.name.trim().toLowerCase(),all=Object.keys(PROG).flatMap(x=>(((R.p||{})[x]||{}).students||[])),A=all.find(s=>KEY(s)===ka),Bs=all.filter(s=>KEY(s)===kb);if(!A||!Bs.length)return;
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Pasti satukan ke ${A.name}?`;return}
@@ -634,7 +641,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('#uAll [data-ugab
  uSS('urusPend',{...steps[0],next:steps.slice(1)});$('uMsg').textContent=`Menyatukan ${Bs[0].name} ke dalam ${A.name}…`;uPindah(steps[0].ruang)});
 document.addEventListener('click',e=>{const b=e.target.closest('#uCards [data-uact]');if(!b)return;const card=b.closest('[data-i]'),g=(APP.ringkas||[])[+card.dataset.i];if(!g)return;
  const op=b.dataset.uact,p={ruang:g.emel,nama:g.saya?'Admin':g.nama,op};
- if(op==='addCls'){const v=card.querySelector('.ucin').value.trim().replace(/\s+/g,' ');if(!v){card.querySelector('.ucin').focus();return}p.v=v}
+ if(b.dataset.prog)p.prog=b.dataset.prog;
+ if(op==='addCls'){const v=card.querySelector('.ucin').value.trim().replace(/\s+/g,' ');if(!v){card.querySelector('.ucin').focus();return}p.v=v;p.prog=card.querySelector('.ucprog').value}
  if(op==='delCls'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}p.v=b.dataset.v}
  if(op==='stu'){p.id=b.dataset.id||'';p.cls=b.dataset.cls||''}
  if(op==='pindah'){const c=b.dataset.v,to=(APP.ringkas||[])[+b.closest('.ucls').querySelector('.ucto').value];if(!to)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Pasti pindah ke ${to.nama}?`;return}
@@ -642,7 +650,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#uCards [data-ua
   const pk={ruang:to.emel,nama:to.nama,op:'pindahAdd',cls:c,from:g.emel,S:SS.map(s=>({...s,id:raw(s.id),cls:c})),Lg:D.logs.filter(l=>ids.has(l.sid)).map(l=>({...l,id:raw(l.id),sid:raw(l.sid)}))};
   uSS('urusPend',pk);$('uMsg').textContent=`Memindahkan ${c} kepada ${to.nama}…`;uPindah(to.emel);return}
  uSS('urusPend',p);$('uMsg').textContent=`Membuka rekod ${p.nama}…`;uPindah(g.emel)});
-function uDo(){const p=uGS('urusPend');if(!p||$('ruang').value!==p.ruang)return;uSS('urusPend');
+function uDo(){const p=uGS('urusPend');if(!p||$('ruang').value!==p.ruang)return;uSS('urusPend');if(p.prog&&PROG[p.prog]&&R.prog!==p.prog&&!['letak','buang','gabung'].includes(p.op))setProg(p.prog);
  D.classes=D.classes||[];const srt=(a,b)=>a.localeCompare(b,undefined,{numeric:true});let msg='';
  if(p.op==='addCls'){if(D.classes.some(c=>c.toLowerCase()===p.v.toLowerCase()))msg=`Kelas ${p.v} sudah ada untuk ${p.nama}.`;else{D.classes.push(p.v);D.classes.sort(srt);msg=`Kelas ${p.v} ditambah untuk ${p.nama}.`}}
  else if(p.op==='pindahAdd'){if(p.cls&&!D.classes.includes(p.cls)){D.classes.push(p.cls);D.classes.sort(srt)}const have=new Set(D.students.map(s=>s.id)),hl=new Set(D.logs.map(l=>l.id));for(const s of p.S)if(!have.has(s.id))D.students.push(s);for(const l of p.Lg)if(!hl.has(l.id))D.logs.push(l);
@@ -722,7 +730,19 @@ function tarikhK(c,m={}){if(m[c])return m[c];const ids=new Set(D.students.filter
 const dlm=(d,a,b)=>(!a||d>=a)&&d<=b;
 function hadirM(s,a,b,m){const own=new Set(D.logs.filter(l=>l.sid===s.id).map(l=>l.date)),f=[...own].sort()[0];if(!f)return[0,0];
  const K=new Set([...own].filter(d=>dlm(d,a,b))),n=K.size;for(const r of tarikhK(s.cls||'',m))if(!r.ganti&&!r.kosong&&r.d>=f&&dlm(r.d,a,b))K.add(r.d);return[n,K.size]}
-function dash(){
+/* --- Utama untuk admin: semua program sekali --- */
+function dashAll(){if(document.documentElement.hasAttribute('data-guru')||!document.documentElement.hasAttribute('data-lihat')){$('dAll').innerHTML='';return}
+ const p=$('dPer').value,t=new Date();t.setHours(0,0,0,0);let from=null;if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p!=='all'){from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
+ const inR=d=>(!from||pd(d)>=from)&&pd(d)<=t;
+ $('dAll').innerHTML=Object.keys(PROG).map(k=>{const Q=PROG[k],d=(R.p||{})[k]||{},S=d.students||[],Lg=d.logs||[];if(!S.length&&!(d.classes||[]).length)return '';
+  const ses=Lg.filter(l=>inR(l.date)).length,mast=S.reduce((a,s)=>a+Object.values(s.mastered||{}).filter(inR).length,0);
+  const last=new Map();for(const l of Lg)if(!last.has(l.sid)||l.date>last.get(l.sid))last.set(l.sid,l.date);
+  const att=S.map(s=>({s,dg:last.has(s.id)?Math.round((t-pd(last.get(s.id)))/864e5):null})).filter(x=>x.dg===null||x.dg>7).sort((a,b)=>(b.dg??1e9)-(a.dg??1e9));
+  const kc=Array(Q.LV.length).fill(0);S.forEach(s=>kc[Math.min(Q.LV.length,Math.max(1,s.level||1))-1]++);const mk=Math.max(1,...kc);
+  return `<article class="card dpk"><h3>${esc(Q.name)}</h3><div class="stats">${[[S.length,'murid'],[ses,'sesi'],[mast,esc(Q.U.toLowerCase())+' dikuasai'],[att.length,'tiada bacaan > 7 hari']].map(([b,l],i)=>`<div class="stat"><b${i===3&&att.length?' style="color:var(--coral)"':''}>${b}</b><span>${l}</span></div>`).join('')}</div>`
+   +kc.map((n,i)=>n?`<div class="krow" title="${esc(Q.LV[i]||Q.nm(i+1))}"><b>${esc(Q.cd(i+1))}</b><div class="bar"><i style="width:${n/mk*100}%"></i></div><span>${n}</span></div>`:'').join('')
+   +(att.length?`<p class="small" style="margin:10px 0 4px;font-weight:700">Perlu perhatian</p><ul class="att">${att.slice(0,5).map(x=>`<li><span><b>${esc(x.s.name)}</b> <span class="small">${esc(x.s.cls||'')}</span></span><span class="warn">${x.dg===null?'Belum ada rekod':x.dg+' hari lalu'}</span></li>`).join('')}</ul>`:'')+'</article>'}).join('')||'<p class="small">Belum ada kelas.</p>'}
+function dash(){try{dashAll()}catch(x){}
  const c=$('dCls').value,p=$('dPer').value,t=new Date();t.setHours(0,0,0,0);
  let from=null;if(p==='month')from=new Date(t.getFullYear(),t.getMonth(),1);else if(p!=='all'){from=new Date(t);from.setDate(t.getDate()-(+p)+1)}
  const inR=d=>(!from||pd(d)>=from)&&pd(d)<=t;
@@ -1004,4 +1024,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-03.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-03.4" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
