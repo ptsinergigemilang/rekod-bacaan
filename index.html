@@ -371,7 +371,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.19';
+const VER='2027-01-02.20';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -461,7 +461,7 @@ function head(){tarikhAtas();
  $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
  const ref=R.backupAt||R.since;$('bakBar').hidden=CLOUD||!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
  $('bakInfo').textContent=R.backupAt?'Sandaran terakhir: '+fd(R.backupAt)+'.':'Belum pernah membuat sandaran.';
- $('mula').hidden=each().some(d=>d.students.length||(d.classes||[]).length)||!$('tetapan').hidden||!$('murid').hidden;
+ $('mula').hidden=each().some(d=>d.students.length||(d.classes||[]).length)||!$('tetapan').hidden||!$('murid').hidden||!$('urus').hidden||(!document.documentElement.hasAttribute('data-guru')&&[...$('ruang').options].some(o=>o.value==='*'));
  if(!$('mula').hidden)$('dashboard').hidden=true;else if(tabNow()==='dashboard')$('dashboard').hidden=false}
 
 /* --- tab --- */
@@ -632,6 +632,8 @@ function uDo(){const p=uGS('urusPend');if(!p||$('ruang').value!==p.ruang)return;
  else{location.hash='urus';tab();uSS('urusBalik',1);if(p.op==='bahan'){$('uMsg').textContent=`Bahan bacaan ${p.nama}. Tekan "← Semua guru" bila selesai.`;useg('bahan');return}
   const s=p.id&&stu(p.id);openStu(s||null);if(!s&&p.cls&&[...$('sCls').options].some(o=>o.value===p.cls)){$('sCls').value=p.cls;newC()}$('uMsg').textContent=`${s?'Edit':'Tambah'} murid untuk ${p.nama}. Selepas Simpan, app kembali ke semua guru.`;return}
  renderAll();save();uSS('urusMsg',msg);$('uMsg').textContent=msg+' Menyimpan…';setTimeout(()=>uPindah('*'),1500)}
+// Admin tiada kelas sendiri: jika ruang Admin kosong, terus ke Semua guru
+function adminKosong(){const s=$('ruang'),o=[...s.options];if(document.documentElement.hasAttribute('data-guru')||!o.some(x=>x.value==='*')||s.value!==(o[0]||{}).value||uGS('urusPend')||uGS('urusBalik')||each().some(d=>d.students.length||(d.classes||[]).length))return;uPindah('*')}
 function uBalik(){if(!uGS('urusBalik'))return;uSS('urusBalik');setTimeout(()=>uPindah('*'),1200)}
 function useg(k){const e=$({kelas:'uKelas',murid:'uMurid',bahan:'uBahan'}[k]);if(e&&!$('urus').hidden)setTimeout(()=>e.scrollIntoView({block:'start'}),50)}
 $('uSeg').onclick=e=>{const b=e.target.closest('[data-useg]');if(b)useg(b.dataset.useg)};
@@ -966,11 +968,11 @@ self.APP={get R(){return R},clean:cleanAll,cnt,tab,progs,ringkas:null,simpan:nul
  if(R.backupAt)r.backupAt=R.backupAt;R=r;if(baru)$('stuForm').hidden=$('cpForm').hidden=true;renderAll();
  for(const[e,v]of el)if(e.value!==v&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))e.value=v;
  if(baru){$('lLang').value=P.lang;srcT();syncK();prof()}else{report();students();logs();dash();kHint();lSum();if(!$('profForm').contains(document.activeElement))prof()}
- if(kv!==null)k.value=kv;head();if(baru)setTimeout(()=>{try{uCards();uDo()}catch(x){}},0)}};
+ if(kv!==null)k.value=kv;head();if(baru)setTimeout(()=>{try{uCards();uDo();adminKosong()}catch(x){}},0)}};
 if(CLOUD)$('goSample').hidden=true;
 R=CLOUD?{}:load();
 $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.19" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.20" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
