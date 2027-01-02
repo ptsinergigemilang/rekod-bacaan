@@ -158,7 +158,7 @@ function pilih(r){if(r!==SEMUA&&r!==me&&!guru.some(g=>g.emel===r))r=me;ruang=r;p
  if(r===SEMUA){const m=new Map(S);S.clear();for(const e of mahu)if(m.has(e))S.set(e,m.get(e));}
  mahu.forEach(langgan);$('ruang').value=r;jadual()}
 function senarai(){$('ruang').innerHTML=`<option value="${esc(me)}">Admin</option>`+(guru.length?`<option value="*">Semua guru</option>`:'')+guru.map(g=>`<option value="${esc(g.emel)}">${esc(g.nama||g.emel)}${g.aktif?'':' (dihentikan)'}</option>`).join('');$('ruang').value=ruang;
- $('gList').innerHTML=guru.map(g=>`<div class="grow"><div><b>${esc(g.nama)}</b><div class="small">${esc(g.emel)} · ${g.aktif?'aktif':'akses dihentikan'}</div></div><button class="btn alt" type="button" data-guru="${esc(g.emel)}">${g.aktif?'Hentikan akses':'Beri semula akses'}</button></div>`).join('')||'<p class="small">Belum ada guru. Tambah guru pertama di bawah.</p>'}
+ $('gList').innerHTML=guru.map(g=>`<div class="grow"><div><b>${esc(g.nama)}</b><div class="small">${esc(g.emel)} · ${g.aktif?'aktif':'akses dihentikan'}</div></div><button class="btn alt" type="button" data-guru="${esc(g.emel)}">${g.aktif?'Hentikan akses':'Beri semula akses'}</button>${g.aktif?'':`<button class="btn alt" type="button" data-gpadam="${esc(g.emel)}" style="color:var(--coral)">Padam</button>`}</div>`).join('')||'<p class="small">Belum ada guru. Tambah guru pertama di bawah.</p>'}
 $('ruang').onchange=()=>pilih($('ruang').value);
 $('gForm').onsubmit=async e=>{e.preventDefault();const emel=$('gEmel').value.trim().toLowerCase(),n=$('gNama').value.trim().slice(0,60),m=$('gMsg');
  if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(emel)){m.textContent='E-mel tidak lengkap.';return}
@@ -166,7 +166,9 @@ $('gForm').onsubmit=async e=>{e.preventDefault();const emel=$('gEmel').value.tri
  if(guru.some(g=>g.emel===emel)){m.textContent='E-mel ini sudah ada dalam senarai.';return}
  setDoc(doc(db,'guru',emel),{nama:n,aktif:true}).catch(()=>{m.textContent='Tidak dapat menambah guru. Cuba lagi.'});
  $('gForm').reset();m.textContent=`${n} ditambah. Hantar pautan app, dan minta log masuk dengan ${emel}.`};
-$('gList').onclick=e=>{const b=e.target.closest('[data-guru]');if(!b)return;const g=guru.find(x=>x.emel===b.dataset.guru);
+$('gList').onclick=e=>{const d=e.target.closest('[data-gpadam]');if(d){const g=guru.find(x=>x.emel===d.dataset.gpadam);if(!g||g.aktif)return;if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Pasti padam?';return}
+  const w=writeBatch(db);w.delete(doc(db,'guru',g.emel));w.commit().then(()=>{$('gMsg').textContent=`${g.nama||g.emel} dipadam dari senarai guru. Rekodnya masih disimpan dan kembali jika e-mel ini ditambah semula.`}).catch(()=>{$('gMsg').textContent='Tidak dapat memadam. Cuba lagi.'});return}
+ const b=e.target.closest('[data-guru]');if(!b)return;const g=guru.find(x=>x.emel===b.dataset.guru);
  if(g.aktif&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti hentikan?';return}
  setDoc(doc(db,'guru',g.emel),{nama:g.nama||'',aktif:!g.aktif}).catch(()=>{$('gMsg').textContent='Tidak dapat mengubah akses. Cuba lagi.'});$('gMsg').textContent=g.aktif?`Akses ${g.nama} dihentikan. Rekodnya masih boleh dilihat di sini.`:`${g.nama} boleh log masuk semula.`};
 
