@@ -45,6 +45,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 header{background:var(--blue);color:#fff}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:18px;padding-bottom:0}
 header h1{font-size:clamp(24px,4vw,34px)}
+#prog [data-prog][hidden]{display:none!important}
 header .wrap{position:relative}header .logo{padding-right:56px}
 #gear{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);text-decoration:none}#gear:hover{background:rgba(255,255,255,.22)}#gear.on{background:var(--sun);color:#1b1a38}
 html[data-awan]:not([data-masuk]) #gear{display:none}
@@ -378,7 +379,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-03.2';
+const VER='2027-01-03.3';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -464,7 +465,10 @@ function norm(){R.school||=PUSAT;R.p??={};R.cp??=[];PROG=progs(R);if(!Object.has
 function setProg(k){R.prog=k;$('stuForm').hidden=true;for(const i of['logMsg','clsMsg','matMsg','gfMsg'])$(i).textContent='';$('lSec').value='';$('lUpto').value='';$('lComp').value='';renderAll();$('lLang').value=P.lang;srcT();syncK();save();tab()}
 $('prog').onclick=e=>{const b=e.target.closest('[data-prog]');if(e.target.id==='addProg'){location.hash='tetapan';setTimeout(()=>{openCp(null);$('cpCard').scrollIntoView({block:'start'});$('cpName').focus()},150);return}if(b&&b.dataset.prog!==R.prog)setProg(b.dataset.prog)};
 const tarikhAtas=()=>{const t=HRP[hari(today())]+', '+fd(today());if($('hariIni').textContent!==t)$('hariIni').textContent=t};setInterval(tarikhAtas,3e4);
-function head(){tarikhAtas();
+// Guru hanya nampak program yang ada kelasnya; admin nampak semua
+function progTampak(){const ks=Object.keys(PROG);if(!document.documentElement.hasAttribute('data-guru'))return ks;const own=ks.filter(k=>{const d=(R.p||{})[k];return d&&((d.classes||[]).length||(d.students||[]).length)});return own.length?own:ks}
+function progGuru(){const show=progTampak();document.querySelectorAll('#prog [data-prog]').forEach(b=>b.hidden=!show.includes(b.dataset.prog));$('prog').style.display=document.documentElement.hasAttribute('data-guru')&&show.length<2?'none':'';if(!show.includes(R.prog))setProg(show[0])}
+function head(){tarikhAtas();try{progGuru()}catch(x){}
  $('who').textContent=[R.teacher,R.school].filter(Boolean).join(' · ');
  const ref=R.backupAt||R.since;$('bakBar').hidden=CLOUD||!!R.sample||!each().some(d=>d.logs.length)||!ref||(pd(today())-pd(ref))/864e5<=7;
  $('bakInfo').textContent=R.backupAt?'Sandaran terakhir: '+fd(R.backupAt)+'.':'Belum pernah membuat sandaran.';
@@ -694,7 +698,7 @@ $('clsList').addEventListener('change',e=>{const c=e.target.dataset.masa;if(c===
 function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();head();panduan()}
 /* --- panduan tahap: rujukan bagi setiap program (ubah kandungan dalam BASE) --- */
 let pgK=null;
-function panduan(){const keys=Object.keys(PROG);if(!keys.includes(pgK))pgK=keys.includes(R.prog)?R.prog:keys[0];const Q=PROG[pgK],d=(R.p||{})[pgK]||{students:[]};
+function panduan(){const keys=progTampak();if(!keys.includes(pgK))pgK=keys.includes(R.prog)?R.prog:keys[0];const Q=PROG[pgK],d=(R.p||{})[pgK]||{students:[]};
  $('pgSw').innerHTML=keys.map(k=>`<button type="button" data-pgk="${esc(k)}" aria-pressed="${k===pgK}">${esc(PROG[k].name)}</button>`).join('');
  const M=[...new Set([...(Q.mats||[]),...(d.mats||[])])];
  $('pgMats').innerHTML=`<h3 style="font-size:19px;margin:0 0 8px">Bahan bacaan ${esc(Q.name)}</h3>`+(M.length?`<div class="chips">${M.map(m=>`<span class="chip" style="padding:8px 14px">${esc(m)}</span>`).join('')}</div>`:'<p class="small">Belum ada bahan bacaan.</p>')+`<p class="small" style="margin:10px 0 0">${esc(Q.j||'')} · ${Q.LV.length} ${esc(Q.U.toLowerCase())}. Bahan baru boleh ditambah di tab Catat bacaan.</p>`;
@@ -1000,4 +1004,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-03.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-03.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
