@@ -268,6 +268,9 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  .uc .acts input{flex:1 1 180px;background:var(--bg)}
  .uprog{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;margin-top:6px;font-size:14px}.uprog select{background:var(--bg)}.uall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
  #uAll{grid-column:1/-1}#uGuruBox{grid-column:1/-1}.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px;margin-top:12px}.ugrid .uc{background:var(--bg);margin:0}
+ .umur>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;padding:2px 24px 2px 0;position:relative}.umur>summary::-webkit-details-marker{display:none}
+ .umur>summary::after{content:'›';position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--mute)}.umur[open]>summary::after{transform:translateY(-50%) rotate(90deg)}
+ .unm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.uring{color:var(--blue2)}.umur[open]{border-color:var(--sun)}
  .ugab{margin-top:8px}.ugab summary{cursor:pointer;min-height:36px;padding:6px 0}.ugab .acts{flex-wrap:nowrap}.ugab select{flex:1 1 auto;min-width:0;background:var(--bg)}#uNew{margin:0 0 12px}#uNew select{flex:1 1 200px;min-width:0;background:var(--bg)}
 #uAll table{width:100%}#uAll td{vertical-align:middle;font-size:14px}#uAll .acts{flex-wrap:nowrap}#uAll select{min-width:0;flex:1 1 160px;background:var(--bg)}#uAllQ{max-width:340px;background:var(--bg);margin-bottom:10px}
  html[data-guru] #navUrus{display:none}
@@ -373,7 +376,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.21';
+const VER='2027-01-02.22';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -587,10 +590,10 @@ function uCards(){const L=document.documentElement.hasAttribute('data-lihat'),G=
  for(const k of PK)for(const s of((R.p||{})[k]||{}).students||[]){const i=+s.id.split('~')[0],g=G[i];if(!g)continue;const key=KEY(s);if(!M.has(key))M.set(key,{s,key,at:{}});const suf=' · '+g.nama,c=s.cls&&s.cls.endsWith(suf)?s.cls.slice(0,-suf.length):'';(M.get(key).at[k]??=[]).push({i,c,saya:g.saya})}
  const KL={};for(const k of PK){KL[k]=[];G.forEach((g,i)=>{if(g.saya||!g.aktif)return;const suf=' · '+g.nama;(((R.p||{})[k]||{}).classes||[]).filter(c=>c.endsWith(suf)).forEach(c=>KL[k].push([i,c.slice(0,-suf.length),g.nama]))});KL[k].sort((a,b)=>srt(a[1]+a[2],b[1]+b[2]))}
  const uq=($('uAllQ')||{}).value||'',busy=!!uGS('urusPend'),rows=[...M.values()].sort((a,b)=>srt(a.s.name,b.s.name));
- const allCard=`<article class="card" id="uAll"><h2 style="font-size:21px;margin:0 0 2px">Semua murid</h2><p class="small" style="margin:0 0 10px">${rows.length} murid. Pilih kelas bagi setiap program yang diambil murid. Perubahan disimpan terus.</p>${(KL[R.prog]||[]).length?`<div class="acts" id="uNew"><select id="uNewCls" aria-label="Kelas untuk murid baru">${KL[R.prog].map(([i,c,n])=>`<option value="${i}|${esc(c)}">${esc(c)} · ${esc(n)}</option>`).join('')}</select><button type="button" class="btn" id="uNewBtn">+ Murid baru</button></div>`:''}<input id="uAllQ" placeholder="Cari nama murid" aria-label="Cari murid" value="${esc(uq)}"><div class="uall">`
-  +rows.filter(r=>!uq||r.s.name.toLowerCase().includes(uq.toLowerCase())).map(r=>`<div class="ucls" data-k="${esc(r.key)}"><div class="khead"><b>${esc(r.s.name)}</b><span class="small">${esc([r.s.age?r.s.age+' tahun':'',r.s.grade,r.s.ic].filter(Boolean).join(' · '))}</span></div>`
+ const allCard=`<article class="card" id="uAll"><h2 style="font-size:21px;margin:0 0 2px">Semua murid</h2><p class="small" style="margin:0 0 10px">${rows.length} murid. Tekan nama murid untuk menentukan kelas yang diambilnya. Perubahan disimpan terus.</p>${(KL[R.prog]||[]).length?`<div class="acts" id="uNew"><select id="uNewCls" aria-label="Kelas untuk murid baru">${KL[R.prog].map(([i,c,n])=>`<option value="${i}|${esc(c)}">${esc(c)} · ${esc(n)}</option>`).join('')}</select><button type="button" class="btn" id="uNewBtn">+ Murid baru</button></div>`:''}<input id="uAllQ" placeholder="Cari nama murid" aria-label="Cari murid" value="${esc(uq)}"><div class="uall">`
+  +rows.filter(r=>!uq||r.s.name.toLowerCase().includes(uq.toLowerCase())).map(r=>{const ring=PK.map(k=>{const c=((r.at[k]||[]).find(x=>!x.saya)||{}).c;return c?PROG[k].name+': '+c:''}).filter(Boolean).join(' · ')||'Belum ada kelas';return `<details class="ucls umur" data-k="${esc(r.key)}"${uGS('uOpenK')===r.key?' open':''}><summary><span class="unm"><b>${esc(r.s.name)}</b><span class="small">${esc([r.s.age?r.s.age+' tahun':'',r.s.grade].filter(Boolean).join(' · '))}</span></span><span class="small uring">${esc(ring)}</span></summary>${r.s.ic?`<p class="small" style="margin:6px 0 0">No. IC: ${esc(r.s.ic)}</p>`:''}`
    +PK.map(k=>{const cur=(r.at[k]||[]).find(x=>!x.saya)||(r.at[k]||[])[0],v=cur&&!cur.saya?cur.i+'|'+cur.c:'';
-    return `<label class="uprog"><span>${esc(PROG[k].name)}</span><select data-uprog="${esc(k)}" ${busy?'disabled':''} aria-label="${esc(PROG[k].name)} untuk ${esc(r.s.name)}"><option value="">${cur&&cur.saya?'Belum ada guru':'— Tidak ambil —'}</option>${KL[k].map(([i,c,n])=>`<option value="${i}|${esc(c)}"${v===i+'|'+c?' selected':''}>${esc(c)} · ${esc(n)}</option>`).join('')}</select></label>`}).join('')+`<details class="ugab"><summary class="small">Gabung dengan murid lain (nama berganda)</summary><div class="acts"><select class="ugto" aria-label="Gabung ${esc(r.s.name)} dengan"></select><button type="button" class="btn alt" data-ugab="1">Gabung</button></div><p class="small" style="margin:4px 0 0">Murid ini akan disatukan ke dalam murid yang dipilih. Rekod bacaan dikekalkan.</p></details></div>`).join('')+`</div></article>`;
+    return `<label class="uprog"><span>${esc(PROG[k].name)}</span><select data-uprog="${esc(k)}" ${busy?'disabled':''} aria-label="${esc(PROG[k].name)} untuk ${esc(r.s.name)}"><option value="">${cur&&cur.saya?'Belum ada guru':'— Tidak ambil —'}</option>${KL[k].map(([i,c,n])=>`<option value="${i}|${esc(c)}"${v===i+'|'+c?' selected':''}>${esc(c)} · ${esc(n)}</option>`).join('')}</select></label>`}).join('')+`<details class="ugab"><summary class="small">Gabung dengan murid lain (nama berganda)</summary><div class="acts"><select class="ugto" aria-label="Gabung ${esc(r.s.name)} dengan"></select><button type="button" class="btn alt" data-ugab="1">Gabung</button></div><p class="small" style="margin:4px 0 0">Murid ini akan disatukan ke dalam murid yang dipilih. Rekod bacaan dikekalkan.</p></details></details>`}).join('')+`</div></article>`;
  uCards.rows=rows;
  const CDx=G.map((g,i)=>{const suf=' · '+g.nama,un=c=>c&&c.endsWith(suf)?c.slice(0,-suf.length):'',C=(D.classes||[]).filter(c=>c.endsWith(suf)).map(un),S=D.students.filter(s=>s.id.startsWith(i+'~'));
   if(g.saya&&!C.length&&!S.length)return '';
@@ -612,6 +615,7 @@ document.addEventListener('change',e=>{const sel=e.target.closest('#uAll [data-u
  const {id,cls,level,startLevel,sk,mastered,lastRep,prevRep,comment,...rest}=src,copy={...rest,id:raw(id),cls:c,level:same?level:1,startLevel:same?startLevel:1,comment:same?comment||'':'',...(same&&sk?{sk}:{}),...(same&&mastered?{mastered}:{})};
  uSS('urusPend',{ruang:to.emel,nama:to.nama,op:'letak',prog:k,cls:c,S:copy});$('uMsg').textContent=`Meletakkan ${src.name} dalam ${c} · ${PROG[k].name} (${to.nama})…`;uPindah(to.emel)});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.id==='uGuruBox'){uSS('uGuruOpen',d.open?1:undefined);return}
+ if(d.classList&&d.classList.contains('umur')){if(d.open){uSS('uOpenK',d.dataset.k);document.querySelectorAll('#uAll .umur[open]').forEach(x=>{if(x!==d)x.open=false})}else if(uGS('uOpenK')===d.dataset.k)uSS('uOpenK');return}
  if(d.classList&&d.classList.contains('ugab')&&d.open){const k=d.closest('[data-k]').dataset.k,sel=d.querySelector('.ugto');if(sel.options.length)return;
   sel.innerHTML=(uCards.rows||[]).filter(r=>r.key!==k).map(r=>`<option value="${esc(r.key)}">${esc(r.s.name)}${r.s.ic?' · '+esc(r.s.ic):''}</option>`).join('')}},true);
 document.addEventListener('click',e=>{if(e.target.id!=='uNewBtn')return;const[ti,c]=$('uNewCls').value.split(/\|(.*)/s),g=(APP.ringkas||[])[+ti];if(!g)return;
@@ -994,4 +998,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.21" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.22" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
