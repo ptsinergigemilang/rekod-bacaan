@@ -129,6 +129,7 @@ html:not([data-awan]) :is(#akaunCard,#guruCard,#ruangBox){display:none}
 .grow{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);overflow-wrap:anywhere}
 #lihatNota{display:none}html[data-lihat] #lihatNota{display:block}
 html[data-guru] :is(#newStu,#stuForm,[data-ed],[data-stu],#newCls,#addCls,[data-delcls]){display:none!important}
+#urusBar{display:none!important}html[data-lihat]:not([data-guru]) #urusBar{display:block!important}
 #guruNota,#guruKls{display:none}html[data-guru] :is(#guruNota,#guruKls){display:block}
 html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[data-delcls],[data-delmat],#newCls,#addCls,#newMat,#addMat,#addProg,#cpCard,#gfCard,#profForm,#bakCard,#wipeCard,#komen){display:none!important}
 </style>
@@ -245,6 +246,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  a.btn{display:inline-flex;align-items:center;text-decoration:none}
  </style>
  <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
+ <div class="card" id="urusBar" style="border:2px solid var(--sun)"><h2 style="font-size:20px;margin:0 0 6px">Anda sedang di paparan "Semua guru"</h2><p class="small" style="margin:0 0 12px;max-width:70ch">Paparan ini untuk melihat sahaja. Untuk menambah atau mengubah kelas dan murid, pilih guru yang mengajar kelas itu. Murid dan kelas disimpan di bawah guru masing-masing.</p><div class="acts" id="urusBtn"></div></div>
  <div class="card" id="gRing" hidden></div>
  <div class="card" id="clsCard"><h2>Kelas</h2><p id="guruKls" class="small" style="margin:0 0 10px">Kelas ditetapkan oleh admin. Hubungi admin jika kelas perlu ditambah atau diubah.</p><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
  <div class="sTop" id="stuSum"></div>
@@ -339,7 +341,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.8';
+const VER='2027-01-02.9';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -540,7 +542,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-lihatm]'),
  if(a){caraL=a.dataset.lihatm;try{localStorage.setItem(KEY+'_cara',caraL)}catch(x){}students()}
  else if(b){caraL='kad';students();const k=[...document.querySelectorAll('.sc')].find(x=>x.dataset.sid===b.dataset.buka);if(k){k.scrollIntoView({block:'center'});k.tabIndex=-1;k.focus({preventScroll:true})}try{caraL=localStorage.getItem(KEY+'_cara')||''}catch(x){}}
  else if(c){$('ruang').value=c.dataset.ruang;$('ruang').dispatchEvent(new Event('change'));scrollTo(0,0)}});
-function students(){
+function urusBar(){const o=[...$('ruang').options].filter(x=>x.value&&x.value!=='*');$('urusBtn').innerHTML=o.map(x=>`<button type="button" class="btn alt" data-ruang="${esc(x.value)}">Urus: ${esc(x.textContent)}</button>`).join('')||'<span class="small">Pilih guru di bahagian atas.</span>'}
+function students(){try{urusBar()}catch(x){}
  const t=new Date();t.setHours(0,0,0,0);const f30=new Date(t);f30.setDate(t.getDate()-29);
  const mk={},info=D.students.map(s=>{const L=D.logs.filter(l=>l.sid===s.id);const last=L.reduce((a,l)=>!a||l.date>a?l.date:a,'');const L30=L.filter(l=>pd(l.date)>=f30);return{s,last,n30:hadirM(s,ymd(f30),ymd(t),mk),m30:L30.reduce((a,l)=>a+(+l.mins||0),0),nm:Object.keys(s.mastered||{}).length,ba:lastBA(s.id),dg:last?Math.round((t-pd(last))/864e5):null}});
  const inact=info.filter(x=>x.dg===null||x.dg>7).length,mon=new Date(t.getFullYear(),t.getMonth(),1);
@@ -874,4 +877,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.8" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.9" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
