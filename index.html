@@ -369,7 +369,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.16';
+const VER='2027-01-02.17';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -581,7 +581,9 @@ function uCards(){const L=document.documentElement.hasAttribute('data-lihat'),G=
  $('uCards').innerHTML=G.map((g,i)=>{const suf=' · '+g.nama,un=c=>c&&c.endsWith(suf)?c.slice(0,-suf.length):'',C=(D.classes||[]).filter(c=>c.endsWith(suf)).map(un),S=D.students.filter(s=>s.id.startsWith(i+'~'));
   if(g.saya&&!C.length&&!S.length)return '';
   const B=new Map(C.sort(srt).map(c=>[c,[]]));for(const s of S){const c=un(s.cls);if(!B.has(c))B.set(c,[]);B.get(c).push(s)}
-  return `<article class="card uc" data-i="${i}"><h2>${esc(g.saya?'Admin':g.nama)}</h2><p class="small">${esc(g.emel)}${g.aktif?'':' · akses dihentikan'} · ${B.size} kelas · ${S.length} murid</p>`
+  const T=G.map((x,j)=>[x,j]).filter(([x])=>!x.saya&&x.aktif);
+  if(g.saya)return `<article class="card uc" data-i="${i}" style="border:2px solid var(--sun)"><h2>Belum ada guru</h2><p class="small">Kelas dan murid ini tersimpan di bawah akaun admin, jadi tiada guru yang nampak. Pindahkan setiap kelas kepada guru yang mengajarnya.</p>`+[...B].map(([c,ss])=>`<div class="ucls"><div class="khead"><b>${esc(c||'Tanpa kelas')}</b><span class="small">${ss.length} murid</span></div><div class="small" style="margin-bottom:8px">${ss.map(s=>esc(s.name)).join(', ')||'Tiada murid'}</div>`+(T.length?`<div class="acts"><select class="ucto" aria-label="Pindah ${esc(c)} kepada guru">${T.map(([x,j])=>`<option value="${j}">${esc(x.nama)}</option>`).join('')}</select><button type="button" class="btn" data-uact="pindah" data-v="${esc(c)}">Pindah</button></div>`:'<p class="small">Daftarkan guru di Tetapan › Guru dahulu.</p>')+'</div>').join('')+'</article>';
+  return `<article class="card uc" data-i="${i}"><h2>${esc(g.nama)}</h2><p class="small">${esc(g.emel)}${g.aktif?'':' · akses dihentikan'} · ${B.size} kelas · ${S.length} murid</p>`
    +([...B].map(([c,ss])=>`<div class="ucls"><div class="khead"><b>${esc(c||'Tanpa kelas')}</b><span class="small">${ss.length} murid</span>${c&&!ss.length?`<button type="button" class="ucdel" data-uact="delCls" data-v="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button>`:''}</div><div class="chips">${ss.sort((a,b)=>srt(a.name,b.name)).map(s=>`<button type="button" class="chip ucs" data-uact="stu" data-id="${esc(s.id.slice(s.id.indexOf('~')+1))}">${esc(s.name)}</button>`).join('')}${c?`<button type="button" class="chip ucs add" data-uact="stu" data-cls="${esc(c)}">+ Murid</button>`:''}</div></div>`).join('')||'<p class="small">Belum ada kelas.</p>')
    +`<div class="acts"><input class="ucin" placeholder="Kelas baru, contoh: 2 Arif" aria-label="Kelas baru untuk ${esc(g.nama)}"><button type="button" class="btn" data-uact="addCls">Tambah kelas</button><button type="button" class="btn alt" data-uact="bahan">Bahan bacaan</button></div></article>`}).join('')
   ||'<p class="small">Belum ada guru. Daftarkan guru di Tetapan › Guru dahulu.</p>'}
@@ -590,10 +592,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('#uCards [data-ua
  if(op==='addCls'){const v=card.querySelector('.ucin').value.trim().replace(/\s+/g,' ');if(!v){card.querySelector('.ucin').focus();return}p.v=v}
  if(op==='delCls'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}p.v=b.dataset.v}
  if(op==='stu'){p.id=b.dataset.id||'';p.cls=b.dataset.cls||''}
+ if(op==='pindah'){const c=b.dataset.v,to=(APP.ringkas||[])[+b.closest('.ucls').querySelector('.ucto').value];if(!to)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Pasti pindah ke ${to.nama}?`;return}
+  const i=+card.dataset.i,suf=' · '+g.nama,full=c?c+suf:'',raw=x=>x.slice(x.indexOf('~')+1),SS=D.students.filter(s=>s.id.startsWith(i+'~')&&(s.cls||'')===full),ids=new Set(SS.map(s=>s.id));
+  const pk={ruang:to.emel,nama:to.nama,op:'pindahAdd',cls:c,from:g.emel,S:SS.map(s=>({...s,id:raw(s.id),cls:c})),Lg:D.logs.filter(l=>ids.has(l.sid)).map(l=>({...l,id:raw(l.id),sid:raw(l.sid)}))};
+  uSS('urusPend',pk);$('uMsg').textContent=`Memindahkan ${c} kepada ${to.nama}…`;uPindah(to.emel);return}
  uSS('urusPend',p);$('uMsg').textContent=`Membuka rekod ${p.nama}…`;uPindah(g.emel)});
 function uDo(){const p=uGS('urusPend');if(!p||$('ruang').value!==p.ruang)return;uSS('urusPend');
  D.classes=D.classes||[];const srt=(a,b)=>a.localeCompare(b,undefined,{numeric:true});let msg='';
  if(p.op==='addCls'){if(D.classes.some(c=>c.toLowerCase()===p.v.toLowerCase()))msg=`Kelas ${p.v} sudah ada untuk ${p.nama}.`;else{D.classes.push(p.v);D.classes.sort(srt);msg=`Kelas ${p.v} ditambah untuk ${p.nama}.`}}
+ else if(p.op==='pindahAdd'){if(p.cls&&!D.classes.includes(p.cls)){D.classes.push(p.cls);D.classes.sort(srt)}const have=new Set(D.students.map(s=>s.id)),hl=new Set(D.logs.map(l=>l.id));for(const s of p.S)if(!have.has(s.id))D.students.push(s);for(const l of p.Lg)if(!hl.has(l.id))D.logs.push(l);
+  renderAll();save();uSS('urusPend',{ruang:p.from,nama:'Admin',op:'pindahDel',cls:p.cls,to:p.nama,ids:p.S.map(s=>s.id)});$('uMsg').textContent=`${p.cls} disalin kepada ${p.nama}. Membuang daripada akaun admin…`;setTimeout(()=>uPindah(p.from),1800);return}
+ else if(p.op==='pindahDel'){const ids=new Set(p.ids);D.students=D.students.filter(s=>!ids.has(s.id));D.logs=D.logs.filter(l=>!ids.has(l.sid));if(p.cls)D.classes=D.classes.filter(c=>c!==p.cls);msg=`Kelas ${p.cls} dan ${p.ids.length} murid dipindahkan kepada ${p.to}.`}
  else if(p.op==='delCls'){if(D.students.some(s=>s.cls===p.v))msg=`Kelas ${p.v} masih ada murid.`;else{D.classes=D.classes.filter(c=>c!==p.v);msg=`Kelas ${p.v} (${p.nama}) dipadam.`}}
  else{location.hash='urus';tab();uSS('urusBalik',1);if(p.op==='bahan'){$('uMsg').textContent=`Bahan bacaan ${p.nama}. Tekan "← Semua guru" bila selesai.`;useg('bahan');return}
   const s=p.id&&stu(p.id);openStu(s||null);if(!s&&p.cls&&[...$('sCls').options].some(o=>o.value===p.cls)){$('sCls').value=p.cls;newC()}$('uMsg').textContent=`${s?'Edit':'Tambah'} murid untuk ${p.nama}. Selepas Simpan, app kembali ke semua guru.`;return}
@@ -939,4 +948,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.16" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.17" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
