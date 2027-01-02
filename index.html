@@ -45,6 +45,9 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 header{background:var(--blue);color:#fff}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:18px;padding-bottom:0}
 header h1{font-size:clamp(24px,4vw,34px)}
+header .wrap{position:relative}header .logo{padding-right:56px}
+#gear{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);text-decoration:none}#gear:hover{background:rgba(255,255,255,.22)}#gear.on{background:var(--sun);color:#1b1a38}
+html[data-awan]:not([data-masuk]) #gear{display:none}
 .logo{display:flex;align-items:center;gap:12px;flex:1 1 280px}
 .mark{flex:none;width:76px;height:auto}.rlogo{display:block;width:124px;height:auto}
 #status{font-size:14px;opacity:.9}
@@ -56,7 +59,7 @@ nav a.on{background:var(--bg);color:var(--ink);font-weight:700}
 nav a{display:flex;align-items:center;gap:8px}nav svg{width:20px;height:20px;flex:none}nav .sm{display:none}
 header{padding-top:env(safe-area-inset-top)}
 @media(max-width:760px){header .wrap{padding-bottom:16px}
-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav a,nav a.on{flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;background:none;color:var(--mute);font-size:13px;font-weight:500;line-height:1.2}
 nav a.on{color:var(--blue2);font-weight:700}nav svg{width:44px;height:28px;padding:3px 10px;border-radius:14px}nav a.on svg{background:var(--sun);color:#1b1a38}
 nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:84px}}
@@ -71,8 +74,9 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
    <div><h1>Rekod bacaan murid</h1><div id="who" class="who"></div><div id="hariIni" style="color:#fff;font-weight:600"></div><div id="status" role="status"></div></div>
    <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
   </div>
+  <a href="#tetapan" id="gear" aria-label="Tetapan" title="Tetapan"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
-  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Utama</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#panduan" aria-label="Panduan tahap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><span class="lg">Panduan tahap</span><span class="sm">Tahap</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Utama</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#panduan" aria-label="Panduan tahap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><span class="lg">Panduan tahap</span><span class="sm">Tahap</span></a></nav>
  <div id="ruangBox" hidden><label for="ruang">Guru</label><select id="ruang"></select></div>
  </div>
 </header>
@@ -117,7 +121,7 @@ main section{padding:28px 0 56px}
 html[data-lihat] :is(.khari,.kmasa){pointer-events:none}
 /* data-guru: ditetapkan oleh awan.js untuk akaun guru; laporan ibu bapa hanya untuk akaun utama */
 html[data-guru] :is(#laporan,#urus,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
-@media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(5,1fr)!important}}
+@media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(4,1fr)!important}}
 .lihat{display:flex;align-items:center;gap:6px;margin:0 0 14px}.lihat span{margin-right:auto;font-weight:700}.lihat button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}.lihat button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
 .sen{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:15px}.sen caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}.sen th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:4px 6px}.sen td{border-top:1.5px solid var(--line);padding:4px 6px;overflow-wrap:anywhere;vertical-align:middle}.sen td .small{margin:-8px 0 6px}.sen .no{width:2.2em;color:var(--mute)}.sen .ka{text-align:right;white-space:nowrap}
 .sen button{min-height:44px;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.sen tfoot td{font-weight:700;padding:10px 6px}
@@ -374,7 +378,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-03.1';
+const VER='2027-01-03.2';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -470,7 +474,7 @@ function head(){tarikhAtas();
 /* --- tab --- */
 const TABS=['dashboard','laporan','rekod','murid','panduan','tetapan'];
 const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!(h==='laporan'&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
-function tab(){const t=tabNow();TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
+function tab(){const t=tabNow();{const g=document.getElementById('gear');if(g){g.classList.toggle('on',t==='tetapan');t==='tetapan'?g.setAttribute('aria-current','page'):g.removeAttribute('aria-current')}}TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0);if(location.hash==='#murid'&&!document.documentElement.hasAttribute('data-guru')&&!uGS('urusPend')&&!uGS('urusBalik')&&$('stuForm').hidden&&[...$('ruang').options].some(o=>o.value==='*'))uPindah('*')});
 
 /* --- pilihan --- */
@@ -996,4 +1000,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-03.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-03.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
