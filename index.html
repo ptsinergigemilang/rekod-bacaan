@@ -339,7 +339,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.4';
+const VER='2027-01-02.5';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -756,15 +756,49 @@ $('cpChips').onclick=e=>{const a=e.target.closest('[data-cped]'),b=e.target.clos
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}
  R.cp=R.cp.filter(x=>x.id!==id);delete R.p[id];$('cpForm').hidden=true;setProg(R.prog===id?'bm':R.prog);$('cpMsg').textContent=`${d.name} dipadam.`};
 /* --- tetapan --- */
+// Susun atur PDF tersendiri (jadual ringkas, lebar tetap), tidak bergantung pada susun atur skrin telefon
+function pdfDoc(){const q=i=>document.getElementById(i),tx=i=>((q(i)||{}).textContent||'').trim(),E=esc;
+ const starN=td=>{const sp=td.querySelector('span');return td.textContent.length-(sp?sp.textContent.length:0)};
+ const th='text-align:left;padding:6px 8px;background:#eef1fa;border-bottom:1.5px solid #c9cfe6;font-weight:700',td='padding:6px 8px;border-bottom:1px solid #e3e6f2;vertical-align:top';
+ const tbl=id=>{const T=q(id)&&q(id).querySelector('table');if(!T)return `<p style="margin:0;color:#5a5f80">${E(tx(id)||'Tiada rekod.')}</p>`;
+  const Hd=[...T.querySelectorAll('thead th')].map(x=>x.textContent.trim());
+  const Bd=[...T.querySelectorAll('tbody tr')].map(tr=>[...tr.children].map(c=>c.classList.contains('stars')?starN(c)+'/5':c.textContent.trim()));
+  return `<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>${Hd.map(h=>`<th style="${th}">${E(h)}</th>`).join('')}</tr></thead><tbody>${Bd.map(r=>`<tr>${r.map((c,i)=>`<td style="${td}${i?'':';font-weight:600'}">${E(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+ const sec=(h,b)=>`<div style="margin-top:18px"><h2 class="pav" style="font-size:15px;margin:0 0 8px;padding-bottom:4px;border-bottom:2px solid #ffc531">${E(h)}</h2>${b}</div>`;
+ const stats=[...q('rStats').querySelectorAll('.stat')].map(s=>[(s.querySelector('b')||{}).textContent||'',(s.querySelector('span')||{}).textContent||'']);
+ const steps=[...q('rSteps').children].map(d=>({c:(d.querySelector('strong')||{}).textContent||'',l:[...d.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),m:((d.querySelector('small')||{}).textContent||'').replace('✔','').trim(),st:d.classList.contains('done')?1:d.classList.contains('now')?2:0}));
+ const rows=[];for(let i=0;i<steps.length;i+=6)rows.push(steps.slice(i,i+6));
+ const stepT=`<table class="pav" style="width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:11px;text-align:center">${rows.map(r=>`<tr>${r.map(x=>`<td style="padding:7px 4px;border-radius:6px;vertical-align:top;${x.st===1?'background:#2340a8;color:#fff':x.st===2?'background:#ffc531;color:#14183a;font-weight:700':'background:#f0f2f8;color:#5a5f80'}"><div style="font-size:14px;font-weight:800">${E(x.c)}</div>${E(x.l)}${x.m?`<div style="font-size:10px;margin-top:2px">Dikuasai ${E(x.m)}</div>`:''}</td>`).join('')}${'<td></td>'.repeat(6-r.length)}</tr>`).join('')}</table>`;
+ const skT=(q('rSkill').querySelector('p')||{}).textContent||'';
+ const sk=[...q('rSkill').querySelectorAll('div')].map(d=>({ok:d.classList.contains('ok'),n:[...d.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),s:(d.querySelector('span')||{}).textContent||''}));
+ const notes=[...q('rNotes').querySelectorAll('li')].map(li=>{const sp=li.querySelectorAll('span');return[(sp[1]||{}).textContent||'',(sp[0]||{}).textContent||'']});
+ const kom=q('komen').value.trim(),ba=q('rBA').hidden?'':tx('rBA');
+ const h3=id=>((q(id)&&q(id).previousElementSibling)||{}).textContent||'';
+ const el=document.createElement('div');
+ el.innerHTML=`<div style="width:700px;padding:4px;background:#fff;color:#14183a;font-family:Lexend,Arial,sans-serif;font-size:13px;line-height:1.5">
+ <table style="width:100%;border-collapse:collapse"><tr><td style="width:150px;vertical-align:middle"><img src="logo-penuh.png" alt="" style="width:130px;height:auto"></td><td style="vertical-align:middle;text-align:right;color:#5a5f80;font-size:12px">${E(PUSAT)}<br><b style="color:#14183a;font-size:14px">Laporan Kemajuan ${E(P.name)}</b><br>${E(tx('rRange'))}</td></tr></table>
+ <div style="border-top:3px solid #2340a8;margin:10px 0 12px"></div>
+ <div style="font-size:24px;font-weight:800;line-height:1.15">${E(tx('rName'))}</div>
+ <div style="color:#5a5f80;font-size:12px;margin-top:2px">${E(tx('rMeta'))}</div>
+ <div style="margin-top:8px"><span style="display:inline-block;background:#ffc531;border-radius:999px;padding:3px 12px;font-weight:700;font-size:12px">${E(tx('rLevel'))}</span>${ba?` <span style="display:inline-block;background:#2340a8;color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:12px">${E(ba)}</span>`:''}</div>
+ <p class="pav" style="margin:14px 0 0;padding:10px 14px;background:#fffbea;border-left:4px solid #ffc531;font-size:13.5px">${E(tx('rSum'))}</p>
+ <table class="pav" style="width:100%;border-collapse:separate;border-spacing:6px;margin-top:10px;table-layout:fixed"><tr>${stats.map(([b,l])=>`<td style="background:#eef1fa;border-radius:8px;padding:8px 10px"><div style="font-size:22px;font-weight:800;color:#2340a8;line-height:1.1">${E(b)}</div><div style="font-size:11px;color:#5a5f80">${E(l)}</div></td>`).join('')}</tr></table>
+ ${sec(h3('rSteps')||'Perjalanan tahap',stepT+`<p style="margin:6px 0 0;font-size:12px;color:#5a5f80">${E(tx('rStepNote'))}</p>`)}
+ ${sk.length?sec(skT||'Kemahiran tahap semasa',`<table class="pav" style="width:100%;border-collapse:collapse;font-size:12.5px">${sk.map(x=>`<tr><td style="${td};width:28px;font-weight:800;color:${x.ok?'#1a7f37':'#9aa0bd'}">${x.ok?'Ya':'–'}</td><td style="${td};font-weight:600">${E(x.n)}</td><td style="${td};color:#5a5f80">${E(x.s)}</td></tr>`).join('')}</table>`):''}
+ ${kom?sec('Catatan guru untuk ibu bapa',`<p class="pav" style="margin:0;white-space:pre-wrap">${E(kom)}</p>`):''}
+ ${sec(h3('rKons')||'Latihan',tbl('rKons'))}
+ ${sec(h3('rBooks')||'Bahan dibaca',tbl('rBooks'))}
+ ${notes.length?sec('Komen guru setiap sesi',`<table style="width:100%;border-collapse:collapse;font-size:12px">${notes.map(([m,n])=>`<tr><td style="${td};width:190px;color:#5a5f80">${E(m)}</td><td style="${td}">${E(n)}</td></tr>`).join('')}</table>`):''}
+ <p style="margin:22px 0 0;font-size:10.5px;color:#9aa0bd;text-align:right">Dijana pada ${E(fd(today()))} · ${E(PUSAT)}</p>
+ </div>`;
+ return el.firstElementChild}
 // PDF dibina dalam app (tidak bergantung pada menu cetak, yang tidak berfungsi dalam sesetengah app telefon)
 function muatJs(u){return new Promise((ok,no)=>{if(window.html2pdf)return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('muat'))};document.head.appendChild(s)})}
 $('printRep2').onclick=()=>{try{print()}catch(x){$('copyMsg').textContent='Cetakan tidak disokong di sini. Guna "Simpan PDF".'}};
 $('printRep').onclick=async()=>{const b=$('printRep'),m=$('copyMsg'),H=document.documentElement;b.disabled=true;m.textContent='Menyediakan PDF…';
  try{await muatJs('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
   const s=stu($('rSid').value),nm=('Laporan '+(s?s.name:'murid')+' '+today()).replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf';
-  H.classList.add('pdfmode');
-  const blob=await html2pdf().set({margin:[10,10,12,10],filename:nm,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',windowWidth:800},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.stat','tr','.steps div','.skl div','li','h3']}}).from($('report')).outputPdf('blob');
-  H.classList.remove('pdfmode');
+  const blob=await html2pdf().set({margin:[12,12,14,12],filename:nm,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,backgroundColor:'#ffffff',windowWidth:760,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pav','tr']}}).from(pdfDoc()).outputPdf('blob');
   const f=new File([blob],nm,{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});m.textContent='PDF sedia: '+nm;return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);m.textContent='PDF dimuat turun: '+nm;
@@ -831,4 +865,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.4" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.5" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
