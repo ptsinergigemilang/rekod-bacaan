@@ -186,7 +186,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
    <div><h3 data-t="Latihan mengikut {u}">Latihan mengikut konstruk</h3><div id="rKons"></div></div>
    <div><h3>Bahan / buku yang dibaca</h3><div id="rBooks"></div></div>
    <div><h3>Komen guru setiap sesi</h3><div id="rNotes"></div></div>
-   <div class="acts"><button class="btn sun" id="copyRep">Salin laporan untuk WhatsApp</button><a class="btn" id="waLink" target="_blank" rel="noopener" hidden="">Hantar ke WhatsApp penjaga</a><button class="btn alt" type="button" id="printRep">Cetak / simpan PDF</button><span class="small" id="copyMsg"></span></div>
+   <div class="acts"><button class="btn sun" id="copyRep">Salin laporan untuk WhatsApp</button><a class="btn" id="waLink" target="_blank" rel="noopener" hidden="">Hantar ke WhatsApp penjaga</a><button class="btn alt" type="button" id="printRep">Simpan PDF</button><button class="btn alt" type="button" id="printRep2">Cetak</button><span class="small" id="copyMsg"></span></div>
    <textarea id="copyBox" hidden="" readonly="" aria-label="Teks laporan"></textarea>
   </div>
  </article>
@@ -330,6 +330,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 </section>
 </main>
 <style>
+html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode #report{width:760px;max-width:none;border:0;background:#fff;color:#14183a}html.pdfmode #report .acts,html.pdfmode #report #copyBox,html.pdfmode #report .noprint{display:none!important}html.pdfmode #report .rbody,html.pdfmode #report .cols{display:block}html.pdfmode #report .rbody>*{margin-bottom:18px}html.pdfmode #komen{border:0;padding:0;resize:none;background:none}html.pdfmode #komen:placeholder-shown,html.pdfmode h3:has(+#komen:placeholder-shown){display:none}
 @media print{:root{color-scheme:light!important}header,.samp,.ctrl,.acts,.noprint,main>section:not(#laporan){display:none!important}main section{padding:0}.report{border:0}.rbody,.cols{display:block}.rbody>*{margin-bottom:18px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,.steps div{break-inside:avoid}h3{break-after:avoid}#komen:placeholder-shown,h3:has(+#komen:placeholder-shown){display:none}#komen{border:0;padding:0;resize:none}}
 </style>
 
@@ -338,7 +339,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.3';
+const VER='2027-01-02.4';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -755,7 +756,20 @@ $('cpChips').onclick=e=>{const a=e.target.closest('[data-cped]'),b=e.target.clos
  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}
  R.cp=R.cp.filter(x=>x.id!==id);delete R.p[id];$('cpForm').hidden=true;setProg(R.prog===id?'bm':R.prog);$('cpMsg').textContent=`${d.name} dipadam.`};
 /* --- tetapan --- */
-$('printRep').onclick=()=>print();
+// PDF dibina dalam app (tidak bergantung pada menu cetak, yang tidak berfungsi dalam sesetengah app telefon)
+function muatJs(u){return new Promise((ok,no)=>{if(window.html2pdf)return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(new Error('muat'))};document.head.appendChild(s)})}
+$('printRep2').onclick=()=>{try{print()}catch(x){$('copyMsg').textContent='Cetakan tidak disokong di sini. Guna "Simpan PDF".'}};
+$('printRep').onclick=async()=>{const b=$('printRep'),m=$('copyMsg'),H=document.documentElement;b.disabled=true;m.textContent='Menyediakan PDF…';
+ try{await muatJs('https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js');
+  const s=stu($('rSid').value),nm=('Laporan '+(s?s.name:'murid')+' '+today()).replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/\s+/g,' ').trim()+'.pdf';
+  H.classList.add('pdfmode');
+  const blob=await html2pdf().set({margin:[10,10,12,10],filename:nm,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',windowWidth:800},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.stat','tr','.steps div','.skl div','li','h3']}}).from($('report')).outputPdf('blob');
+  H.classList.remove('pdfmode');
+  const f=new File([blob],nm,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});m.textContent='PDF sedia: '+nm;return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);m.textContent='PDF dimuat turun: '+nm;
+ }catch(e){H.classList.remove('pdfmode');m.textContent=navigator.onLine===false?'PDF perlukan internet kali pertama. Sambung internet dan cuba lagi.':'PDF tidak dapat disediakan. Cuba butang Cetak, atau menu pelayar › Cetak.'}
+ finally{b.disabled=false}};
 $('profForm').onsubmit=e=>{e.preventDefault();R.teacher=$('pName').value.trim();R.school=$('pSch').value.trim()||PUSAT;prof();report();save();$('pMsg').textContent='Disimpan.'};
 async function backup(){const msg=$('bakMsg');const far=$('tetapan').hidden;location.hash='tetapan';if(far)setTimeout(()=>msg.scrollIntoView({block:'center'}),150);
  const name='rekod-bacaan-'+today()+'.json',f=new File([JSON.stringify({app:'rekod-bacaan',v:1,data:R},document.documentElement.hasAttribute('data-guru')?(k,v)=>k==='parent'||k==='phone'?'':v:null,1)],name,{type:'application/json'});
@@ -817,4 +831,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.4" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
