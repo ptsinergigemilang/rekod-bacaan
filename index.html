@@ -128,8 +128,8 @@ html:not([data-awan]) :is(#akaunCard,#guruCard,#ruangBox){display:none}
 #ruangBox{margin-top:10px;display:flex;gap:10px;align-items:center;color:#fff}#ruangBox[hidden]{display:none}#ruangBox select{flex:1;max-width:340px;color:var(--ink)}
 .grow{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line);overflow-wrap:anywhere}
 #lihatNota{display:none}html[data-lihat] #lihatNota{display:block}
-html[data-guru] :is(#newStu,#stuForm,[data-ed],[data-stu]){display:none!important}
-#guruNota{display:none}html[data-guru] #guruNota{display:block}
+html[data-guru] :is(#newStu,#stuForm,[data-ed],[data-stu],#newCls,#addCls,[data-delcls]){display:none!important}
+#guruNota,#guruKls{display:none}html[data-guru] :is(#guruNota,#guruKls){display:block}
 html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[data-delcls],[data-delmat],#newCls,#addCls,#newMat,#addMat,#addProg,#cpCard,#gfCard,#profForm,#bakCard,#wipeCard,#komen){display:none!important}
 </style>
 <div id="gate" class="wrap"><div class="card"><img src="logo-penuh.png" alt="Pusat Tuisyen Sinergi Gemilang"><h2 style="margin-top:18px">Rekod bacaan murid</h2>
@@ -246,7 +246,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  </style>
  <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
  <div class="card" id="gRing" hidden></div>
- <div class="card" id="clsCard"><h2>Kelas</h2><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
+ <div class="card" id="clsCard"><h2>Kelas</h2><p id="guruKls" class="small" style="margin:0 0 10px">Kelas ditetapkan oleh admin. Hubungi admin jika kelas perlu ditambah atau diubah.</p><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
  <div class="sTop" id="stuSum"></div>
  <p id="guruNota" class="small" style="margin:0 0 14px">Murid baru ditambah oleh admin. Hubungi admin jika nama murid tiada dalam senarai.</p>
  <div class="acts" style="margin-bottom:14px"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div>
@@ -339,7 +339,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.7';
+const VER='2027-01-02.8';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -672,9 +672,9 @@ $('cancelStu').onclick=()=>{$('stuForm').hidden=true};
 $('dCls').onchange=dash;$('dPer').onchange=dash;
 $('sQ').oninput=students;$('sSort').onchange=students;$('sFCls').onchange=students;
 $('rCls').onchange=()=>{fillSelects();report()};$('lCls').onchange=()=>{fillSelects();syncK()};
-$('addCls').onclick=()=>{const v=$('newCls').value.trim().replace(/\s+/g,' ');if(!v)return;D.classes=D.classes||[];if(D.classes.some(c=>c.toLowerCase()===v.toLowerCase())){$('clsMsg').textContent='Kelas ini sudah ada.';return}D.classes.push(v);D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('newCls').value='';$('clsMsg').textContent=`Kelas ${v} ditambah.`;renderAll();save()};
+$('addCls').onclick=()=>{if(document.documentElement.hasAttribute('data-guru'))return;const v=$('newCls').value.trim().replace(/\s+/g,' ');if(!v)return;D.classes=D.classes||[];if(D.classes.some(c=>c.toLowerCase()===v.toLowerCase())){$('clsMsg').textContent='Kelas ini sudah ada.';return}D.classes.push(v);D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('newCls').value='';$('clsMsg').textContent=`Kelas ${v} ditambah.`;renderAll();save()};
 $('newCls').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('addCls').click()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-delcls]');if(!b)return;const c=b.dataset.delcls;if(D.students.some(s=>s.cls===c)){$('clsMsg').textContent=`Kelas ${c} masih ada murid. Tukar kelas murid (Edit) atau padam murid dahulu.`;return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}D.classes=D.classes.filter(x=>x!==c);D.jad=(D.jad||[]).filter(x=>x.c!==c);$('clsMsg').textContent=`Kelas ${c} dipadam.`;renderAll();save()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delcls]');if(!b||document.documentElement.hasAttribute('data-guru'))return;const c=b.dataset.delcls;if(D.students.some(s=>s.cls===c)){$('clsMsg').textContent=`Kelas ${c} masih ada murid. Tukar kelas murid (Edit) atau padam murid dahulu.`;return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Pasti?';return}D.classes=D.classes.filter(x=>x!==c);D.jad=(D.jad||[]).filter(x=>x.c!==c);$('clsMsg').textContent=`Kelas ${c} dipadam.`;renderAll();save()});
 $('stuForm').onsubmit=e=>{e.preventDefault();{const d=icD($('sIc').value);if(d&&d.length!==12){$('stuMsg').textContent='No. IC mesti 12 digit.';$('sIc').focus();return}if(d)$('sIc').value=d.slice(0,6)+'-'+d.slice(6,8)+'-'+d.slice(8)}const id=$('sId').value,lv=+$('sLevel').value;let nc='';
  if($('sCls').value==='__new'){nc=$('sNewCls').value.trim().replace(/\s+/g,' ');if(!nc){$('stuMsg').textContent='Isi nama kelas baru.';$('sNewCls').focus();return}const x=D.classes.find(c=>c.toLowerCase()===nc.toLowerCase());if(x)nc=x;else{D.classes.push(nc);D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))}}let s=id&&stu(id);
  if(!s){s={id:$('sPick').value||uid(),startLevel:lv,comment:''};D.students.push(s)}
@@ -724,16 +724,16 @@ function importRows(rows){try{
  if(C.name<0||C.k<0)return{added:0,msg:'Lajur "Nama murid" atau "'+P.U+'" tidak dijumpai. Pastikan tajuk lajur bermula dengan perkataan yang betul.'};
  const g=(r,c)=>c>=0?(r[c]||'').trim():'';
  const seen=new Set(D.logs.filter(l=>l.gf).map(l=>l.gf));
- let added=0,skip=0,bad=0,newS=0,newC=0;const up=[];
+ let added=0,skip=0,bad=0,newS=0,newC=0,noR=0;const up=[];
  const items=rows.slice(1).map(r=>({r,dt:gDate(g(r,C.date))||gDate(g(r,C.ts))})).sort((a,b)=>a.dt<b.dt?-1:a.dt>b.dt?1:0);
  for(const {r,dt} of items){const name=g(r,C.name).replace(/\s+/g,' '),k=R.prog==='mg'&&/quran/i.test(g(r,C.k))?7:parseInt(g(r,C.k).replace(/\D+/g,' ').trim(),10);
   if(!name||!dt||!(k>=1&&k<=LV.length)){bad++;continue}
   const key=(g(r,C.ts)||dt)+'|'+name.toLowerCase()+'|'+k;if(seen.has(key)){skip++;continue}seen.add(key);
-  const cls=g(r,C.cls).replace(/\s+/g,' ');D.classes=D.classes||[];
-  if(cls&&!D.classes.some(c=>c.toLowerCase()===cls.toLowerCase())){D.classes.push(cls);newC++}
+  const cls=g(r,C.cls).replace(/\s+/g,' ');D.classes=D.classes||[];const GU=document.documentElement.hasAttribute('data-guru');
+  if(cls&&!D.classes.some(c=>c.toLowerCase()===cls.toLowerCase())){if(GU){noR++;continue}D.classes.push(cls);newC++}
   const clsN=cls?D.classes.find(c=>c.toLowerCase()===cls.toLowerCase()):'';
   let s=D.students.find(x=>x.name.toLowerCase()===name.toLowerCase()&&(!clsN||x.cls===clsN))||D.students.find(x=>x.name.toLowerCase()===name.toLowerCase());
-  if(!s){s={id:uid(),name,cls:clsN,level:k,startLevel:k,target:60,comment:''};D.students.push(s);newS++}
+  if(!s){if(GU){noR++;continue}s={id:uid(),name,cls:clsN,level:k,startLevel:k,target:60,comment:''};D.students.push(s);newS++}
   const s1=gSt(g(r,C.s1)),s2=gSt(g(r,C.s2)),st=s1==='kuasai'&&s2==='kuasai'?'kuasai':s1==='belum'&&s2==='belum'?'belum':'latih';
   const sr=g(r,C.src).replace(/\s+/g,' ');D.mats=D.mats||['Bacalah Anakku'];const mm=!sr?(D.mats[0]||''):/^(bahan )?lain/i.test(sr)?'':(D.mats.find(m=>m.toLowerCase()===sr.toLowerCase())||(D.mats.push(sr),sr));
   const ba=!!mm,bk=ba?(parseInt(g(r,C.bk),10)||null):null,upto=parseInt(g(r,C.upto),10)||null;
@@ -742,7 +742,7 @@ function importRows(rows){try{
   if(k!==P.open&&sk[0]&&sk[1]&&!(s.mastered||{})[k]){(s.mastered??={})[k]=dt;if(k>=s.level&&k<LV.length){s.level=k+1;up.push(s.name+' → '+NM(k+1))}}
   added++}
  D.classes.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
- const msg=`${added} rekod diimport`+(skip?`, ${skip} sudah ada dan dilangkau`:'')+(bad?`, ${bad} baris tidak lengkap (tiada nama, tarikh atau ${P.U.toLowerCase()})`:'')+(newS?`, ${newS} murid baru ditambah`:'')+(newC?`, ${newC} kelas baru ditambah`:'')+'.'+(up.length?' Naik '+P.U.toLowerCase()+': '+up.join('; ')+'.':'');
+ const msg=`${added} rekod diimport`+(skip?`, ${skip} sudah ada dan dilangkau`:'')+(bad?`, ${bad} baris tidak lengkap (tiada nama, tarikh atau ${P.U.toLowerCase()})`:'')+(newS?`, ${newS} murid baru ditambah`:'')+(newC?`, ${newC} kelas baru ditambah`:'')+(noR?`, ${noR} baris dilangkau kerana murid atau kelas belum didaftarkan oleh admin`:'')+'.'+(up.length?' Naik '+P.U.toLowerCase()+': '+up.join('; ')+'.':'');
  return{added,msg}
 }catch(err){return{added:0,msg:'Data tidak dapat dibaca.'}}}
 $('gfCopy').onclick=async()=>{const c=$('gfCls').value;const t=D.students.filter(s=>!c||s.cls===c).map(s=>s.name).sort((a,b)=>a.localeCompare(b)).join('\n');if(!t){$('gfMsg').textContent='Belum ada murid untuk disalin.';return}try{await navigator.clipboard.writeText(t);$('gfMsg').textContent=`Nama murid ${c?'kelas '+c:'semua kelas'} disalin. Tampal dalam pilihan soalan "Nama murid" di Google Form.`}catch(x){$('gfMsg').textContent=t}};
@@ -874,4 +874,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.7" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.8" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
