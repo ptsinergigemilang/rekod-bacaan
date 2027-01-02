@@ -56,7 +56,7 @@ nav a.on{background:var(--bg);color:var(--ink);font-weight:700}
 nav a{display:flex;align-items:center;gap:8px}nav svg{width:20px;height:20px;flex:none}nav .sm{display:none}
 header{padding-top:env(safe-area-inset-top)}
 @media(max-width:760px){header .wrap{padding-bottom:16px}
-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:auto;overflow:visible;background:var(--bg);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav a,nav a.on{flex-direction:column;justify-content:center;gap:2px;padding:4px 0;min-height:52px;border-radius:12px;background:none;color:var(--mute);font-size:13px;font-weight:500;line-height:1.2}
 nav a.on{color:var(--blue2);font-weight:700}nav svg{width:44px;height:28px;padding:3px 10px;border-radius:14px}nav a.on svg{background:var(--sun);color:#1b1a38}
 nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:84px}}
@@ -72,7 +72,7 @@ nav .lg{display:none}nav .sm{display:inline}body{padding-bottom:calc(72px + env(
    <button class="btn sun" type="button" id="instBtn" hidden="">Pasang aplikasi</button>
   </div>
 <div class="prog" id="prog" role="group" aria-label="Program"><button type="button" data-prog="bm">Bacaan BM</button><button type="button" data-prog="ph">Phonics</button><button type="button" data-prog="mg">Mengaji</button></div>
-  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
+  <nav id="tabs" aria-label="Menu utama"><a href="#dashboard" aria-label="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Dashboard</span><span class="sm">Dashboard</span></a><a href="#laporan" aria-label="Laporan ibu bapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h7"/></svg><span class="lg">Laporan ibu bapa</span><span class="sm">Laporan</span></a><a href="#rekod" aria-label="Catat bacaan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span class="lg">Catat bacaan</span><span class="sm">Catat</span></a><a href="#murid" aria-label="Senarai murid"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4a4 4 0 0 1 0 8M18 15c3 1 4 3 4 6"/></svg><span class="lg">Senarai murid</span><span class="sm">Murid</span></a><a href="#panduan" aria-label="Panduan tahap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg><span class="lg">Panduan tahap</span><span class="sm">Panduan</span></a><a href="#tetapan" aria-label="Tetapan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span class="lg">Tetapan</span><span class="sm">Tetapan</span></a></nav>
  <div id="ruangBox" hidden><label for="ruang">Guru</label><select id="ruang"></select></div>
  </div>
 </header>
@@ -117,7 +117,7 @@ main section{padding:28px 0 56px}
 html[data-lihat] :is(.khari,.kmasa){pointer-events:none}
 /* data-guru: ditetapkan oleh awan.js untuk akaun guru; laporan ibu bapa hanya untuk akaun utama */
 html[data-guru] :is(#laporan,#tabs a[href="#laporan"],[data-go=laporan],.utamaSahaja){display:none!important}
-@media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(4,1fr)!important}}
+@media(max-width:760px){html[data-guru] #tabs{grid-template-columns:repeat(5,1fr)!important}}
 .lihat{display:flex;align-items:center;gap:6px;margin:0 0 14px}.lihat span{margin-right:auto;font-weight:700}.lihat button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;cursor:pointer}.lihat button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
 .sen{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:15px}.sen caption{text-align:left;font-weight:700;font-size:18px;padding:0 0 8px}.sen th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:4px 6px}.sen td{border-top:1.5px solid var(--line);padding:4px 6px;overflow-wrap:anywhere;vertical-align:middle}.sen td .small{margin:-8px 0 6px}.sen .no{width:2.2em;color:var(--mute)}.sen .ka{text-align:right;white-space:nowrap}
 .sen button{min-height:44px;border:0;background:none;padding:4px 0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.sen tfoot td{font-weight:700;padding:10px 6px}
@@ -276,6 +276,20 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div id="stuList" hidden></div>
  <div id="stuCards" class="scards"></div>
 </section>
+<section id="panduan" hidden>
+ <style>
+ .pgsw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.pgsw button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}.pgsw button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a38;font-weight:700}
+ .pgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+ .pgi{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px 14px;align-content:start}
+ .pgi .code{font-size:22px;font-weight:800;line-height:1.1;color:var(--blue2)}.pgi .code small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:4px}
+ .pgi h3{font-size:18px;margin:0 0 6px}.pgi dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:15px}.pgi dt{color:var(--mute)}.pgi dd{margin:0}
+ </style>
+ <h2 style="font-size:clamp(24px,3.8vw,34px);margin:0 0 6px">Panduan tahap dan bahan bacaan</h2>
+ <p class="small" style="margin:0 0 14px;max-width:70ch">Rujukan untuk guru: penerangan setiap tahap, contoh, kemahiran yang dinilai dan bahan bacaan bagi setiap program.</p>
+ <div class="pgsw" id="pgSw" role="group" aria-label="Pilih program"></div>
+ <div class="card" id="pgMats"></div>
+ <div class="pgl" id="pgList"></div>
+</section>
 <section id="tetapan" hidden>
  <div class="card" id="akaunCard"><h2>Akaun</h2><p style="margin:0 0 12px;overflow-wrap:anywhere">Log masuk sebagai <b id="akaun"></b></p><div class="acts"><button class="btn alt" type="button" id="outBtn">Log keluar</button><span class="small" id="outMsg" role="status"></span></div></div>
  <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja, tanpa laporan ibu bapa dan maklumat penjaga. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
@@ -324,7 +338,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.2';
+const VER='2027-01-02.3';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -417,7 +431,7 @@ function head(){tarikhAtas();
  if(!$('mula').hidden)$('dashboard').hidden=true;else if(tabNow()==='dashboard')$('dashboard').hidden=false}
 
 /* --- tab --- */
-const TABS=['dashboard','laporan','rekod','murid','tetapan'];
+const TABS=['dashboard','laporan','rekod','murid','panduan','tetapan'];
 const tabNow=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&!(h==='laporan'&&document.documentElement.hasAttribute('data-guru'))?h:'dashboard'};
 function tab(){const t=tabNow();TABS.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll('#tabs a').forEach(a=>{const o=a.getAttribute('href')==='#'+t;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});head()}
 addEventListener('hashchange',()=>{tab();scrollTo(0,0)});
@@ -546,7 +560,18 @@ function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const 
 const jadU=c=>{let j=(D.jad??=[]).find(x=>x.c===c);if(!j)D.jad.push(j={c,h:[],m:''});return j};
 $('clsList').addEventListener('click',e=>{const b=e.target.closest('[data-hari]');if(!b)return;const x=+b.dataset.hari,c=b.dataset.c,j=jadU(c);j.h=j.h.includes(x)?j.h.filter(y=>y!==x):[...j.h,x].sort();renderAll();save();$('clsMsg').textContent=c+': '+(jadT(c)||'hari kelas belum dipilih')+'.';[...document.querySelectorAll('[data-hari]')].find(y=>y.dataset.c===c&&+y.dataset.hari===x)?.focus()});
 $('clsList').addEventListener('change',e=>{const c=e.target.dataset.masa;if(c===undefined)return;jadU(c).m=e.target.value;dash();save();$('clsMsg').textContent=c+': '+(jadT(c)||'masa dibuang')+'.'});
-function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();head()}
+function renderAll(){norm();cpList();migrate();migrate2();if(!D.mats){D.mats=['Bacalah Anakku'];D.logs.forEach(l=>{if(l.bk&&!l.mat)l.mat='Bacalah Anakku'})}if(!D.classes)D.classes=[...new Set(D.students.map(s=>s.cls).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('sampBar').hidden=!R.sample;fillSelects();report();logs();students();classes();mats();dash();head();panduan()}
+/* --- panduan tahap: rujukan bagi setiap program (ubah kandungan dalam BASE) --- */
+let pgK=null;
+function panduan(){const keys=Object.keys(PROG);if(!keys.includes(pgK))pgK=keys.includes(R.prog)?R.prog:keys[0];const Q=PROG[pgK],d=(R.p||{})[pgK]||{students:[]};
+ $('pgSw').innerHTML=keys.map(k=>`<button type="button" data-pgk="${esc(k)}" aria-pressed="${k===pgK}">${esc(PROG[k].name)}</button>`).join('');
+ const M=[...new Set([...(Q.mats||[]),...(d.mats||[])])];
+ $('pgMats').innerHTML=`<h3 style="font-size:19px;margin:0 0 8px">Bahan bacaan ${esc(Q.name)}</h3>`+(M.length?`<div class="chips">${M.map(m=>`<span class="chip" style="padding:8px 14px">${esc(m)}</span>`).join('')}</div>`:'<p class="small">Belum ada bahan bacaan.</p>')+`<p class="small" style="margin:10px 0 0">${esc(Q.j||'')} · ${Q.LV.length} ${esc(Q.U.toLowerCase())}. Bahan baru boleh ditambah di tab Catat bacaan.</p>`;
+ const cnt={};for(const s of d.students||[])cnt[s.level]=(cnt[s.level]||0)+1;
+ $('pgList').innerHTML=Q.LV.map((lv,i)=>{const k=i+1,bk=Q.book?Q.book(k):null,bah=bk?bk.filter(Boolean).join(' '):M.join(', '),sk=Q.SK[i]||[],n=cnt[k]||0;
+  return `<article class="pgi"><div class="code">${esc(Q.cd(k))}<small>${n} murid</small></div><div><h3>${esc(Q.LVs[i]||Q.nm(k))}</h3><dl>${lv?`<dt>Penerangan</dt><dd>${esc(lv)}</dd>`:''}${Q.LVEX[i]?`<dt>Contoh</dt><dd>${esc(Q.LVEX[i])}</dd>`:''}${sk.length?`<dt>Kemahiran</dt><dd>${esc(sk.join(' · '))}</dd>`:''}${bah?`<dt>Bahan</dt><dd>${esc(bah)}</dd>`:''}</dl></div></article>`}).join('');
+}
+$('pgSw').onclick=e=>{const b=e.target.closest('[data-pgk]');if(!b)return;pgK=b.dataset.pgk;panduan()};
 /* --- hari kelas & kehadiran: murid dikira hadir pada tarikh yang ada rekodnya --- */
 const HR=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'],HRP=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],hari=d=>pd(d).getDay();
 const jadK=c=>(D.jad||[]).find(j=>j.c===c&&j.h.length);
@@ -792,4 +817,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.3" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
