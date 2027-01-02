@@ -294,7 +294,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
   <p style="max-width:65ch;margin:0 0 12px"><b>iPhone / iPad:</b> buka pautan dalam Safari, tekan butang Kongsi › Tambah ke Skrin Utama. Pasang dahulu sebelum mula mengisi rekod.</p>
   <div class="acts"><button class="btn alt" type="button" id="shareApp">Kongsi app dengan guru lain</button><span class="small" id="shMsg" role="status"></span></div>
   <p class="small" style="margin:10px 0 0">Yang dikongsi ialah pautan sahaja. Guru lain perlu didaftarkan oleh pentadbir sebelum boleh masuk.</p></div>
- <div class="card" id="cpCard"><h2>Program / jenis kelas</h2>
+ <div class="card" id="cpCard" style="display:none"><h2>Program / jenis kelas</h2>
   <p class="small" style="margin:0 0 12px;max-width:65ch">Bacaan BM, Phonics dan Mengaji sudah tersedia. Tambah jenis kelas lain di sini, contohnya Matematik atau Jawi, dengan tahap cikgu sendiri.</p>
   <div class="chips" id="cpChips"></div>
   <div class="acts" style="margin-top:12px"><button class="btn" type="button" id="cpNew">+ Tambah program</button><span class="small" id="cpMsg" role="status"></span></div>
@@ -324,7 +324,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.1';
+const VER='2027-01-02.2';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -349,13 +349,14 @@ mg:{LV:Array(7).fill(''),LVs:Array(7).fill(''),LVEX:Array(7).fill(''),SK:Array(7
 // Program yang ditambah guru sendiri disimpan dalam R.cp
 const mkProg=d=>({custom:1,LV:d.lv,LVs:d.lv,LVEX:d.lv.map(()=>''),SK:d.lv.map(()=>[d.s1,d.s2]),name:d.name,U:'Tahap',px:'T',nm:k=>'Tahap '+k,cd:k=>'T'+k,j:'Perjalanan '+d.lv.length+' tahap '+d.name,C:'Pencapaian',rt:d.name,lang:'BM',mats:['Buku kerja'],act:'kelas',
  fb:[' Pencapaian sangat memberangsangkan.',' Pencapaian berada di tahap sederhana dan boleh dipertingkat.',' Pencapaian masih perlu bimbingan.'],home:'mengulang kaji '+d.name});
-const progs=r=>({...BASE,...Object.fromEntries((r.cp||[]).map(d=>[d.id,mkProg(d)]))});
+// Hanya tiga program: Bacaan BM, Phonics dan Mengaji. Program sendiri (R.cp) tidak dipaparkan lagi, datanya tidak dipadam.
+const progs=r=>({...BASE});
 let PROG=BASE;
 const NM=k=>P.nm(+k),CD=k=>P.cd(+k),FL=(k,s=' – ')=>NM(k)+(LV[k-1]?s+LV[k-1]:''),mt=(m,b)=>m+(b?(m==="Iqra'"?' ':' Buku ')+b:'');
 function useProg(){const had=$('prog').contains(document.activeElement);P=PROG[R.prog];({LV,LVs,LVEX,SK}=P);
  {const H=document.documentElement,i=(R.cp||[]).findIndex(d=>d.id===R.prog);H.dataset.warna=i<0?R.prog:'c'+i%4;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.querySelector('header')).backgroundColor}const m={a:P.act||'membaca',u:P.U.toLowerCase(),U:P.U,C:P.C,j:P.j};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=e.dataset.t.replace(/\{(\w)\}/g,(_,k)=>m[k]));
- $('prog').innerHTML=Object.entries(PROG).map(([k,q])=>`<button type="button" data-prog="${esc(k)}">${esc(q.name)}</button>`).join('')+'<button type="button" id="addProg" aria-label="Tambah program sendiri">+</button>';
+ $('prog').innerHTML=Object.entries(PROG).map(([k,q])=>`<button type="button" data-prog="${esc(k)}">${esc(q.name)}</button>`).join('')+'';
  document.querySelectorAll('#prog [data-prog]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.prog===R.prog));
  const g=$('prog'),on=g.querySelector('[aria-pressed=true]'),r=on.getBoundingClientRect(),q=g.getBoundingClientRect();g.scrollLeft+=r.left-q.left-(q.width-r.width)/2;if(had)on.focus()}
 const ST={kuasai:'✔ Menguasai',latih:'Sedang berlatih',belum:'Belum menguasai'};
@@ -791,4 +792,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.1" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.2" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
