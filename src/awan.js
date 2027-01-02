@@ -157,7 +157,7 @@ function pilih(r){if(r!==SEMUA&&r!==me&&!guru.some(g=>g.emel===r))r=me;ruang=r;p
  const mahu=r===SEMUA?[me,...guru.map(g=>g.emel)]:[r];for(const e of[...S.keys()])if(!mahu.includes(e))henti(e);
  if(r===SEMUA){const m=new Map(S);S.clear();for(const e of mahu)if(m.has(e))S.set(e,m.get(e));}
  mahu.forEach(langgan);$('ruang').value=r;jadual()}
-function senarai(){$('ruang').innerHTML=`<option value="${esc(me)}">Kelas saya</option>`+(guru.length?`<option value="*">Semua guru</option>`:'')+guru.map(g=>`<option value="${esc(g.emel)}">${esc(g.nama||g.emel)}${g.aktif?'':' (dihentikan)'}</option>`).join('');$('ruang').value=ruang;
+function senarai(){$('ruang').innerHTML=`<option value="${esc(me)}">Admin</option>`+(guru.length?`<option value="*">Semua guru</option>`:'')+guru.map(g=>`<option value="${esc(g.emel)}">${esc(g.nama||g.emel)}${g.aktif?'':' (dihentikan)'}</option>`).join('');$('ruang').value=ruang;
  $('gList').innerHTML=guru.map(g=>`<div class="grow"><div><b>${esc(g.nama)}</b><div class="small">${esc(g.emel)} · ${g.aktif?'aktif':'akses dihentikan'}</div></div><button class="btn alt" type="button" data-guru="${esc(g.emel)}">${g.aktif?'Hentikan akses':'Beri semula akses'}</button></div>`).join('')||'<p class="small">Belum ada guru. Tambah guru pertama di bawah.</p>'}
 $('ruang').onchange=()=>pilih($('ruang').value);
 $('gForm').onsubmit=async e=>{e.preventDefault();const emel=$('gEmel').value.trim().toLowerCase(),n=$('gNama').value.trim().slice(0,60),m=$('gMsg');
