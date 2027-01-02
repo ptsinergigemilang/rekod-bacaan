@@ -248,7 +248,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <style>.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-weight:500}.chip button{border:0;background:none;color:var(--coral);font-weight:700;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}</style>
  <div class="card" id="urusBar" style="border:2px solid var(--sun)"><h2 style="font-size:20px;margin:0 0 6px">Anda sedang di paparan "Semua guru"</h2><p class="small" style="margin:0 0 12px;max-width:70ch">Paparan ini untuk melihat sahaja. Untuk menambah atau mengubah kelas dan murid, pilih guru yang mengajar kelas itu. Murid dan kelas disimpan di bawah guru masing-masing.</p><div class="acts" id="urusBtn"></div></div>
  <div class="card" id="gRing" hidden></div>
- <div class="card" id="clsCard"><h2>Kelas</h2><p id="guruKls" class="small" style="margin:0 0 10px">Kelas ditetapkan oleh admin. Hubungi admin jika kelas perlu ditambah atau diubah.</p><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
+ <p class="small utamaSahaja" style="margin:0 0 14px">Kelas diurus di <a href="#tetapan">Tetapan › Urus kelas</a>.</p>
  <div class="sTop" id="stuSum"></div>
  <p id="guruNota" class="small" style="margin:0 0 14px">Murid baru ditambah oleh admin. Hubungi admin jika nama murid tiada dalam senarai.</p>
  <div class="acts" style="margin-bottom:14px"><button class="btn" type="button" id="newStu">+ Tambah murid</button></div>
@@ -293,6 +293,7 @@ html[data-lihat] :is(#logForm,#newStu,#stuForm,.del,[data-ed],[data-go=rekod],[d
  <div class="pgl" id="pgList"></div>
 </section>
 <section id="tetapan" hidden>
+ <div class="card utamaSahaja" id="clsCard"><h2>Urus kelas</h2><p class="small" id="clsFor" style="margin:0 0 10px"></p><div class="acts" id="clsUrus" style="margin-bottom:12px"></div><div class="chips" id="clsList"></div><div class="acts" style="margin-top:12px"><input id="newCls" placeholder="Contoh: 2 Arif" style="max-width:260px;background:var(--bg)" aria-label="Nama kelas baru"><button class="btn" type="button" id="addCls">Tambah kelas</button><span class="small" id="clsMsg"></span></div></div>
  <div class="card" id="akaunCard"><h2>Akaun</h2><p style="margin:0 0 12px;overflow-wrap:anywhere">Log masuk sebagai <b id="akaun"></b></p><div class="acts"><button class="btn alt" type="button" id="outBtn">Log keluar</button><span class="small" id="outMsg" role="status"></span></div></div>
  <div class="card" id="guruCard" hidden><h2>Guru</h2><p class="small" style="margin:0 0 8px;max-width:65ch">Hanya e-mel Google dalam senarai ini boleh masuk. Setiap guru nampak kelas sendiri sahaja, tanpa laporan ibu bapa dan maklumat penjaga. Cikgu boleh lihat semua melalui pilihan Guru di bahagian atas app.</p>
   <div id="gList"></div><form id="gForm" style="margin-top:16px"><div class="grid2"><div><label class="lbl" for="gNama">Nama guru</label><input id="gNama" required maxlength="60" placeholder="Contoh: Cikgu Aminah"></div><div><label class="lbl" for="gEmel">E-mel Google</label><input id="gEmel" type="email" required autocapitalize="none" placeholder="nama@gmail.com"></div></div><div class="acts" style="margin-top:14px"><button class="btn" type="submit">Tambah guru</button><span class="small" id="gMsg" role="status"></span></div></form></div>
@@ -341,7 +342,7 @@ html.pdfmode,html.pdfmode[data-theme]{color-scheme:light!important}html.pdfmode 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tukar VER setiap kali app dikemas kini, supaya guru nampak mesej "Versi baharu tersedia"
-const VER='2027-01-02.11';
+const VER='2027-01-02.12';
 // Atribut data-awan pada <html>: rekod disimpan dalam talian melalui awan.js
 const CLOUD=document.documentElement.hasAttribute('data-awan');
 let R={},D={};
@@ -566,7 +567,8 @@ function students(){try{urusBar()}catch(x){}
  {const L=cara()==='senarai';$('stuCards').hidden=L;$('stuList').hidden=!L;$('stuList').innerHTML=L?senaraiM(rows):'';$('stuBil').textContent=rows.length+' murid '+P.name;document.querySelectorAll('[data-lihatm]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lihatm==='senarai')===L));ringG()}
  if(!D.students.length&&$('stuForm').hidden)openStu(null,1);
 }
-function classes(){const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const n=D.students.filter(s=>s.cls===c).length,j=(D.jad||[]).find(x=>x.c===c)||{h:[],m:''};return `<div class="kls"><div class="khead"><b>${esc(c)}</b><span class="small">${n} murid</span><button type="button" class="kdel" data-delcls="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button></div></div>`}).join('')||'<span class="small">Belum ada kelas. Tambah kelas dahulu, kemudian tambah murid ke dalam kelas.</span>'}
+function classes(){{const L=document.documentElement.hasAttribute('data-lihat'),R0=$('ruang'),o=[...R0.options].filter(x=>x.value&&x.value!=='*'),cur=R0.selectedOptions[0];$('clsFor').textContent=!o.length?'':L?'Paparan semua guru: kelas semua guru dipaparkan. Pilih guru untuk menambah atau memadam kelas.':`Kelas untuk: ${cur?cur.textContent:'akaun ini'}. Untuk guru lain, tekan nama guru di bawah.`;$('clsUrus').innerHTML=o.filter(x=>L||x!==cur).map(x=>`<button type="button" class="btn alt" data-ruang="${esc(x.value)}">${esc(x.textContent)}</button>`).join('')}
+ const C=D.classes||[];$('clsList').innerHTML=C.map(c=>{const n=D.students.filter(s=>s.cls===c).length,j=(D.jad||[]).find(x=>x.c===c)||{h:[],m:''};return `<div class="kls"><div class="khead"><b>${esc(c)}</b><span class="small">${n} murid</span><button type="button" class="kdel" data-delcls="${esc(c)}" aria-label="Padam kelas ${esc(c)}">×</button></div></div>`}).join('')||'<span class="small">Belum ada kelas. Tambah kelas dahulu, kemudian tambah murid ke dalam kelas.</span>'}
 const jadU=c=>{let j=(D.jad??=[]).find(x=>x.c===c);if(!j)D.jad.push(j={c,h:[],m:''});return j};
 $('clsList').addEventListener('click',e=>{const b=e.target.closest('[data-hari]');if(!b)return;const x=+b.dataset.hari,c=b.dataset.c,j=jadU(c);j.h=j.h.includes(x)?j.h.filter(y=>y!==x):[...j.h,x].sort();renderAll();save();$('clsMsg').textContent=c+': '+(jadT(c)||'hari kelas belum dipilih')+'.';[...document.querySelectorAll('[data-hari]')].find(y=>y.dataset.c===c&&+y.dataset.hari===x)?.focus()});
 $('clsList').addEventListener('change',e=>{const c=e.target.dataset.masa;if(c===undefined)return;jadU(c).m=e.target.value;dash();save();$('clsMsg').textContent=c+': '+(jadT(c)||'masa dibuang')+'.'});
@@ -877,4 +879,4 @@ $('lDate').value=today();
 renderAll();prof();tab();$('lLang').value=P.lang;srcT();syncK();
 }
 </script>
-<script src="awan.js?v=2027-01-02.11" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
+<script src="awan.js?v=2027-01-02.12" onerror="document.getElementById('gTxt').textContent='App belum lengkap dimuat turun. Sambungkan internet, kemudian buka semula.'"></script></body></html>
